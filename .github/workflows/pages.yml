@@ -59,6 +59,7 @@ jobs:
           node scripts/test-nlp.mjs
           node scripts/build-rivescript.mjs
           node scripts/test-rivescript.mjs
+          node scripts/nlp/intelligence/test.mjs
 
           echo "Prepared public site:"
           find _site -maxdepth 2 -type f | sort | head -80

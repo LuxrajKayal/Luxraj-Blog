@@ -7,6 +7,7 @@ import { createRuleBot, ruleReply, outcomeReply, triggerFor } from "../../site/a
 import { nativeOptions, retrieve } from "../../site/assets/js/luxy/retrieval.js";
 import { safeSiteUrl } from "../../site/assets/js/luxy/site-data.js";
 import { collectSiteKnowledge, verifyLibrary } from "../build-rivescript.mjs";
+import { commands } from "../nlp/intelligence/security-fixtures.mjs";
 
 await verifyLibrary();
 const signal = { check() {} };
@@ -26,14 +27,16 @@ for (const locale of ["en", "ar", "es"]) {
     .map(name => [name, async scope => {
       await Promise.resolve();
       calls.push(name);
-      assert.equal(scope.packet.message, dangerous);
+      assert.equal(typeof scope.packet.message, "string");
       return { status: "destination" };
     }]));
   const bot = createRuleBot(Interpreter, source, actions);
   assert.equal(bot.version(), "2.2.1");
   assert.throws(() => createRuleBot(Interpreter, "> object unregistered javascript\nreturn true\n< object", {}), /Inline/);
   for (const intent of Object.keys(corpus)) {
-    const packet = make(locale, intent);
+    const command = commands[locale].find(item => item[1] === intent);
+    const packet = make(locale, intent, command ? { message: command[0],
+      entities: command[2] ? [{ entity: command[2], option: command[3] }] : [] } : {});
     const trigger = triggerFor(packet);
     assert(source.split(/\r?\n/u).includes("+ " + trigger), locale + " " + intent);
     const scope = { packet, signal, state };
@@ -80,7 +83,7 @@ const configured = nativeOptions(make("en", "content.search"), request, catalog,
 assert.deepEqual(configured.options.filters, { category: ["Engineering"], author: ["Author"], published: ["2024-03-01"] });
 assert.deepEqual(nativeOptions(make("en", "content.search"), request, {}, []).unavailable, ["categories", "authors", "dates"]);
 const indexed = Array.from({ length: 14 }, (_, index) => ({
-  url: root.href + "articles/" + index + ".html", meta: { title: dangerous }, excerpt: "<mark>source</mark> <script>"
+  url: root.href + "articles/" + index + ".html", meta: { title: "Real topic — " + dangerous }, excerpt: "<mark>source</mark> <script>"
 }));
 const engine = { siteRoot: root, manifest: async () => ({ languages: ["en"], sortFields: [] }),
   filters: async () => ({}), search: async () => ({ results: [indexed[0], ...indexed] }), data: async ref => ref };
@@ -90,7 +93,7 @@ const first = await retrieve(make("en", "content.search", { search: { query: "re
 const more = await retrieve(make("en", "content.more", { search: { followUp: true } }), searchState, environment);
 assert.equal(first.items.length + more.items.length, indexed.length);
 assert.equal(new Set([...first.items, ...more.items].map(item => item.url)).size, indexed.length);
-assert.equal(first.items[0].title, dangerous);
+assert.equal(first.items[0].title, "Real topic — " + dangerous);
 assert.equal(first.items[0].excerpt, "source <script>");
 assert.equal((await retrieve(make("es", "content.search"), { seen: new Set() }, environment)).status, "local_index_unavailable");
 

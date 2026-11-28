@@ -1,5 +1,6 @@
 import { createNlp } from "../search-dependencies/nlp/nlpjs.js";
 import { entityInput } from "./entity-text.js";
+import { understandDialogue } from "./dialogue.js";
 
 export const locales = ["en", "ar", "es"];
 const enumTypes = ["category", "subject", "author", "capability", "page", "theme", "channel", "language"];
@@ -34,9 +35,11 @@ export function restoreModel(data, locale = data?.locale) {
   }
   const nlp = createNlp([locale]);
   nlp.fromJSON(data.model);
+  const behavior = data.behavior ? createNlp([locale]).nluManager : null;
+  if (behavior) behavior.fromJSON(data.behavior);
   return {
     locale,
-    nlp,
+    nlp, behavior, behaviorThresholds: data.behaviorThresholds,
     queryEnd: new RegExp(...data.queryEnd),
     genericQuery: new RegExp(...data.genericQuery)
   };
@@ -115,7 +118,7 @@ function buildSearch(intent, entities, subject, previousSearch) {
   };
 }
 
-export async function interpret(engine, message, context = {}, { diagnostics = false, spellCheck = false } = {}) {
+export async function interpretFoundation(engine, message, context = {}, { diagnostics = false, spellCheck = false } = {}) {
   const utterance = message;
   const input = { locale: engine.locale, utterance };
   const folded = entityInput(utterance);
@@ -207,4 +210,10 @@ export async function interpret(engine, message, context = {}, { diagnostics = f
     parameters: { required, missing },
     context: nextContext
   };
+}
+
+export function interpret(engine, message, context = {}, options = {}) {
+  return engine.behavior
+    ? understandDialogue(engine, message, context, options, interpretFoundation)
+    : interpretFoundation(engine, message, context, options);
 }

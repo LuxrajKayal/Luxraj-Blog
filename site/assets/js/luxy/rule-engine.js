@@ -1,17 +1,29 @@
+import { authorizationFor, protectedActions } from "../nlp/commands.js";
+
 const intents = new Set([
   "chat.greet", "chat.thanks", "chat.farewell", "chat.smalltalk", "assistant.identity", "assistant.help",
   "site.identity", "site.creator", "site.navigate", "site.contact", "site.theme", "site.language",
   "search.interface", "newsletter.info", "newsletter.subscribe", "newsletter.unsubscribe",
   "article.share", "article.copyLink", "article.author", "article.date", "article.calculate",
   "content.explain", "content.search", "content.category", "content.author", "content.date",
-  "content.more", "content.refine"
+  "content.more", "content.refine",
+  "dialogue.identity", "dialogue.praise", "dialogue.apology", "dialogue.tease",
+  "dialogue.frustration", "dialogue.feedback", "dialogue.distress", "dialogue.concern",
+  "dialogue.personal", "dialogue.hostility", "dialogue.profanity", "dialogue.discussion", "dialogue.cancel",
+  "dialogue.unsupported"
 ]);
 const slots = new Set(["page", "language", "expression", "query", "author"]);
+const mixed = new Set(["dialogue.personal", "dialogue.hostility", "dialogue.frustration"]);
 
 export function triggerFor(packet) {
   if (packet.schemaVersion !== 1) return "unknown";
   if (packet.status === "ambiguous") return "ambiguous";
   if (packet.status !== "recognized" || !intents.has(packet.intent)) return "unknown";
+  const authority = authorizationFor(packet);
+  if (authority.required && !authority.allowed) return "intent dialogue discussion";
+  if (mixed.has(packet.intent) && ["content.search", "content.explain"].includes(packet.secondaryIntent)) {
+    return "mixed " + packet.intent.replaceAll(".", " ");
+  }
   return "intent " + packet.intent.replaceAll(".", " ").toLowerCase();
 }
 
@@ -30,6 +42,10 @@ export function createRuleBot(Interpreter, source, functions) {
     async call(rs, name, args, scope) {
       const callback = registered.get(name);
       if (!callback || args.some(Boolean) || !scope?.signal) return "";
+      if (Object.hasOwn(protectedActions, name)) {
+        const packet = scope.packet;
+        if (protectedActions[name] !== packet.intent || !authorizationFor(packet).allowed) return "";
+      }
       scope.signal.check();
       try {
         scope.outcome = await callback(scope);

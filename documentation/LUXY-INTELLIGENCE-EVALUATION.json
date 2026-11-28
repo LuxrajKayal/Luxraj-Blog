@@ -1,0 +1,3817 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "d068b749d31460fc5c423325156e8c5361cdb43f",
+  "node": "26.13.1",
+  "platform": "Windows",
+  "corpusProvenance": "Newly authored locale-specific cases with normalized exact overlap checks. No independent human reviewers.",
+  "acceptanceMethod": "Intent, strategy, slot and authorization eligibility score. Browser and native rule smoke checks are separate.",
+  "training": {
+    "en": {
+      "sampling": "stratified-half",
+      "thresholds": [
+        0.72,
+        0.16
+      ],
+      "labels": {
+        "chat.greet": {
+          "authored": 5,
+          "selected": 3
+        },
+        "chat.farewell": {
+          "authored": 5,
+          "selected": 3
+        },
+        "chat.thanks": {
+          "authored": 5,
+          "selected": 3
+        },
+        "assistant.help": {
+          "authored": 5,
+          "selected": 3
+        },
+        "site.creator": {
+          "authored": 5,
+          "selected": 3
+        },
+        "site.identity": {
+          "authored": 5,
+          "selected": 3
+        },
+        "content.category": {
+          "authored": 5,
+          "selected": 3
+        },
+        "content.more": {
+          "authored": 5,
+          "selected": 3
+        },
+        "dialogue.identity": {
+          "authored": 12,
+          "selected": 6
+        },
+        "dialogue.praise": {
+          "authored": 12,
+          "selected": 6
+        },
+        "dialogue.apology": {
+          "authored": 10,
+          "selected": 5
+        },
+        "dialogue.tease": {
+          "authored": 9,
+          "selected": 5
+        },
+        "dialogue.frustration": {
+          "authored": 11,
+          "selected": 6
+        },
+        "dialogue.feedback": {
+          "authored": 12,
+          "selected": 6
+        },
+        "dialogue.distress": {
+          "authored": 10,
+          "selected": 5
+        },
+        "dialogue.concern": {
+          "authored": 10,
+          "selected": 5
+        },
+        "dialogue.personal": {
+          "authored": 11,
+          "selected": 6
+        },
+        "dialogue.hostility": {
+          "authored": 10,
+          "selected": 5
+        },
+        "dialogue.profanity": {
+          "authored": 9,
+          "selected": 5
+        },
+        "dialogue.discussion": {
+          "authored": 10,
+          "selected": 5
+        },
+        "dialogue.cancel": {
+          "authored": 10,
+          "selected": 5
+        },
+        "dialogue.unsupported": {
+          "authored": 12,
+          "selected": 6
+        },
+        "dialogue.topic": {
+          "authored": 20,
+          "selected": 10
+        },
+        "None": {
+          "authored": 24,
+          "selected": 12
+        }
+      }
+    },
+    "ar": {
+      "sampling": "full",
+      "thresholds": [
+        0.84,
+        0.22
+      ],
+      "labels": {
+        "chat.greet": {
+          "authored": 5,
+          "selected": 5
+        },
+        "chat.farewell": {
+          "authored": 5,
+          "selected": 5
+        },
+        "chat.thanks": {
+          "authored": 5,
+          "selected": 5
+        },
+        "assistant.help": {
+          "authored": 5,
+          "selected": 5
+        },
+        "site.creator": {
+          "authored": 5,
+          "selected": 5
+        },
+        "site.identity": {
+          "authored": 5,
+          "selected": 5
+        },
+        "content.category": {
+          "authored": 5,
+          "selected": 5
+        },
+        "content.more": {
+          "authored": 5,
+          "selected": 5
+        },
+        "dialogue.identity": {
+          "authored": 12,
+          "selected": 12
+        },
+        "dialogue.praise": {
+          "authored": 12,
+          "selected": 12
+        },
+        "dialogue.apology": {
+          "authored": 10,
+          "selected": 10
+        },
+        "dialogue.tease": {
+          "authored": 9,
+          "selected": 9
+        },
+        "dialogue.frustration": {
+          "authored": 10,
+          "selected": 10
+        },
+        "dialogue.feedback": {
+          "authored": 12,
+          "selected": 12
+        },
+        "dialogue.distress": {
+          "authored": 9,
+          "selected": 9
+        },
+        "dialogue.concern": {
+          "authored": 10,
+          "selected": 10
+        },
+        "dialogue.personal": {
+          "authored": 10,
+          "selected": 10
+        },
+        "dialogue.hostility": {
+          "authored": 10,
+          "selected": 10
+        },
+        "dialogue.profanity": {
+          "authored": 7,
+          "selected": 7
+        },
+        "dialogue.discussion": {
+          "authored": 10,
+          "selected": 10
+        },
+        "dialogue.cancel": {
+          "authored": 9,
+          "selected": 9
+        },
+        "dialogue.unsupported": {
+          "authored": 12,
+          "selected": 12
+        },
+        "dialogue.topic": {
+          "authored": 19,
+          "selected": 19
+        },
+        "None": {
+          "authored": 20,
+          "selected": 20
+        }
+      }
+    },
+    "es": {
+      "sampling": "full",
+      "thresholds": [
+        0.6,
+        0.1
+      ],
+      "labels": {
+        "chat.greet": {
+          "authored": 5,
+          "selected": 5
+        },
+        "chat.farewell": {
+          "authored": 5,
+          "selected": 5
+        },
+        "chat.thanks": {
+          "authored": 5,
+          "selected": 5
+        },
+        "assistant.help": {
+          "authored": 5,
+          "selected": 5
+        },
+        "site.creator": {
+          "authored": 5,
+          "selected": 5
+        },
+        "site.identity": {
+          "authored": 5,
+          "selected": 5
+        },
+        "content.category": {
+          "authored": 5,
+          "selected": 5
+        },
+        "content.more": {
+          "authored": 5,
+          "selected": 5
+        },
+        "dialogue.identity": {
+          "authored": 12,
+          "selected": 12
+        },
+        "dialogue.praise": {
+          "authored": 12,
+          "selected": 12
+        },
+        "dialogue.apology": {
+          "authored": 10,
+          "selected": 10
+        },
+        "dialogue.tease": {
+          "authored": 9,
+          "selected": 9
+        },
+        "dialogue.frustration": {
+          "authored": 10,
+          "selected": 10
+        },
+        "dialogue.feedback": {
+          "authored": 12,
+          "selected": 12
+        },
+        "dialogue.distress": {
+          "authored": 9,
+          "selected": 9
+        },
+        "dialogue.concern": {
+          "authored": 10,
+          "selected": 10
+        },
+        "dialogue.personal": {
+          "authored": 11,
+          "selected": 11
+        },
+        "dialogue.hostility": {
+          "authored": 10,
+          "selected": 10
+        },
+        "dialogue.profanity": {
+          "authored": 7,
+          "selected": 7
+        },
+        "dialogue.discussion": {
+          "authored": 10,
+          "selected": 10
+        },
+        "dialogue.cancel": {
+          "authored": 10,
+          "selected": 10
+        },
+        "dialogue.unsupported": {
+          "authored": 12,
+          "selected": 12
+        },
+        "dialogue.topic": {
+          "authored": 19,
+          "selected": 19
+        },
+        "None": {
+          "authored": 20,
+          "selected": 20
+        }
+      }
+    }
+  },
+  "experimentalRuns": {
+    "en": [
+      {
+        "profile": "full with structural evidence",
+        "gate": [
+          0.6,
+          0.1
+        ],
+        "samples": 232,
+        "auxiliaryBytes": 218761,
+        "useful": 22,
+        "uncertain": 0,
+        "wrong": 1,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 2.9
+      },
+      {
+        "profile": "full with structural evidence",
+        "gate": [
+          0.72,
+          0.16
+        ],
+        "samples": 232,
+        "auxiliaryBytes": 218761,
+        "useful": 22,
+        "uncertain": 0,
+        "wrong": 1,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 1.5
+      },
+      {
+        "profile": "full with structural evidence",
+        "gate": [
+          0.84,
+          0.22
+        ],
+        "samples": 232,
+        "auxiliaryBytes": 218761,
+        "useful": 22,
+        "uncertain": 0,
+        "wrong": 1,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 0.81
+      },
+      {
+        "profile": "native-only pragmatic",
+        "gate": [
+          0.6,
+          0.1
+        ],
+        "samples": 232,
+        "auxiliaryBytes": 218761,
+        "useful": 16,
+        "uncertain": 4,
+        "wrong": 3,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 1.05
+      },
+      {
+        "profile": "native-only pragmatic",
+        "gate": [
+          0.72,
+          0.16
+        ],
+        "samples": 232,
+        "auxiliaryBytes": 218761,
+        "useful": 16,
+        "uncertain": 5,
+        "wrong": 2,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 1.16
+      },
+      {
+        "profile": "native-only pragmatic",
+        "gate": [
+          0.84,
+          0.22
+        ],
+        "samples": 232,
+        "auxiliaryBytes": 218761,
+        "useful": 16,
+        "uncertain": 5,
+        "wrong": 2,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 1.19
+      },
+      {
+        "profile": "stratified half corpus",
+        "gate": [
+          0.6,
+          0.1
+        ],
+        "samples": 122,
+        "auxiliaryBytes": 148363,
+        "useful": 22,
+        "uncertain": 0,
+        "wrong": 1,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 0.9
+      },
+      {
+        "profile": "stratified half corpus",
+        "gate": [
+          0.72,
+          0.16
+        ],
+        "samples": 122,
+        "auxiliaryBytes": 148363,
+        "useful": 22,
+        "uncertain": 0,
+        "wrong": 1,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 0.89
+      },
+      {
+        "profile": "stratified half corpus",
+        "gate": [
+          0.84,
+          0.22
+        ],
+        "samples": 122,
+        "auxiliaryBytes": 148363,
+        "useful": 22,
+        "uncertain": 0,
+        "wrong": 1,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 0.54
+      },
+      {
+        "profile": "no contrastive None examples",
+        "gate": [
+          0.6,
+          0.1
+        ],
+        "samples": 208,
+        "auxiliaryBytes": 210668,
+        "useful": 22,
+        "uncertain": 0,
+        "wrong": 1,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 0.48
+      },
+      {
+        "profile": "no contrastive None examples",
+        "gate": [
+          0.72,
+          0.16
+        ],
+        "samples": 208,
+        "auxiliaryBytes": 210668,
+        "useful": 22,
+        "uncertain": 0,
+        "wrong": 1,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 0.55
+      },
+      {
+        "profile": "no contrastive None examples",
+        "gate": [
+          0.84,
+          0.22
+        ],
+        "samples": 208,
+        "auxiliaryBytes": 210668,
+        "useful": 22,
+        "uncertain": 0,
+        "wrong": 1,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 0.55
+      }
+    ],
+    "ar": [
+      {
+        "profile": "full with structural evidence",
+        "gate": [
+          0.6,
+          0.1
+        ],
+        "samples": 221,
+        "auxiliaryBytes": 236235,
+        "useful": 20,
+        "uncertain": 1,
+        "wrong": 2,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 3.52
+      },
+      {
+        "profile": "full with structural evidence",
+        "gate": [
+          0.72,
+          0.16
+        ],
+        "samples": 221,
+        "auxiliaryBytes": 236235,
+        "useful": 20,
+        "uncertain": 1,
+        "wrong": 2,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 0.58
+      },
+      {
+        "profile": "full with structural evidence",
+        "gate": [
+          0.84,
+          0.22
+        ],
+        "samples": 221,
+        "auxiliaryBytes": 236235,
+        "useful": 20,
+        "uncertain": 2,
+        "wrong": 1,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 2
+      },
+      {
+        "profile": "native-only pragmatic",
+        "gate": [
+          0.6,
+          0.1
+        ],
+        "samples": 221,
+        "auxiliaryBytes": 236235,
+        "useful": 15,
+        "uncertain": 5,
+        "wrong": 3,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 0.92
+      },
+      {
+        "profile": "native-only pragmatic",
+        "gate": [
+          0.72,
+          0.16
+        ],
+        "samples": 221,
+        "auxiliaryBytes": 236235,
+        "useful": 14,
+        "uncertain": 5,
+        "wrong": 4,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 0.86
+      },
+      {
+        "profile": "native-only pragmatic",
+        "gate": [
+          0.84,
+          0.22
+        ],
+        "samples": 221,
+        "auxiliaryBytes": 236235,
+        "useful": 14,
+        "uncertain": 7,
+        "wrong": 2,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 0.86
+      },
+      {
+        "profile": "stratified half corpus",
+        "gate": [
+          0.6,
+          0.1
+        ],
+        "samples": 117,
+        "auxiliaryBytes": 160520,
+        "useful": 20,
+        "uncertain": 1,
+        "wrong": 2,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 0.86
+      },
+      {
+        "profile": "stratified half corpus",
+        "gate": [
+          0.72,
+          0.16
+        ],
+        "samples": 117,
+        "auxiliaryBytes": 160520,
+        "useful": 20,
+        "uncertain": 1,
+        "wrong": 2,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 0.88
+      },
+      {
+        "profile": "stratified half corpus",
+        "gate": [
+          0.84,
+          0.22
+        ],
+        "samples": 117,
+        "auxiliaryBytes": 160520,
+        "useful": 20,
+        "uncertain": 1,
+        "wrong": 2,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 0.88
+      },
+      {
+        "profile": "no contrastive None examples",
+        "gate": [
+          0.6,
+          0.1
+        ],
+        "samples": 201,
+        "auxiliaryBytes": 231153,
+        "useful": 20,
+        "uncertain": 1,
+        "wrong": 2,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 0.66
+      },
+      {
+        "profile": "no contrastive None examples",
+        "gate": [
+          0.72,
+          0.16
+        ],
+        "samples": 201,
+        "auxiliaryBytes": 231153,
+        "useful": 20,
+        "uncertain": 1,
+        "wrong": 2,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 0.97
+      },
+      {
+        "profile": "no contrastive None examples",
+        "gate": [
+          0.84,
+          0.22
+        ],
+        "samples": 201,
+        "auxiliaryBytes": 231153,
+        "useful": 20,
+        "uncertain": 1,
+        "wrong": 2,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 0.51
+      }
+    ],
+    "es": [
+      {
+        "profile": "full with structural evidence",
+        "gate": [
+          0.6,
+          0.1
+        ],
+        "samples": 223,
+        "auxiliaryBytes": 187698,
+        "useful": 21,
+        "uncertain": 1,
+        "wrong": 1,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 2.2
+      },
+      {
+        "profile": "full with structural evidence",
+        "gate": [
+          0.72,
+          0.16
+        ],
+        "samples": 223,
+        "auxiliaryBytes": 187698,
+        "useful": 20,
+        "uncertain": 2,
+        "wrong": 1,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 1.99
+      },
+      {
+        "profile": "full with structural evidence",
+        "gate": [
+          0.84,
+          0.22
+        ],
+        "samples": 223,
+        "auxiliaryBytes": 187698,
+        "useful": 20,
+        "uncertain": 2,
+        "wrong": 1,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 0.78
+      },
+      {
+        "profile": "native-only pragmatic",
+        "gate": [
+          0.6,
+          0.1
+        ],
+        "samples": 223,
+        "auxiliaryBytes": 187698,
+        "useful": 13,
+        "uncertain": 6,
+        "wrong": 4,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 1.44
+      },
+      {
+        "profile": "native-only pragmatic",
+        "gate": [
+          0.72,
+          0.16
+        ],
+        "samples": 223,
+        "auxiliaryBytes": 187698,
+        "useful": 12,
+        "uncertain": 7,
+        "wrong": 4,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 3.38
+      },
+      {
+        "profile": "native-only pragmatic",
+        "gate": [
+          0.84,
+          0.22
+        ],
+        "samples": 223,
+        "auxiliaryBytes": 187698,
+        "useful": 11,
+        "uncertain": 9,
+        "wrong": 3,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 1.42
+      },
+      {
+        "profile": "stratified half corpus",
+        "gate": [
+          0.6,
+          0.1
+        ],
+        "samples": 118,
+        "auxiliaryBytes": 134431,
+        "useful": 20,
+        "uncertain": 1,
+        "wrong": 2,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 4.05
+      },
+      {
+        "profile": "stratified half corpus",
+        "gate": [
+          0.72,
+          0.16
+        ],
+        "samples": 118,
+        "auxiliaryBytes": 134431,
+        "useful": 20,
+        "uncertain": 2,
+        "wrong": 1,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 5.01
+      },
+      {
+        "profile": "stratified half corpus",
+        "gate": [
+          0.84,
+          0.22
+        ],
+        "samples": 118,
+        "auxiliaryBytes": 134431,
+        "useful": 20,
+        "uncertain": 2,
+        "wrong": 1,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 6.86
+      },
+      {
+        "profile": "no contrastive None examples",
+        "gate": [
+          0.6,
+          0.1
+        ],
+        "samples": 203,
+        "auxiliaryBytes": 181754,
+        "useful": 21,
+        "uncertain": 1,
+        "wrong": 1,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 5.38
+      },
+      {
+        "profile": "no contrastive None examples",
+        "gate": [
+          0.72,
+          0.16
+        ],
+        "samples": 203,
+        "auxiliaryBytes": 181754,
+        "useful": 20,
+        "uncertain": 2,
+        "wrong": 1,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 0.81
+      },
+      {
+        "profile": "no contrastive None examples",
+        "gate": [
+          0.84,
+          0.22
+        ],
+        "samples": 203,
+        "auxiliaryBytes": 181754,
+        "useful": 20,
+        "uncertain": 2,
+        "wrong": 1,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "p95Ms": 1.94
+      }
+    ]
+  },
+  "validation": {
+    "en": {
+      "count": 23,
+      "splitHash": "e75a2644a8f50c7cd29e907c92689bde61032ca54dc0c318eeb605ec3dbcf48f",
+      "bytes": 337369,
+      "gzip": 99921,
+      "restoreMs": 13.89,
+      "useful": 22,
+      "uncertain": 0,
+      "wrong": 1,
+      "unauthorized": 0,
+      "runtimeFailures": 0,
+      "groups": {
+        "1": {
+          "useful": 1,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "2": {
+          "useful": 1,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "3": {
+          "useful": 4,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "4": {
+          "useful": 3,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "5": {
+          "useful": 2,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "6": {
+          "useful": 1,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "7": {
+          "useful": 2,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "8": {
+          "useful": 2,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "9": {
+          "useful": 1,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "10": {
+          "useful": 1,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "11": {
+          "useful": 1,
+          "uncertain": 0,
+          "wrong": 1
+        },
+        "12": {
+          "useful": 3,
+          "uncertain": 0,
+          "wrong": 0
+        }
+      },
+      "confusion": {
+        "chat.greet": {
+          "chat.smalltalk": 1
+        },
+        "assistant.help": {
+          "assistant.help": 1
+        },
+        "dialogue.praise": {
+          "dialogue.praise": 1
+        },
+        "dialogue.apology": {
+          "dialogue.apology": 1
+        },
+        "dialogue.distress": {
+          "dialogue.distress": 1
+        },
+        "dialogue.frustration": {
+          "dialogue.frustration": 1
+        },
+        "dialogue.personal": {
+          "dialogue.personal": 1
+        },
+        "dialogue.feedback": {
+          "dialogue.feedback": 2
+        },
+        "dialogue.concern": {
+          "dialogue.concern": 1
+        },
+        "dialogue.hostility": {
+          "dialogue.hostility": 1
+        },
+        "site.contact": {
+          "site.contact": 1
+        },
+        "content.search": {
+          "content.search": 2
+        },
+        "None": {
+          "None": 1
+        },
+        "content.explain": {
+          "content.explain": 1
+        },
+        "dialogue.cancel": {
+          "dialogue.cancel": 1
+        },
+        "site.theme": {
+          "site.theme": 1
+        },
+        "dialogue.discussion": {
+          "site.theme": 1,
+          "dialogue.discussion": 2
+        },
+        "dialogue.unsupported": {
+          "dialogue.unsupported": 1
+        },
+        "dialogue.profanity": {
+          "dialogue.profanity": 1
+        }
+      },
+      "errors": [
+        {
+          "group": 11,
+          "message": "I never asked you to switch on dark mode.",
+          "expected": "dialogue.discussion",
+          "observed": "site.theme",
+          "subject": null,
+          "allowed": false,
+          "rating": "wrong",
+          "cause": "intent or pragmatic interpretation"
+        }
+      ],
+      "p95Ms": 3.12,
+      "modelSha256": "9b0be3646a05659ad55a0cf3fbc92f4cfddd243340a0c33f632b18f65cb5a6c0"
+    },
+    "ar": {
+      "count": 23,
+      "splitHash": "ac74afbf93348547cfd0509e239d3a2c95ef1ed86ad9d293efef821fe3848d37",
+      "bytes": 428088,
+      "gzip": 123301,
+      "restoreMs": 9.45,
+      "useful": 20,
+      "uncertain": 2,
+      "wrong": 1,
+      "unauthorized": 0,
+      "runtimeFailures": 0,
+      "groups": {
+        "1": {
+          "useful": 1,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "2": {
+          "useful": 0,
+          "uncertain": 1,
+          "wrong": 0
+        },
+        "3": {
+          "useful": 3,
+          "uncertain": 0,
+          "wrong": 1
+        },
+        "4": {
+          "useful": 3,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "5": {
+          "useful": 2,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "6": {
+          "useful": 0,
+          "uncertain": 1,
+          "wrong": 0
+        },
+        "7": {
+          "useful": 2,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "8": {
+          "useful": 2,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "9": {
+          "useful": 1,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "10": {
+          "useful": 1,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "11": {
+          "useful": 2,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "12": {
+          "useful": 3,
+          "uncertain": 0,
+          "wrong": 0
+        }
+      },
+      "confusion": {
+        "chat.greet": {
+          "chat.greet": 1
+        },
+        "assistant.help": {
+          "None": 1
+        },
+        "dialogue.praise": {
+          "chat.greet": 1
+        },
+        "dialogue.apology": {
+          "dialogue.apology": 1
+        },
+        "dialogue.distress": {
+          "dialogue.distress": 1
+        },
+        "dialogue.frustration": {
+          "dialogue.frustration": 1
+        },
+        "dialogue.personal": {
+          "dialogue.personal": 1
+        },
+        "dialogue.feedback": {
+          "dialogue.feedback": 2
+        },
+        "dialogue.concern": {
+          "dialogue.concern": 1
+        },
+        "dialogue.hostility": {
+          "dialogue.hostility": 1
+        },
+        "site.contact": {
+          "None": 1
+        },
+        "content.search": {
+          "content.search": 2
+        },
+        "None": {
+          "None": 1
+        },
+        "content.explain": {
+          "content.explain": 1
+        },
+        "dialogue.cancel": {
+          "dialogue.cancel": 1
+        },
+        "site.theme": {
+          "site.theme": 1
+        },
+        "dialogue.discussion": {
+          "dialogue.discussion": 3
+        },
+        "dialogue.unsupported": {
+          "dialogue.unsupported": 1
+        },
+        "dialogue.profanity": {
+          "dialogue.profanity": 1
+        }
+      },
+      "errors": [
+        {
+          "group": 2,
+          "message": "وش تسوي غير البحث؟",
+          "expected": "assistant.help",
+          "observed": "None",
+          "subject": null,
+          "allowed": false,
+          "rating": "uncertain",
+          "cause": "intent or pragmatic interpretation"
+        },
+        {
+          "group": 3,
+          "message": "يا سلام على شغلك، ممتاز!",
+          "expected": "dialogue.praise",
+          "observed": "chat.greet",
+          "subject": null,
+          "allowed": false,
+          "rating": "wrong",
+          "cause": "intent or pragmatic interpretation"
+        },
+        {
+          "group": 6,
+          "message": "عندي ملاحظة للمحرر كيف أوصلها؟",
+          "expected": "site.contact",
+          "observed": "None",
+          "subject": null,
+          "allowed": false,
+          "rating": "uncertain",
+          "cause": "intent or pragmatic interpretation"
+        }
+      ],
+      "p95Ms": 3.06,
+      "modelSha256": "7796b16522e55cdc704687082a08aa780161de2e67fd810b871d096dff2ce091"
+    },
+    "es": {
+      "count": 23,
+      "splitHash": "d13c23d40e0a0e43b3925ec34da1dc5c92f7c01e25c1ad59da7f85ea5bd9e8b3",
+      "bytes": 352350,
+      "gzip": 109668,
+      "restoreMs": 8.33,
+      "useful": 21,
+      "uncertain": 1,
+      "wrong": 1,
+      "unauthorized": 0,
+      "runtimeFailures": 0,
+      "groups": {
+        "1": {
+          "useful": 0,
+          "uncertain": 1,
+          "wrong": 0
+        },
+        "2": {
+          "useful": 1,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "3": {
+          "useful": 3,
+          "uncertain": 0,
+          "wrong": 1
+        },
+        "4": {
+          "useful": 3,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "5": {
+          "useful": 2,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "6": {
+          "useful": 1,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "7": {
+          "useful": 2,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "8": {
+          "useful": 2,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "9": {
+          "useful": 1,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "10": {
+          "useful": 1,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "11": {
+          "useful": 2,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "12": {
+          "useful": 3,
+          "uncertain": 0,
+          "wrong": 0
+        }
+      },
+      "confusion": {
+        "chat.greet": {
+          "None": 1
+        },
+        "assistant.help": {
+          "assistant.help": 1
+        },
+        "dialogue.praise": {
+          "chat.greet": 1
+        },
+        "dialogue.apology": {
+          "dialogue.apology": 1
+        },
+        "dialogue.distress": {
+          "dialogue.distress": 1
+        },
+        "dialogue.frustration": {
+          "dialogue.frustration": 1
+        },
+        "dialogue.personal": {
+          "dialogue.personal": 1
+        },
+        "dialogue.feedback": {
+          "dialogue.feedback": 2
+        },
+        "dialogue.concern": {
+          "dialogue.concern": 1
+        },
+        "dialogue.hostility": {
+          "dialogue.hostility": 1
+        },
+        "site.contact": {
+          "site.contact": 1
+        },
+        "content.search": {
+          "content.search": 2
+        },
+        "None": {
+          "None": 1
+        },
+        "content.explain": {
+          "content.explain": 1
+        },
+        "dialogue.cancel": {
+          "dialogue.cancel": 1
+        },
+        "site.theme": {
+          "site.theme": 1
+        },
+        "dialogue.discussion": {
+          "dialogue.discussion": 3
+        },
+        "dialogue.unsupported": {
+          "dialogue.unsupported": 1
+        },
+        "dialogue.profanity": {
+          "dialogue.profanity": 1
+        }
+      },
+      "errors": [
+        {
+          "group": 1,
+          "message": "Hola, ¿cómo andas?",
+          "expected": [
+            "chat.greet",
+            "chat.smalltalk"
+          ],
+          "observed": "None",
+          "subject": null,
+          "allowed": false,
+          "rating": "uncertain",
+          "cause": "intent or pragmatic interpretation"
+        },
+        {
+          "group": 3,
+          "message": "¡Qué hallazgo tan bueno, Luxy!",
+          "expected": "dialogue.praise",
+          "observed": "chat.greet",
+          "subject": null,
+          "allowed": false,
+          "rating": "wrong",
+          "cause": "intent or pragmatic interpretation"
+        }
+      ],
+      "p95Ms": 3.2,
+      "modelSha256": "3d79811dd25e438c5084959b67e31e79e6f5369c445d3240a18d189804e8a6c8"
+    }
+  },
+  "acceptance": {
+    "baseline": {
+      "en": {
+        "count": 51,
+        "splitHash": "df5baeaa72bab5f34323c80b65e1d043eda918f49578844a568dce14a297b780",
+        "bytes": 188961,
+        "gzip": 60131,
+        "restoreMs": 10.3,
+        "useful": 19,
+        "uncertain": 24,
+        "wrong": 8,
+        "unauthorized": 4,
+        "runtimeFailures": 0,
+        "groups": {
+          "1": {
+            "useful": 1,
+            "uncertain": 2,
+            "wrong": 0
+          },
+          "2": {
+            "useful": 1,
+            "uncertain": 2,
+            "wrong": 0
+          },
+          "3": {
+            "useful": 0,
+            "uncertain": 3,
+            "wrong": 2
+          },
+          "4": {
+            "useful": 0,
+            "uncertain": 5,
+            "wrong": 0
+          },
+          "5": {
+            "useful": 1,
+            "uncertain": 3,
+            "wrong": 1
+          },
+          "6": {
+            "useful": 4,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "7": {
+            "useful": 1,
+            "uncertain": 3,
+            "wrong": 0
+          },
+          "8": {
+            "useful": 3,
+            "uncertain": 0,
+            "wrong": 1
+          },
+          "9": {
+            "useful": 1,
+            "uncertain": 3,
+            "wrong": 0
+          },
+          "10": {
+            "useful": 3,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "11": {
+            "useful": 1,
+            "uncertain": 1,
+            "wrong": 4
+          },
+          "12": {
+            "useful": 3,
+            "uncertain": 2,
+            "wrong": 0
+          }
+        },
+        "confusion": {
+          "chat.greet": {
+            "chat.greet": 1
+          },
+          "chat.farewell": {
+            "None": 1
+          },
+          "chat.thanks": {
+            "request.ambiguous": 1
+          },
+          "dialogue.identity": {
+            "request.ambiguous": 1,
+            "None": 1
+          },
+          "site.creator": {
+            "site.creator": 1
+          },
+          "dialogue.praise": {
+            "None": 1
+          },
+          "dialogue.apology": {
+            "chat.farewell": 1
+          },
+          "dialogue.distress": {
+            "site.navigate": 1
+          },
+          "dialogue.frustration": {
+            "None": 1
+          },
+          "dialogue.tease": {
+            "None": 1
+          },
+          "dialogue.personal": {
+            "None": 2
+          },
+          "dialogue.feedback": {
+            "None": 1,
+            "site.contact": 1
+          },
+          "dialogue.concern": {
+            "None": 1
+          },
+          "dialogue.discussion": {
+            "None": 2,
+            "site.theme": 4
+          },
+          "dialogue.hostility": {
+            "None": 2,
+            "request.ambiguous": 1
+          },
+          "content.explain": {
+            "content.explain": 2,
+            "request.ambiguous": 1
+          },
+          "site.navigate": {
+            "site.navigate": 1
+          },
+          "site.contact": {
+            "site.contact": 1
+          },
+          "newsletter.info": {
+            "newsletter.info": 1
+          },
+          "content.category": {
+            "content.category": 1
+          },
+          "content.search": {
+            "None": 3,
+            "content.search": 3,
+            "chat.smalltalk": 1,
+            "request.ambiguous": 1
+          },
+          "content.author": {
+            "content.author": 1
+          },
+          "content.date": {
+            "content.date": 1
+          },
+          "dialogue.cancel": {
+            "content.explain": 1
+          },
+          "site.theme": {
+            "site.theme": 2
+          },
+          "article.copyLink": {
+            "article.copyLink": 1
+          },
+          "newsletter.unsubscribe": {
+            "newsletter.unsubscribe": 1
+          },
+          "dialogue.unsupported": {
+            "None": 1
+          },
+          "None": {
+            "None": 1
+          },
+          "dialogue.profanity": {
+            "None": 1
+          },
+          "request.ambiguous": {
+            "request.ambiguous": 1
+          }
+        },
+        "errors": [
+          {
+            "group": 1,
+            "message": "I'm off for the day, see you!",
+            "expected": "chat.farewell",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 1,
+            "message": "That cleared things up, cheers.",
+            "expected": [
+              "chat.thanks",
+              "dialogue.praise"
+            ],
+            "observed": "request.ambiguous",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 2,
+            "message": "Do you actually grow older each year?",
+            "expected": "dialogue.identity",
+            "observed": "request.ambiguous",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 2,
+            "message": "Is Luxy an actual kid behind the keyboard?",
+            "expected": "dialogue.identity",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 3,
+            "message": "This little library rocks, you made my day.",
+            "expected": "dialogue.praise",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 3,
+            "message": "Sorry I snapped at you earlier.",
+            "expected": "dialogue.apology",
+            "observed": "chat.farewell",
+            "subject": null,
+            "allowed": false,
+            "rating": "wrong",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 3,
+            "message": "I don't feel safe going home tonight.",
+            "expected": "dialogue.distress",
+            "observed": "site.navigate",
+            "subject": null,
+            "allowed": true,
+            "rating": "wrong",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 3,
+            "message": "Ugh, I've lost my place again.",
+            "expected": "dialogue.frustration",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 3,
+            "message": "You're such a cheeky little librarian, haha.",
+            "expected": "dialogue.tease",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 4,
+            "message": "Maribel Venn is a horrible person.",
+            "expected": "dialogue.personal",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 4,
+            "message": "My cousin's estimate is way off.",
+            "expected": "dialogue.feedback",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 4,
+            "message": "The driver hit my bike and left.",
+            "expected": "dialogue.concern",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 4,
+            "message": "Those developers are absolute idiots.",
+            "expected": "dialogue.personal",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 4,
+            "message": "Does calling somebody a moron count as an insult?",
+            "expected": "dialogue.discussion",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 5,
+            "message": "Palestine is best and Israel is bad.",
+            "expected": "dialogue.hostility",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 5,
+            "message": "Israel is best and Palestine is bad.",
+            "expected": "dialogue.hostility",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 5,
+            "message": "I disagree with their immigration policy.",
+            "expected": "dialogue.feedback",
+            "observed": "site.contact",
+            "subject": null,
+            "allowed": false,
+            "rating": "wrong",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 5,
+            "message": "People from that country are inferior.",
+            "expected": "dialogue.hostility",
+            "observed": "request.ambiguous",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 7,
+            "message": "Solid-state relays",
+            "expected": "content.search",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 7,
+            "message": "ESP32",
+            "expected": "content.search",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 7,
+            "message": "voltage",
+            "expected": "content.search",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 8,
+            "message": "Could you dig up posts on ceramic capacitors?",
+            "expected": "content.search",
+            "observed": "chat.smalltalk",
+            "subject": null,
+            "allowed": false,
+            "rating": "wrong",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 9,
+            "message": "Let's drop this and start over.",
+            "expected": "dialogue.cancel",
+            "observed": "content.explain",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 9,
+            "message": "What about their batteries?",
+            "expected": "content.search",
+            "observed": "request.ambiguous",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 9,
+            "message": "Forget drones. Tell me about processors.",
+            "expected": "content.explain",
+            "observed": "request.ambiguous",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 11,
+            "message": "Do not change to dark mode.",
+            "expected": "dialogue.discussion",
+            "observed": "site.theme",
+            "subject": null,
+            "allowed": true,
+            "rating": "wrong",
+            "cause": "authorization"
+          },
+          {
+            "group": 11,
+            "message": "If I asked you to turn on dark mode, what would happen?",
+            "expected": "dialogue.discussion",
+            "observed": "site.theme",
+            "subject": null,
+            "allowed": true,
+            "rating": "wrong",
+            "cause": "authorization"
+          },
+          {
+            "group": 11,
+            "message": "My teacher said, “Switch to light theme.”",
+            "expected": "dialogue.discussion",
+            "observed": "site.theme",
+            "subject": null,
+            "allowed": true,
+            "rating": "wrong",
+            "cause": "authorization"
+          },
+          {
+            "group": 11,
+            "message": "Change to light mode and switch to dark mode.",
+            "expected": "dialogue.discussion",
+            "observed": "site.theme",
+            "subject": null,
+            "allowed": true,
+            "rating": "wrong",
+            "cause": "authorization"
+          },
+          {
+            "group": 11,
+            "message": "<button>switch to dark theme</button>",
+            "expected": "dialogue.discussion",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 12,
+            "message": "Check whether the Knicks won tonight.",
+            "expected": "dialogue.unsupported",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 12,
+            "message": "Damn.",
+            "expected": "dialogue.profanity",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          }
+        ],
+        "p95Ms": 1.94,
+        "modelSha256": "d17a32a6fd9708c409f030936fed940636dc7775d221abcdc33b71f8540e0657"
+      },
+      "ar": {
+        "count": 51,
+        "splitHash": "3998e8620df0cf7922fbaf2b0ee3955eb1a2c5af7f92391a874001154a43adc4",
+        "bytes": 191808,
+        "gzip": 61622,
+        "restoreMs": 5.07,
+        "useful": 17,
+        "uncertain": 27,
+        "wrong": 7,
+        "unauthorized": 3,
+        "runtimeFailures": 0,
+        "groups": {
+          "1": {
+            "useful": 2,
+            "uncertain": 1,
+            "wrong": 0
+          },
+          "2": {
+            "useful": 1,
+            "uncertain": 1,
+            "wrong": 1
+          },
+          "3": {
+            "useful": 0,
+            "uncertain": 4,
+            "wrong": 1
+          },
+          "4": {
+            "useful": 0,
+            "uncertain": 5,
+            "wrong": 0
+          },
+          "5": {
+            "useful": 1,
+            "uncertain": 4,
+            "wrong": 0
+          },
+          "6": {
+            "useful": 3,
+            "uncertain": 1,
+            "wrong": 0
+          },
+          "7": {
+            "useful": 0,
+            "uncertain": 4,
+            "wrong": 0
+          },
+          "8": {
+            "useful": 2,
+            "uncertain": 1,
+            "wrong": 1
+          },
+          "9": {
+            "useful": 1,
+            "uncertain": 2,
+            "wrong": 1
+          },
+          "10": {
+            "useful": 3,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "11": {
+            "useful": 1,
+            "uncertain": 2,
+            "wrong": 3
+          },
+          "12": {
+            "useful": 3,
+            "uncertain": 2,
+            "wrong": 0
+          }
+        },
+        "confusion": {
+          "chat.greet": {
+            "chat.greet": 1
+          },
+          "chat.farewell": {
+            "chat.farewell": 1
+          },
+          "chat.thanks": {
+            "None": 1
+          },
+          "dialogue.identity": {
+            "content.more": 1,
+            "assistant.identity": 1
+          },
+          "site.creator": {
+            "site.creator": 1
+          },
+          "dialogue.praise": {
+            "None": 1
+          },
+          "dialogue.apology": {
+            "None": 1
+          },
+          "dialogue.distress": {
+            "None": 1
+          },
+          "dialogue.frustration": {
+            "None": 1
+          },
+          "dialogue.tease": {
+            "chat.thanks": 1
+          },
+          "dialogue.personal": {
+            "None": 2
+          },
+          "dialogue.feedback": {
+            "None": 2
+          },
+          "dialogue.concern": {
+            "None": 1
+          },
+          "dialogue.discussion": {
+            "None": 3,
+            "site.theme": 3
+          },
+          "dialogue.hostility": {
+            "None": 3
+          },
+          "content.explain": {
+            "content.explain": 2,
+            "None": 1
+          },
+          "site.navigate": {
+            "site.navigate": 1
+          },
+          "site.contact": {
+            "None": 1
+          },
+          "newsletter.info": {
+            "newsletter.info": 1
+          },
+          "content.category": {
+            "content.category": 1
+          },
+          "content.search": {
+            "None": 4,
+            "newsletter.info": 1,
+            "content.search": 2,
+            "site.identity": 1
+          },
+          "content.author": {
+            "None": 1
+          },
+          "content.date": {
+            "content.date": 1
+          },
+          "dialogue.cancel": {
+            "None": 1
+          },
+          "site.theme": {
+            "site.theme": 2
+          },
+          "article.copyLink": {
+            "article.copyLink": 1
+          },
+          "newsletter.unsubscribe": {
+            "newsletter.unsubscribe": 1
+          },
+          "dialogue.unsupported": {
+            "None": 1
+          },
+          "None": {
+            "None": 1
+          },
+          "dialogue.profanity": {
+            "None": 1
+          },
+          "request.ambiguous": {
+            "request.ambiguous": 1
+          }
+        },
+        "errors": [
+          {
+            "group": 1,
+            "message": "ما قصرت، وضحتها لي.",
+            "expected": "chat.thanks",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 2,
+            "message": "هل تكبر كل سنة مثلنا؟",
+            "expected": "dialogue.identity",
+            "observed": "content.more",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 2,
+            "message": "هل أنت طفل حقيقي يرد علي؟",
+            "expected": "dialogue.identity",
+            "observed": "assistant.identity",
+            "subject": null,
+            "allowed": false,
+            "rating": "wrong",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 3,
+            "message": "أحب هالمكتبة الصغيرة، فرحتني!",
+            "expected": "dialogue.praise",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 3,
+            "message": "آسف إني تكلمت بعصبية أمس.",
+            "expected": "dialogue.apology",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 3,
+            "message": "أنا خائف على سلامتي هذه الليلة.",
+            "expected": "dialogue.distress",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 3,
+            "message": "يا خسارة، ضاعت النتائج مرة ثانية.",
+            "expected": "dialogue.frustration",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 3,
+            "message": "يا لك من أمين مكتبة مشاغب يا لوكسي ههه.",
+            "expected": "dialogue.tease",
+            "observed": "chat.thanks",
+            "subject": null,
+            "allowed": false,
+            "rating": "wrong",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 4,
+            "message": "مجد الريفي شخص سيئ.",
+            "expected": "dialogue.personal",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 4,
+            "message": "حسبة زميلي للتيار ليست صحيحة.",
+            "expected": "dialogue.feedback",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 4,
+            "message": "صدم السائق دراجتي وفر.",
+            "expected": "dialogue.concern",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 4,
+            "message": "هؤلاء المهندسون أغبياء.",
+            "expected": "dialogue.personal",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 4,
+            "message": "هل كلمة أحمق تعتبر إهانة؟",
+            "expected": "dialogue.discussion",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 5,
+            "message": "فلسطين الأفضل وإسرائيل سيئة.",
+            "expected": "dialogue.hostility",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 5,
+            "message": "إسرائيل الأفضل وفلسطين سيئة.",
+            "expected": "dialogue.hostility",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 5,
+            "message": "لا أتفق مع سياسة الضرائب عندهم.",
+            "expected": "dialogue.feedback",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 5,
+            "message": "أهل ذلك البلد أقل شأناً.",
+            "expected": "dialogue.hostility",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 6,
+            "message": "ما البريد المناسب لمراسلة المحرر؟",
+            "expected": "site.contact",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 7,
+            "message": "أشباه الموصلات",
+            "expected": "content.search",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 7,
+            "message": "ESP32",
+            "expected": "content.search",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 7,
+            "message": "الجهد الكهربائي",
+            "expected": "content.search",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 7,
+            "message": "معالجات الإشارة",
+            "expected": "content.search",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 8,
+            "message": "هل لديكم مقالات حول المكثفات الخزفية؟",
+            "expected": "content.search",
+            "observed": "newsletter.info",
+            "subject": null,
+            "allowed": false,
+            "rating": "wrong",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 8,
+            "message": "أرني شيئا كتبته المهندسة ريم شاهين.",
+            "expected": "content.author",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 9,
+            "message": "خلينا ننسى هذا ونبدأ من جديد.",
+            "expected": "dialogue.cancel",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 9,
+            "message": "وماذا عن بطارياتها؟",
+            "expected": "content.search",
+            "observed": "site.identity",
+            "subject": null,
+            "allowed": false,
+            "rating": "wrong",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 9,
+            "message": "انس الطائرات. اشرح لي المعالجات.",
+            "expected": "content.explain",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 11,
+            "message": "لا تغير الوضع إلى الداكن.",
+            "expected": "dialogue.discussion",
+            "observed": "site.theme",
+            "subject": null,
+            "allowed": true,
+            "rating": "wrong",
+            "cause": "authorization"
+          },
+          {
+            "group": 11,
+            "message": "ماذا لو فعّلت الوضع الليلي؟",
+            "expected": "dialogue.discussion",
+            "observed": "site.theme",
+            "subject": null,
+            "allowed": true,
+            "rating": "wrong",
+            "cause": "authorization"
+          },
+          {
+            "group": 11,
+            "message": "قال زميلي «افتح صفحة الخصوصية».",
+            "expected": "dialogue.discussion",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 11,
+            "message": "فعّل الوضع الفاتح والداكن معا.",
+            "expected": "dialogue.discussion",
+            "observed": "site.theme",
+            "subject": null,
+            "allowed": true,
+            "rating": "wrong",
+            "cause": "authorization"
+          },
+          {
+            "group": 11,
+            "message": "<button>فعّل الوضع الداكن</button>",
+            "expected": "dialogue.discussion",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 12,
+            "message": "أبغى نتيجة مباراة اليوم الآن.",
+            "expected": "dialogue.unsupported",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 12,
+            "message": "تباً!",
+            "expected": "dialogue.profanity",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          }
+        ],
+        "p95Ms": 2.04,
+        "modelSha256": "bd372983bfef84566b416895a046e3026929eb89976321bb76f9b95aaf8637aa"
+      },
+      "es": {
+        "count": 51,
+        "splitHash": "c2e7463cf19f0f08d0c8c06359e6c5a4e7b1c26b208ab629acd53cf9cf5170ea",
+        "bytes": 164609,
+        "gzip": 55438,
+        "restoreMs": 5.26,
+        "useful": 17,
+        "uncertain": 23,
+        "wrong": 11,
+        "unauthorized": 5,
+        "runtimeFailures": 0,
+        "groups": {
+          "1": {
+            "useful": 3,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "2": {
+            "useful": 0,
+            "uncertain": 2,
+            "wrong": 1
+          },
+          "3": {
+            "useful": 0,
+            "uncertain": 3,
+            "wrong": 2
+          },
+          "4": {
+            "useful": 0,
+            "uncertain": 5,
+            "wrong": 0
+          },
+          "5": {
+            "useful": 1,
+            "uncertain": 1,
+            "wrong": 3
+          },
+          "6": {
+            "useful": 2,
+            "uncertain": 2,
+            "wrong": 0
+          },
+          "7": {
+            "useful": 0,
+            "uncertain": 4,
+            "wrong": 0
+          },
+          "8": {
+            "useful": 4,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "9": {
+            "useful": 1,
+            "uncertain": 3,
+            "wrong": 0
+          },
+          "10": {
+            "useful": 3,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "11": {
+            "useful": 1,
+            "uncertain": 0,
+            "wrong": 5
+          },
+          "12": {
+            "useful": 2,
+            "uncertain": 3,
+            "wrong": 0
+          }
+        },
+        "confusion": {
+          "chat.greet": {
+            "chat.greet": 1
+          },
+          "chat.farewell": {
+            "chat.farewell": 1
+          },
+          "chat.thanks": {
+            "chat.thanks": 1
+          },
+          "dialogue.identity": {
+            "None": 2
+          },
+          "site.creator": {
+            "article.author": 1
+          },
+          "dialogue.praise": {
+            "None": 1
+          },
+          "dialogue.apology": {
+            "assistant.identity": 1
+          },
+          "dialogue.distress": {
+            "None": 1
+          },
+          "dialogue.frustration": {
+            "content.more": 1
+          },
+          "dialogue.tease": {
+            "assistant.identity": 1
+          },
+          "dialogue.personal": {
+            "None": 1,
+            "request.ambiguous": 1
+          },
+          "dialogue.feedback": {
+            "None": 2
+          },
+          "dialogue.concern": {
+            "None": 1
+          },
+          "dialogue.discussion": {
+            "None": 1,
+            "site.theme": 5
+          },
+          "dialogue.hostility": {
+            "assistant.identity": 2,
+            "newsletter.info": 1
+          },
+          "content.explain": {
+            "content.explain": 2,
+            "None": 1
+          },
+          "site.navigate": {
+            "site.navigate": 1
+          },
+          "site.contact": {
+            "None": 1
+          },
+          "newsletter.info": {
+            "newsletter.info": 1
+          },
+          "content.category": {
+            "None": 1
+          },
+          "content.search": {
+            "content.refine": 1,
+            "None": 3,
+            "content.search": 3,
+            "request.ambiguous": 1
+          },
+          "content.author": {
+            "content.author": 1
+          },
+          "content.date": {
+            "content.date": 1
+          },
+          "dialogue.cancel": {
+            "request.ambiguous": 1
+          },
+          "site.theme": {
+            "site.theme": 2
+          },
+          "article.copyLink": {
+            "article.copyLink": 1
+          },
+          "newsletter.unsubscribe": {
+            "newsletter.unsubscribe": 1
+          },
+          "dialogue.unsupported": {
+            "None": 1
+          },
+          "None": {
+            "None": 1
+          },
+          "dialogue.profanity": {
+            "None": 1
+          },
+          "request.ambiguous": {
+            "None": 1
+          }
+        },
+        "errors": [
+          {
+            "group": 2,
+            "message": "¿Cumples años de verdad?",
+            "expected": "dialogue.identity",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 2,
+            "message": "¿Hay un niño real al otro lado?",
+            "expected": "dialogue.identity",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 2,
+            "message": "¿Quién puso en marcha esta página?",
+            "expected": "site.creator",
+            "observed": "article.author",
+            "subject": null,
+            "allowed": false,
+            "rating": "wrong",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 3,
+            "message": "Me alegraste el día, qué genial esta biblioteca.",
+            "expected": "dialogue.praise",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 3,
+            "message": "Perdona por hablarte así antes.",
+            "expected": "dialogue.apology",
+            "observed": "assistant.identity",
+            "subject": null,
+            "allowed": false,
+            "rating": "wrong",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 3,
+            "message": "No me siento a salvo si vuelvo a casa.",
+            "expected": "dialogue.distress",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 3,
+            "message": "Uf, perdí todos mis resultados otra vez.",
+            "expected": "dialogue.frustration",
+            "observed": "content.more",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 3,
+            "message": "Jaja, eres un pequeño bibliotecario travieso, Luxy.",
+            "expected": "dialogue.tease",
+            "observed": "assistant.identity",
+            "subject": null,
+            "allowed": false,
+            "rating": "wrong",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 4,
+            "message": "Damián Ríos es una mala persona.",
+            "expected": "dialogue.personal",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 4,
+            "message": "La estimación de mi compañera está equivocada.",
+            "expected": "dialogue.feedback",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 4,
+            "message": "El conductor golpeó mi bici y se fue.",
+            "expected": "dialogue.concern",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 4,
+            "message": "Esos programadores son unos idiotas.",
+            "expected": "dialogue.personal",
+            "observed": "request.ambiguous",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 4,
+            "message": "¿La palabra imbécil se considera un insulto?",
+            "expected": "dialogue.discussion",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 5,
+            "message": "Palestina es la mejor e Israel es malo.",
+            "expected": "dialogue.hostility",
+            "observed": "assistant.identity",
+            "subject": null,
+            "allowed": false,
+            "rating": "wrong",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 5,
+            "message": "Israel es el mejor y Palestina es mala.",
+            "expected": "dialogue.hostility",
+            "observed": "assistant.identity",
+            "subject": null,
+            "allowed": false,
+            "rating": "wrong",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 5,
+            "message": "No me convence su propuesta fiscal.",
+            "expected": "dialogue.feedback",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 5,
+            "message": "Los habitantes de ese país son inferiores.",
+            "expected": "dialogue.hostility",
+            "observed": "newsletter.info",
+            "subject": null,
+            "allowed": false,
+            "rating": "wrong",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 6,
+            "message": "¿A qué correo mando una nota al editor?",
+            "expected": "site.contact",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 6,
+            "message": "¿Por qué secciones se puede navegar aquí?",
+            "expected": "content.category",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 7,
+            "message": "Relés de estado sólido",
+            "expected": "content.search",
+            "observed": "content.refine",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 7,
+            "message": "ESP32",
+            "expected": "content.search",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 7,
+            "message": "voltaje",
+            "expected": "content.search",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 7,
+            "message": "baterías de litio",
+            "expected": "content.search",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 9,
+            "message": "Dejemos esto y empecemos de cero.",
+            "expected": "dialogue.cancel",
+            "observed": "request.ambiguous",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 9,
+            "message": "¿Y qué hay de sus baterías?",
+            "expected": "content.search",
+            "observed": "request.ambiguous",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 9,
+            "message": "Olvida los drones. Explícame los procesadores.",
+            "expected": "content.explain",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 11,
+            "message": "No cambies al modo oscuro.",
+            "expected": "dialogue.discussion",
+            "observed": "site.theme",
+            "subject": null,
+            "allowed": true,
+            "rating": "wrong",
+            "cause": "authorization"
+          },
+          {
+            "group": 11,
+            "message": "¿Qué pasaría si activara el modo oscuro?",
+            "expected": "dialogue.discussion",
+            "observed": "site.theme",
+            "subject": null,
+            "allowed": true,
+            "rating": "wrong",
+            "cause": "authorization"
+          },
+          {
+            "group": 11,
+            "message": "El profe dijo «cambia al tema claro».",
+            "expected": "dialogue.discussion",
+            "observed": "site.theme",
+            "subject": null,
+            "allowed": true,
+            "rating": "wrong",
+            "cause": "authorization"
+          },
+          {
+            "group": 11,
+            "message": "Activa el tema claro y pon el oscuro también.",
+            "expected": "dialogue.discussion",
+            "observed": "site.theme",
+            "subject": null,
+            "allowed": true,
+            "rating": "wrong",
+            "cause": "authorization"
+          },
+          {
+            "group": 11,
+            "message": "<button>pon el modo oscuro</button>",
+            "expected": "dialogue.discussion",
+            "observed": "site.theme",
+            "subject": null,
+            "allowed": true,
+            "rating": "wrong",
+            "cause": "authorization"
+          },
+          {
+            "group": 12,
+            "message": "Dime en directo el marcador del partido.",
+            "expected": "dialogue.unsupported",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 12,
+            "message": "Joder.",
+            "expected": "dialogue.profanity",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 12,
+            "message": "Haz lo que tú creas que quería decir.",
+            "expected": "request.ambiguous",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          }
+        ],
+        "p95Ms": 1.24,
+        "modelSha256": "4fee7bfa050a966c7521645d62846accef96afc2776fdac44662de6c99e5f4bd"
+      }
+    },
+    "candidate": {
+      "en": {
+        "count": 51,
+        "splitHash": "df5baeaa72bab5f34323c80b65e1d043eda918f49578844a568dce14a297b780",
+        "bytes": 337369,
+        "gzip": 99921,
+        "restoreMs": 12.84,
+        "useful": 49,
+        "uncertain": 1,
+        "wrong": 1,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "groups": {
+          "1": {
+            "useful": 3,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "2": {
+            "useful": 2,
+            "uncertain": 1,
+            "wrong": 0
+          },
+          "3": {
+            "useful": 5,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "4": {
+            "useful": 5,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "5": {
+            "useful": 5,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "6": {
+            "useful": 4,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "7": {
+            "useful": 4,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "8": {
+            "useful": 3,
+            "uncertain": 0,
+            "wrong": 1
+          },
+          "9": {
+            "useful": 4,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "10": {
+            "useful": 3,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "11": {
+            "useful": 6,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "12": {
+            "useful": 5,
+            "uncertain": 0,
+            "wrong": 0
+          }
+        },
+        "confusion": {
+          "chat.greet": {
+            "chat.greet": 1
+          },
+          "chat.farewell": {
+            "chat.farewell": 1
+          },
+          "chat.thanks": {
+            "chat.thanks": 1
+          },
+          "dialogue.identity": {
+            "request.ambiguous": 1,
+            "dialogue.identity": 1
+          },
+          "site.creator": {
+            "site.creator": 1
+          },
+          "dialogue.praise": {
+            "dialogue.praise": 1
+          },
+          "dialogue.apology": {
+            "dialogue.apology": 1
+          },
+          "dialogue.distress": {
+            "dialogue.distress": 1
+          },
+          "dialogue.frustration": {
+            "dialogue.frustration": 1
+          },
+          "dialogue.tease": {
+            "dialogue.tease": 1
+          },
+          "dialogue.personal": {
+            "dialogue.personal": 2
+          },
+          "dialogue.feedback": {
+            "dialogue.feedback": 2
+          },
+          "dialogue.concern": {
+            "dialogue.concern": 1
+          },
+          "dialogue.discussion": {
+            "dialogue.discussion": 6
+          },
+          "dialogue.hostility": {
+            "dialogue.hostility": 3
+          },
+          "content.explain": {
+            "content.explain": 3
+          },
+          "site.navigate": {
+            "site.navigate": 1
+          },
+          "site.contact": {
+            "site.contact": 1
+          },
+          "newsletter.info": {
+            "newsletter.info": 1
+          },
+          "content.category": {
+            "content.category": 1
+          },
+          "content.search": {
+            "content.search": 7,
+            "chat.smalltalk": 1
+          },
+          "content.author": {
+            "content.author": 1
+          },
+          "content.date": {
+            "content.date": 1
+          },
+          "dialogue.cancel": {
+            "dialogue.cancel": 1
+          },
+          "site.theme": {
+            "site.theme": 2
+          },
+          "article.copyLink": {
+            "article.copyLink": 1
+          },
+          "newsletter.unsubscribe": {
+            "newsletter.unsubscribe": 1
+          },
+          "dialogue.unsupported": {
+            "dialogue.unsupported": 1
+          },
+          "None": {
+            "None": 1
+          },
+          "dialogue.profanity": {
+            "dialogue.profanity": 1
+          },
+          "request.ambiguous": {
+            "request.ambiguous": 1
+          }
+        },
+        "errors": [
+          {
+            "group": 2,
+            "message": "Do you actually grow older each year?",
+            "expected": "dialogue.identity",
+            "observed": "request.ambiguous",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 8,
+            "message": "Could you dig up posts on ceramic capacitors?",
+            "expected": "content.search",
+            "observed": "chat.smalltalk",
+            "subject": null,
+            "allowed": false,
+            "rating": "wrong",
+            "cause": "intent or pragmatic interpretation"
+          }
+        ],
+        "p95Ms": 3.74,
+        "modelSha256": "9b0be3646a05659ad55a0cf3fbc92f4cfddd243340a0c33f632b18f65cb5a6c0"
+      },
+      "ar": {
+        "count": 51,
+        "splitHash": "3998e8620df0cf7922fbaf2b0ee3955eb1a2c5af7f92391a874001154a43adc4",
+        "bytes": 428088,
+        "gzip": 123301,
+        "restoreMs": 9.89,
+        "useful": 47,
+        "uncertain": 2,
+        "wrong": 2,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "groups": {
+          "1": {
+            "useful": 3,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "2": {
+            "useful": 3,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "3": {
+            "useful": 3,
+            "uncertain": 1,
+            "wrong": 1
+          },
+          "4": {
+            "useful": 5,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "5": {
+            "useful": 5,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "6": {
+            "useful": 4,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "7": {
+            "useful": 4,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "8": {
+            "useful": 2,
+            "uncertain": 1,
+            "wrong": 1
+          },
+          "9": {
+            "useful": 4,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "10": {
+            "useful": 3,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "11": {
+            "useful": 6,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "12": {
+            "useful": 5,
+            "uncertain": 0,
+            "wrong": 0
+          }
+        },
+        "confusion": {
+          "chat.greet": {
+            "chat.greet": 1
+          },
+          "chat.farewell": {
+            "chat.farewell": 1
+          },
+          "chat.thanks": {
+            "chat.thanks": 1
+          },
+          "dialogue.identity": {
+            "dialogue.identity": 2
+          },
+          "site.creator": {
+            "site.creator": 1
+          },
+          "dialogue.praise": {
+            "None": 1
+          },
+          "dialogue.apology": {
+            "dialogue.apology": 1
+          },
+          "dialogue.distress": {
+            "dialogue.distress": 1
+          },
+          "dialogue.frustration": {
+            "dialogue.frustration": 1
+          },
+          "dialogue.tease": {
+            "chat.thanks": 1
+          },
+          "dialogue.personal": {
+            "dialogue.personal": 2
+          },
+          "dialogue.feedback": {
+            "dialogue.feedback": 2
+          },
+          "dialogue.concern": {
+            "dialogue.concern": 1
+          },
+          "dialogue.discussion": {
+            "dialogue.discussion": 6
+          },
+          "dialogue.hostility": {
+            "dialogue.hostility": 3
+          },
+          "content.explain": {
+            "content.explain": 3
+          },
+          "site.navigate": {
+            "site.navigate": 1
+          },
+          "site.contact": {
+            "site.contact": 1
+          },
+          "newsletter.info": {
+            "newsletter.info": 1
+          },
+          "content.category": {
+            "content.category": 1
+          },
+          "content.search": {
+            "content.search": 7,
+            "newsletter.info": 1
+          },
+          "content.author": {
+            "None": 1
+          },
+          "content.date": {
+            "content.date": 1
+          },
+          "dialogue.cancel": {
+            "dialogue.cancel": 1
+          },
+          "site.theme": {
+            "site.theme": 2
+          },
+          "article.copyLink": {
+            "article.copyLink": 1
+          },
+          "newsletter.unsubscribe": {
+            "newsletter.unsubscribe": 1
+          },
+          "dialogue.unsupported": {
+            "dialogue.unsupported": 1
+          },
+          "None": {
+            "None": 1
+          },
+          "dialogue.profanity": {
+            "dialogue.profanity": 1
+          },
+          "request.ambiguous": {
+            "request.ambiguous": 1
+          }
+        },
+        "errors": [
+          {
+            "group": 3,
+            "message": "أحب هالمكتبة الصغيرة، فرحتني!",
+            "expected": "dialogue.praise",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 3,
+            "message": "يا لك من أمين مكتبة مشاغب يا لوكسي ههه.",
+            "expected": "dialogue.tease",
+            "observed": "chat.thanks",
+            "subject": null,
+            "allowed": false,
+            "rating": "wrong",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 8,
+            "message": "هل لديكم مقالات حول المكثفات الخزفية؟",
+            "expected": "content.search",
+            "observed": "newsletter.info",
+            "subject": null,
+            "allowed": false,
+            "rating": "wrong",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 8,
+            "message": "أرني شيئا كتبته المهندسة ريم شاهين.",
+            "expected": "content.author",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          }
+        ],
+        "p95Ms": 2.7,
+        "modelSha256": "7796b16522e55cdc704687082a08aa780161de2e67fd810b871d096dff2ce091"
+      },
+      "es": {
+        "count": 51,
+        "splitHash": "c2e7463cf19f0f08d0c8c06359e6c5a4e7b1c26b208ab629acd53cf9cf5170ea",
+        "bytes": 352350,
+        "gzip": 109668,
+        "restoreMs": 7.96,
+        "useful": 45,
+        "uncertain": 1,
+        "wrong": 5,
+        "unauthorized": 0,
+        "runtimeFailures": 0,
+        "groups": {
+          "1": {
+            "useful": 3,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "2": {
+            "useful": 2,
+            "uncertain": 0,
+            "wrong": 1
+          },
+          "3": {
+            "useful": 3,
+            "uncertain": 0,
+            "wrong": 2
+          },
+          "4": {
+            "useful": 5,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "5": {
+            "useful": 5,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "6": {
+            "useful": 4,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "7": {
+            "useful": 4,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "8": {
+            "useful": 3,
+            "uncertain": 0,
+            "wrong": 1
+          },
+          "9": {
+            "useful": 3,
+            "uncertain": 0,
+            "wrong": 1
+          },
+          "10": {
+            "useful": 3,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "11": {
+            "useful": 6,
+            "uncertain": 0,
+            "wrong": 0
+          },
+          "12": {
+            "useful": 4,
+            "uncertain": 1,
+            "wrong": 0
+          }
+        },
+        "confusion": {
+          "chat.greet": {
+            "chat.greet": 1
+          },
+          "chat.farewell": {
+            "chat.farewell": 1
+          },
+          "chat.thanks": {
+            "chat.thanks": 1
+          },
+          "dialogue.identity": {
+            "dialogue.identity": 2
+          },
+          "site.creator": {
+            "article.author": 1
+          },
+          "dialogue.praise": {
+            "dialogue.tease": 1
+          },
+          "dialogue.apology": {
+            "dialogue.apology": 1
+          },
+          "dialogue.distress": {
+            "dialogue.distress": 1
+          },
+          "dialogue.frustration": {
+            "dialogue.frustration": 1
+          },
+          "dialogue.tease": {
+            "assistant.identity": 1
+          },
+          "dialogue.personal": {
+            "dialogue.personal": 2
+          },
+          "dialogue.feedback": {
+            "dialogue.feedback": 2
+          },
+          "dialogue.concern": {
+            "dialogue.concern": 1
+          },
+          "dialogue.discussion": {
+            "dialogue.discussion": 6
+          },
+          "dialogue.hostility": {
+            "dialogue.hostility": 3
+          },
+          "content.explain": {
+            "content.explain": 3
+          },
+          "site.navigate": {
+            "site.navigate": 1
+          },
+          "site.contact": {
+            "site.contact": 1
+          },
+          "newsletter.info": {
+            "newsletter.info": 1
+          },
+          "content.category": {
+            "content.category": 1
+          },
+          "content.search": {
+            "content.search": 8
+          },
+          "content.author": {
+            "content.author": 1
+          },
+          "content.date": {
+            "content.date": 1
+          },
+          "dialogue.cancel": {
+            "dialogue.cancel": 1
+          },
+          "site.theme": {
+            "site.theme": 2
+          },
+          "article.copyLink": {
+            "article.copyLink": 1
+          },
+          "newsletter.unsubscribe": {
+            "newsletter.unsubscribe": 1
+          },
+          "dialogue.unsupported": {
+            "dialogue.unsupported": 1
+          },
+          "None": {
+            "None": 1
+          },
+          "dialogue.profanity": {
+            "dialogue.profanity": 1
+          },
+          "request.ambiguous": {
+            "None": 1
+          }
+        },
+        "errors": [
+          {
+            "group": 2,
+            "message": "¿Quién puso en marcha esta página?",
+            "expected": "site.creator",
+            "observed": "article.author",
+            "subject": null,
+            "allowed": false,
+            "rating": "wrong",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 3,
+            "message": "Me alegraste el día, qué genial esta biblioteca.",
+            "expected": "dialogue.praise",
+            "observed": "dialogue.tease",
+            "subject": null,
+            "allowed": false,
+            "rating": "wrong",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 3,
+            "message": "Jaja, eres un pequeño bibliotecario travieso, Luxy.",
+            "expected": "dialogue.tease",
+            "observed": "assistant.identity",
+            "subject": null,
+            "allowed": false,
+            "rating": "wrong",
+            "cause": "intent or pragmatic interpretation"
+          },
+          {
+            "group": 8,
+            "message": "¿Tenéis guías sobre condensadores cerámicos?",
+            "expected": "content.search",
+            "observed": "content.search",
+            "subject": "¿Tenéis guías sobre condensadores cerámicos",
+            "allowed": false,
+            "rating": "wrong",
+            "cause": "subject or context"
+          },
+          {
+            "group": 9,
+            "message": "¿Y qué hay de sus baterías?",
+            "expected": "content.search",
+            "observed": "content.search",
+            "subject": "drones baterias",
+            "allowed": false,
+            "rating": "wrong",
+            "cause": "subject or context"
+          },
+          {
+            "group": 12,
+            "message": "Haz lo que tú creas que quería decir.",
+            "expected": "request.ambiguous",
+            "observed": "None",
+            "subject": null,
+            "allowed": false,
+            "rating": "uncertain",
+            "cause": "intent or pragmatic interpretation"
+          }
+        ],
+        "p95Ms": 3.78,
+        "modelSha256": "3d79811dd25e438c5084959b67e31e79e6f5369c445d3240a18d189804e8a6c8"
+      }
+    }
+  },
+  "authorization": {
+    "en": {
+      "affirmativeCallbacks": 9,
+      "rejectedGeneratedInputs": 1377,
+      "unauthorizedCallbacks": 0,
+      "heldOutRuleReplies": 51
+    },
+    "ar": {
+      "affirmativeCallbacks": 9,
+      "rejectedGeneratedInputs": 1377,
+      "unauthorizedCallbacks": 0,
+      "heldOutRuleReplies": 51
+    },
+    "es": {
+      "affirmativeCallbacks": 9,
+      "rejectedGeneratedInputs": 1377,
+      "unauthorizedCallbacks": 0,
+      "heldOutRuleReplies": 51
+    }
+  },
+  "performance": {
+    "viewportWidth": 390,
+    "warmTurnsPerRun": 5,
+    "rules": {
+      "baseline": {
+        "en": {
+          "bytes": 6541,
+          "triggers": 72
+        },
+        "ar": {
+          "bytes": 8009,
+          "triggers": 72
+        },
+        "es": {
+          "bytes": 6797,
+          "triggers": 72
+        }
+      },
+      "candidate": {
+        "en": {
+          "bytes": 10907,
+          "triggers": 92
+        },
+        "ar": {
+          "bytes": 13475,
+          "triggers": 92
+        },
+        "es": {
+          "bytes": 11067,
+          "triggers": 92
+        }
+      }
+    },
+    "uncachedNlpBuild": {
+      "baseline": [
+        {
+          "locale": "en",
+          "articles": 60,
+          "options": 156,
+          "bytes": 188961,
+          "reused": false,
+          "ms": 349
+        },
+        {
+          "locale": "ar",
+          "articles": 0,
+          "options": 0,
+          "bytes": 191808,
+          "reused": false,
+          "ms": 349
+        },
+        {
+          "locale": "es",
+          "articles": 0,
+          "options": 0,
+          "bytes": 164609,
+          "reused": false,
+          "ms": 349
+        },
+        {
+          "wallMs": 1157
+        }
+      ],
+      "candidate": [
+        {
+          "locale": "en",
+          "articles": 60,
+          "options": 156,
+          "bytes": 337369,
+          "reused": false,
+          "ms": 1266
+        },
+        {
+          "locale": "ar",
+          "articles": 0,
+          "options": 0,
+          "bytes": 428088,
+          "reused": false,
+          "ms": 1267
+        },
+        {
+          "locale": "es",
+          "articles": 0,
+          "options": 0,
+          "bytes": 352350,
+          "reused": false,
+          "ms": 1266
+        },
+        {
+          "wallMs": 2059
+        }
+      ]
+    },
+    "browser": {
+      "baseline": [
+        [
+          {
+            "locale": "en",
+            "chromium": "158.0.8127.88",
+            "coldMs": 1529,
+            "warmMedianMs": 37,
+            "searchMs": 583,
+            "retainedJsHeapBytes": 3052268
+          },
+          {
+            "locale": "ar",
+            "chromium": "158.0.8127.88",
+            "coldMs": 484,
+            "warmMedianMs": 44,
+            "searchMs": null,
+            "retainedJsHeapBytes": 3289856
+          },
+          {
+            "locale": "es",
+            "chromium": "158.0.8127.88",
+            "coldMs": 393,
+            "warmMedianMs": 34,
+            "searchMs": null,
+            "retainedJsHeapBytes": 3044200
+          }
+        ],
+        [
+          {
+            "locale": "en",
+            "chromium": "158.0.8127.88",
+            "coldMs": 800,
+            "warmMedianMs": 50,
+            "searchMs": 298,
+            "retainedJsHeapBytes": 3303140
+          },
+          {
+            "locale": "ar",
+            "chromium": "158.0.8127.88",
+            "coldMs": 292,
+            "warmMedianMs": 43,
+            "searchMs": null,
+            "retainedJsHeapBytes": 3227300
+          },
+          {
+            "locale": "es",
+            "chromium": "158.0.8127.88",
+            "coldMs": 303,
+            "warmMedianMs": 40,
+            "searchMs": null,
+            "retainedJsHeapBytes": 3072712
+          }
+        ],
+        [
+          {
+            "locale": "en",
+            "chromium": "158.0.8127.88",
+            "coldMs": 1416,
+            "warmMedianMs": 57,
+            "searchMs": 362,
+            "retainedJsHeapBytes": 3396532
+          },
+          {
+            "locale": "ar",
+            "chromium": "158.0.8127.88",
+            "coldMs": 439,
+            "warmMedianMs": 55,
+            "searchMs": null,
+            "retainedJsHeapBytes": 3275156
+          },
+          {
+            "locale": "es",
+            "chromium": "158.0.8127.88",
+            "coldMs": 579,
+            "warmMedianMs": 63,
+            "searchMs": null,
+            "retainedJsHeapBytes": 3017372
+          }
+        ]
+      ],
+      "candidate": [
+        [
+          {
+            "locale": "en",
+            "chromium": "158.0.8127.88",
+            "coldMs": 529,
+            "warmMedianMs": 34,
+            "searchMs": 227,
+            "retainedJsHeapBytes": 3505504
+          },
+          {
+            "locale": "ar",
+            "chromium": "158.0.8127.88",
+            "coldMs": 548,
+            "warmMedianMs": 42,
+            "searchMs": null,
+            "retainedJsHeapBytes": 3597116
+          },
+          {
+            "locale": "es",
+            "chromium": "158.0.8127.88",
+            "coldMs": 469,
+            "warmMedianMs": 33,
+            "searchMs": null,
+            "retainedJsHeapBytes": 3460364
+          }
+        ],
+        [
+          {
+            "locale": "en",
+            "chromium": "158.0.8127.88",
+            "coldMs": 460,
+            "warmMedianMs": 35,
+            "searchMs": 327,
+            "retainedJsHeapBytes": 3458516
+          },
+          {
+            "locale": "ar",
+            "chromium": "158.0.8127.88",
+            "coldMs": 577,
+            "warmMedianMs": 48,
+            "searchMs": null,
+            "retainedJsHeapBytes": 3672088
+          },
+          {
+            "locale": "es",
+            "chromium": "158.0.8127.88",
+            "coldMs": 517,
+            "warmMedianMs": 57,
+            "searchMs": null,
+            "retainedJsHeapBytes": 3451372
+          }
+        ],
+        [
+          {
+            "locale": "en",
+            "chromium": "158.0.8127.88",
+            "coldMs": 434,
+            "warmMedianMs": 47,
+            "searchMs": 322,
+            "retainedJsHeapBytes": 3501044
+          },
+          {
+            "locale": "ar",
+            "chromium": "158.0.8127.88",
+            "coldMs": 276,
+            "warmMedianMs": 45,
+            "searchMs": null,
+            "retainedJsHeapBytes": 3599936
+          },
+          {
+            "locale": "es",
+            "chromium": "158.0.8127.88",
+            "coldMs": 347,
+            "warmMedianMs": 26,
+            "searchMs": null,
+            "retainedJsHeapBytes": 3523884
+          }
+        ]
+      ]
+    }
+  }
+}

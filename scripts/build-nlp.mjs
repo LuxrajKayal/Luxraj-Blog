@@ -7,11 +7,14 @@ import { collectArticleKnowledge } from "./nlp/article-knowledge.mjs";
 import { browserBundle, bundlePath } from "./nlp/bundle.mjs";
 import { readCorpora, trainLocale } from "./nlp/train.mjs";
 import { interpret, locales, restoreModel } from "../site/assets/js/nlp/interpret.js";
+import { readSelection, readTraining, stratifiedHalf, validateData } from "./nlp/intelligence/data.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const cache = path.join(root, "search-dependencies/nlp/.model-cache");
 const inputFiles = ["scripts/build-nlp.mjs", "scripts/nlp/train.mjs", "scripts/nlp/corpora/entities.mjs",
-  "site/assets/js/nlp/interpret.js", "site/assets/js/nlp/entity-text.js", "search-dependencies/nlp/package-lock.json"];
+  "scripts/nlp/intelligence/data.mjs", "site/assets/js/nlp/dialogue.js", "site/assets/js/nlp/commands.js",
+  "site/assets/js/nlp/speech.js", "site/assets/js/nlp/interpret.js", "site/assets/js/nlp/entity-text.js",
+  "search-dependencies/nlp/package-lock.json"];
 const digest = bytes => createHash("sha256").update(bytes).digest("hex");
 const smokeChecks = {
   en: ["What is Luxy?", "Find articles about zeta storage"],
@@ -29,7 +32,7 @@ async function writeAtomic(file, text) {
   }
 }
 
-async function serializeModel(locale, corpus, knowledge, fingerprint, cacheDirectory) {
+async function serializeModel(locale, corpus, knowledge, fingerprint, cacheDirectory, training, thresholds) {
   const file = path.join(cacheDirectory, locale + ".json");
   let model;
   let reused = false;
@@ -42,7 +45,7 @@ async function serializeModel(locale, corpus, knowledge, fingerprint, cacheDirec
   } catch (error) {
     if (error.code !== "ENOENT" && !(error instanceof SyntaxError)) throw error;
   }
-  model ??= await trainLocale(locale, corpus, knowledge);
+  model ??= await trainLocale(locale, corpus, knowledge, training, thresholds);
   const serialized = JSON.stringify(model);
   const restored = restoreModel(JSON.parse(serialized), locale);
   const [identity, search] = await Promise.all(smokeChecks[locale].map(message => interpret(restored, message)));
@@ -59,11 +62,12 @@ async function serializeModel(locale, corpus, knowledge, fingerprint, cacheDirec
 }
 
 export async function buildNlp(site = path.join(root, "_site"), { cacheDirectory = cache } = {}) {
-  const [corpora, knowledge, committedBundle, rebuiltBundle, ...inputs] = await Promise.all([
+  const [corpora, knowledge, committedBundle, rebuiltBundle, selection, ...inputs] = await Promise.all([
     readCorpora(),
     collectArticleKnowledge(site),
     readFile(bundlePath),
     browserBundle(),
+    readSelection(),
     ...inputFiles.map(file => readFile(path.join(root, file)))
   ]);
   if (committedBundle.toString("utf8").replace(/\r\n/gu, "\n") !== Buffer.from(rebuiltBundle).toString("utf8")) {
@@ -72,9 +76,14 @@ export async function buildNlp(site = path.join(root, "_site"), { cacheDirectory
   const implementation = digest(Buffer.concat([rebuiltBundle, ...inputs]));
   const bundles = await Promise.all(locales.map(async (locale, index) => {
     const articles = knowledge[locale];
-    const fingerprint = digest(JSON.stringify([implementation, locale, corpora[index], articles.entities, articles.samples]));
+    const training = await readTraining(locale);
+    await validateData(locale, corpora[index], training);
+    const profile = selection[locale];
+    const selected = profile.sampling === "stratified-half" ? stratifiedHalf(training) : training;
+    const fingerprint = digest(JSON.stringify([implementation, locale, corpora[index], articles.entities, articles.samples, selected, profile]));
     const start = performance.now();
-    const { serialized, reused } = await serializeModel(locale, corpora[index], articles, fingerprint, cacheDirectory);
+    const { serialized, reused } = await serializeModel(locale, corpora[index], articles, fingerprint, cacheDirectory,
+      selected, profile.thresholds);
     return { locale, serialized, reused, ms: Math.round(performance.now() - start), articles: articles.articles,
       options: Object.values(articles.entities).reduce((sum, values) => sum + values.length, 0) };
   }));

@@ -1,5 +1,6 @@
 import * as pagefind from "../adapter/search-adapters/rivescript-pagefind.js";
 import { keyOf, safeSiteUrl } from "./site-data.js";
+import { relevantSource } from "./relevance.js";
 
 // Match the existing Normal Search default. Additional results remain available.
 const batchSize = 10;
@@ -81,10 +82,11 @@ export async function retrieve(packet, state, { page, signal, region, engine = p
     const authorText = config.unavailable.includes("authors") && !query ? request.authors?.join(" ") : "";
     const categoryText = config.unavailable.includes("categories") && !query ? request.categories?.join(" ") : "";
     const start = performance.now();
-    const response = await engine.search(query || authorText || categoryText || null, config.options);
+    const requestedText = query || authorText || categoryText || "";
+    const response = await engine.search(requestedText || null, config.options);
     signal.check();
     state.search = { refs: response.results, offset: 0, unavailable: config.unavailable,
-      excludedPath: more ? page?.route : undefined, started: start };
+      excludedPath: more ? page?.route : undefined, started: start, requestedText };
     if (!request.followUp) state.seen.clear();
   }
   const current = state.search;
@@ -106,14 +108,18 @@ export async function retrieve(packet, state, { page, signal, region, engine = p
       if (current.excludedPath === route || omit.has(canonical) ||
           (packet.search?.followUp && state.seen.has(canonical))) continue;
       if (packet.search?.browse && !region.articles[route] && !articleOnly(route)) continue;
+      const relevance = relevantSource(row, route, current.requestedText, packet.locale);
+      if (relevance === "incidental") continue;
       omit.add(canonical);
       items.push({ title: row.meta?.title || region.articles[route]?.title || route, url: url.href,
-        excerpt: String(row.plain_excerpt ?? row.excerpt ?? "").replace(/<\/?mark>/giu, "") });
+        relevance, excerpt: String(row.plain_excerpt ?? row.excerpt ?? "").replace(/<\/?mark>/giu, "") });
     }
   }
   current.offset = offset;
   for (const canonical of omit) state.seen.add(canonical);
-  return { status: items.length ? packet.intent === "content.explain" ? "explained" : "found"
-    : more ? "exhausted" : "empty", items, unavailable: current.unavailable,
+  const status = items.length ? items.some(item => item.relevance === "direct") ?
+    packet.intent === "content.explain" ? "explained" : "found" : "partial"
+    : more ? "exhausted" : current.requestedText ? "no_relevant" : "empty";
+  return { status, items, unavailable: current.unavailable,
     more: offset < current.refs.length, elapsedMs: performance.now() - current.started };
 }

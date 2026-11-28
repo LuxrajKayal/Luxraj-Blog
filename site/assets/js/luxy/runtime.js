@@ -38,7 +38,9 @@ export function createRiveScriptConversation() {
     for (const [key, value] of Object.entries(outcome?.dates ?? {})) {
       dates.push((await bot.reply(user, "label " + key)) + " " + value);
     }
-    const items = outcome?.items ?? [];
+    const sources = outcome?.items ?? [];
+    const partial = sources.some(item => item.relevance === "partial") ? await bot.reply(user, "label partial") : "";
+    const items = sources.map(item => item.relevance === "partial" ? { ...item, evidenceLabel: partial } : item);
     return {
       conversation: packet.conversation, locale: packet.locale, text, items,
       details: [...(outcome?.details ?? []), ...dates],
@@ -82,6 +84,10 @@ export function createRiveScriptConversation() {
         try { route = url && decodeURI(url.pathname.slice(siteRoot.pathname.length)); }
         catch { route = null; }
         const article = route && region.articles[route];
+        if (packet.resetSearch) {
+          state.search = null;
+          state.seen.clear();
+        }
         const scope = { packet, signal, knowledge, region, state, page: article ? { ...article, route } : null };
         let text;
         try {

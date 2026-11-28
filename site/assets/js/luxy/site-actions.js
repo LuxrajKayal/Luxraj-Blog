@@ -156,5 +156,6 @@ export const actions = Object.freeze({
   author: publicAuthor, article_dates: articleDates, calculate,
   share: scope => articleShare(scope, true),
   copy: scope => articleShare(scope, false),
-  retrieve: scope => retrieve(scope.packet, scope.state, scope)
+  retrieve: scope => retrieve(["content.search", "content.explain"].includes(scope.packet.secondaryIntent)
+    ? { ...scope.packet, intent: scope.packet.secondaryIntent } : scope.packet, scope.state, scope)
 });

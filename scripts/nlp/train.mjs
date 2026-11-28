@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { createNlp } from "../../site/assets/js/search-dependencies/nlp/nlpjs.js";
 import { foldEntityText } from "../../site/assets/js/nlp/entity-text.js";
 import { grammar, email, expression, negatives, ambiguous } from "./corpora/entities.mjs";
+import { trainBehavior } from "./intelligence/data.mjs";
 
 export const locales = Object.keys(grammar);
 const required = {
@@ -16,7 +17,7 @@ const required = {
 const readCorpus = async locale => JSON.parse(await readFile(new URL("corpora/" + locale + ".json", import.meta.url), "utf8"));
 export const readCorpora = () => Promise.all(locales.map(readCorpus));
 
-export async function trainLocale(locale, corpus, knowledge) {
+export async function trainLocale(locale, corpus, knowledge, behaviorTraining, thresholds) {
   const nlp = createNlp([locale]);
   const language = grammar[locale];
   const documents = Object.entries({
@@ -61,6 +62,7 @@ export async function trainLocale(locale, corpus, knowledge) {
     locale,
     queryEnd: [language.queryEnd.source, language.queryEnd.flags],
     genericQuery: [language.genericQuery.source, language.genericQuery.flags],
-    model
+    model,
+    ...(behaviorTraining ? { behavior: await trainBehavior(locale, behaviorTraining), behaviorThresholds: thresholds } : {})
   };
 }

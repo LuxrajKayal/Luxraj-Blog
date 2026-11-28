@@ -1,0 +1,5 @@
+{
+  "en": { "sampling": "stratified-half", "thresholds": [0.72, 0.16] },
+  "ar": { "sampling": "full", "thresholds": [0.84, 0.22] },
+  "es": { "sampling": "full", "thresholds": [0.60, 0.10] }
+}

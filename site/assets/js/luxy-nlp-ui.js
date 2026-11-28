@@ -99,6 +99,7 @@ export function initLuxyComposer(view) {
         const anchor = element("a", "", item.title);
         anchor.href = url.href;
         li.append(anchor);
+        if (item.evidenceLabel) li.append(element("small", "", " · " + item.evidenceLabel));
         if (item.excerpt) li.append(element("p", "", item.excerpt));
         list.append(li);
       }

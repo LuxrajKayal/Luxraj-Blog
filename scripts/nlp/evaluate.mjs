@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { gzipSync } from "node:zlib";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { interpret, locales, restoreModel } from "../../site/assets/js/nlp/interpret.js";
+import { interpretFoundation as interpret, locales, restoreModel } from "../../site/assets/js/nlp/interpret.js";
 import { ambiguous, negatives, grammar } from "./corpora/entities.mjs";
 import { collectArticleKnowledge } from "./article-knowledge.mjs";
 import { readCorpora } from "./train.mjs";
