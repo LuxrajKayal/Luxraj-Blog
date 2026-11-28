@@ -9,8 +9,6 @@ on:
       - "site/**"
       - "scripts/**"
       - "search-dependencies/pagefind/**"
-      - "search-dependencies/nlp/**"
-      - "search-dependencies/rivescript/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -44,9 +42,6 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
 
-      - name: Install pinned NLP training dependencies
-        run: npm ci --prefix search-dependencies/nlp --ignore-scripts --no-fund --no-audit
-
       - name: Build public site
         shell: bash
         run: |
@@ -54,12 +49,6 @@ jobs:
           node scripts/build-site.mjs
           node scripts/build-pagefind.mjs
           node scripts/test-pagefind.mjs
-          node scripts/nlp/verify-upstream.mjs
-          node scripts/build-nlp.mjs
-          node scripts/test-nlp.mjs
-          node scripts/build-rivescript.mjs
-          node scripts/test-rivescript.mjs
-          node scripts/nlp/intelligence/test.mjs
 
           echo "Prepared public site:"
           find _site -maxdepth 2 -type f | sort | head -80

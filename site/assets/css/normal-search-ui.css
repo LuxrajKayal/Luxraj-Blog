@@ -1,5 +1,5 @@
 
-/* Full-viewport Normal Search only. Shared Luxy and Tag Search styles are unchanged. */
+/* Full-viewport Normal Search only. Shared Tag Search styles are unchanged. */
 #search-dialog[data-normal-workspace] {
   position:fixed; inset:0; margin:0; width:100%; max-width:none; height:100vh; height:100dvh;
   max-height:none; border:0; border-radius:0; box-shadow:none; padding:0; overflow:hidden;
@@ -185,7 +185,7 @@ html:has(#search-dialog[open][data-normal-workspace]),body:has(#search-dialog[op
 .ns-panel[data-ns-panel="sort"]{max-width:760px;margin-inline-start:0}
 @media(max-height:480px){.ns-workspace{overflow:auto;overscroll-behavior:contain}.ns-body{flex:1 0 auto;min-height:160px;overflow:visible;scrollbar-gutter:auto}.ns-footer{display:flex}.ns-selection-bar [data-ns-selected]{max-height:52px}.ns-workspace .ns-filters{max-height:none}}
 
-/* Presentation mode, independent of panel navigation and the Luxy/Tag switch.
+/* Presentation mode, independent of panel navigation and the Normal/Tag switch.
    Unknown or missing mode values use the public presentation. */
 #search-dialog:not([data-search-ui-mode="developer"]) #general-search-view [data-ns-developer-only] {
   display:none!important;

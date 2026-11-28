@@ -92,4 +92,20 @@ try{
   await evaluate("(()=>{const q=document.querySelector('#ns-query');q.value='zxqvzzzzunlikelymatchzzqxx';q.form.requestSubmit();return true})()");
   await until(()=>evaluate("document.querySelector('[data-ns-state]').value==='no-results'"),"real empty state");
   console.log("UI smoke: native browsing, toolbar collapse, developer mode, mobile viewport, empty results passed");
+  // Retirement regression: verify shared search entry points without changing native Pagefind tests.
+  const modes=await evaluate(`(()=>{const d=document.querySelector("#search-dialog");return {modes:[...d.querySelectorAll('input[name="search-mode"]')].map(e=>e.value),checked:d.querySelector('input[name="search-mode"]:checked')?.value,assistant:!!document.querySelector('#luxy-search-view,[data-search-open="luxy"],#search-mode-luxy'),normal:!!document.querySelector('[data-search-open="general"]')}})()`);
+  assert.deepEqual(modes.modes,["general","tag"]);assert.equal(modes.checked,"general");assert.equal(modes.assistant,false);assert.equal(modes.normal,true);
+  const tag=await evaluate(`(async()=>{const t=await import("${prefix}assets/js/tag-indexer.js");const a=await import("${prefix}assets/js/article-index.js");const ids=new Set(t.getArticleIdsByBoxId("Box1"));const expected=a.ARTICLES.filter(x=>ids.has(x.id)).length;document.dispatchEvent(new CustomEvent("luxraj:tag-select",{detail:{tagId:"Box1",tagName:"Regression tag"}}));const d=document.querySelector("#search-dialog");return {expected,count:d.querySelectorAll("#tag-search-results .search-result").length,mode:d.querySelector("[data-search-mode-switch]").dataset.mode,tagVisible:!d.querySelector("#tag-search-view").hidden,normalHidden:d.querySelector("#general-search-view").hidden,normalWorkspace:d.hasAttribute("data-normal-workspace")}})()`);
+  assert(tag.expected>0);assert.equal(tag.count,Math.min(10,tag.expected));assert.equal(tag.mode,"tag");assert(tag.tagVisible&&tag.normalHidden&&!tag.normalWorkspace);
+  await evaluate(`document.querySelector("[data-search-close]").click()`);
+  await until(()=>evaluate(`!document.querySelector("#search-dialog").open && document.querySelector("[data-search-mode-switch]").dataset.mode==="general"`),"close resets to Normal Search");
+  await evaluate(`document.querySelector('[data-search-open="general"]').click()`);
+  await until(()=>evaluate(`document.querySelector("#search-dialog").open && !document.querySelector("#general-search-view").hidden && document.querySelector("#search-dialog").hasAttribute("data-normal-workspace")`),"Normal Search reopens after Tag Search");
+  // The newsletter remains lazy-loaded and its generated partial must still be published.
+  const newsletter=await readFile(path.join(root,"assets","components","newsletter-popup.html"),"utf8");
+  assert(newsletter.includes('id="luxraj-newsletter"')&&newsletter.includes('id="luxy-svg"'),"newsletter mascot and root remain");
+  for(const relative of ["assets/js/luxy","assets/js/nlp","assets/js/search-dependencies/nlp","assets/js/search-dependencies/rivescript","assets/js/luxy-nlp-ui.js","assets/css/luxy-assistant.css"]){
+    await assert.rejects(stat(path.join(root,relative)),{code:"ENOENT"},"retired output absent: "+relative);
+  }
+  console.log("Assistant retirement: two modes, tag routing, normal reopening, newsletter resource and clean build passed");
 }finally{ws?.close();chrome.kill();await new Promise(r=>{if(chrome.exitCode!==null||chrome.signalCode!==null)r();else{chrome.once("exit",r);setTimeout(r,3000).unref();}});await new Promise(r=>server.close(r));await rm(profile,{recursive:true,force:true}).catch(()=>{});await rm(fixtureRoot,{recursive:true,force:true});}

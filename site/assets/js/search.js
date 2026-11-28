@@ -1,7 +1,6 @@
 import { ARTICLES } from "./article-index.js";
 import { getArticleIdsByBoxId } from "./tag-indexer.js";
 import { initNormalSearch } from "./normal-search-ui.js";
-import { initLuxyComposer } from "./luxy-nlp-ui.js";
 
 const titleCompare = (a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: "base" });
 const escapeHTML = value => String(value)
@@ -27,7 +26,6 @@ export function initSearch() {
   const title = document.querySelector("#search-dialog-title");
   const dialogHeader = document.querySelector(".search-dialog__header");
   const generalView = document.querySelector("#general-search-view");
-  const luxyView = document.querySelector("#luxy-search-view");
   const tagView = document.querySelector("#tag-search-view");
   const modeSwitch = document.querySelector("[data-search-mode-switch]");
   const modeRadios = modeSwitch
@@ -37,11 +35,9 @@ export function initSearch() {
   const tagCount = document.querySelector("#tag-search-result-count");
   const loadMore = document.querySelector("#tag-search-load-more");
 
-  if (!dialog || !eyebrow || !title || !dialogHeader || !generalView || !luxyView || !tagView ||
-      !modeSwitch || modeRadios.length !== 3 ||
+  if (!dialog || !eyebrow || !title || !dialogHeader || !generalView || !tagView ||
+      !modeSwitch || modeRadios.length !== 2 ||
       !tagResults || !tagCount || !loadMore) return;
-
-  initLuxyComposer(luxyView);
 
   const tagState = {
     boxId: null,
@@ -52,15 +48,13 @@ export function initSearch() {
 
   function setMode(mode) {
     const generalMode = mode === "general";
-    const luxyMode = mode === "luxy";
     const tagMode = mode === "tag";
 
     dialog.toggleAttribute("data-normal-workspace", generalMode);
     if (generalMode) initNormalSearch(generalView);
     generalView.hidden = !generalMode;
-    luxyView.hidden = !luxyMode;
     tagView.hidden = !tagMode;
-    dialogHeader.hidden = luxyMode;
+    dialogHeader.hidden = false;
 
     modeSwitch.dataset.mode = mode;
     modeRadios.forEach(radio => {
@@ -70,9 +64,6 @@ export function initSearch() {
     if (tagMode) {
       eyebrow.textContent = "TAG SEARCH";
       title.textContent = tagState.tagName || "Tag Search";
-    } else if (luxyMode) {
-      eyebrow.textContent = "LUXY SEARCH";
-      title.textContent = "Luxy Assistant";
     } else {
       const lang = (document.documentElement.lang || "en").toLowerCase().split("-")[0];
       eyebrow.textContent = ({ ar: "مكتبة لوكسراج", es: "BIBLIOTECA LUXRAJ" })[lang] || "LUXRAJ LIBRARY";
@@ -105,21 +96,19 @@ export function initSearch() {
 
   let lastTrigger = null;
 
-  // Explicit entry-point modes allow Ask Luxy and normal Search to share this dialog.
-  // Unlabelled legacy triggers retain their previous Luxy default.
+  // The search launcher opens Normal Search; tag events use the separate tag view.
   document.querySelectorAll("[data-search-open]").forEach(button => button.addEventListener("click", () => {
     lastTrigger = button;
     tagState.boxId = null;
-    const requestedMode = button.dataset.searchOpen === "general" ? "general" : "luxy";
-    setMode(requestedMode);
+    setMode("general");
     openDialog();
-    if (requestedMode === "general") generalView.querySelector("#ns-query")?.focus();
+    generalView.querySelector("#ns-query")?.focus();
   }));
 
   document.querySelector("[data-search-close]")?.addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener("close", () => {
-    setMode("luxy");
+    setMode("general");
     lastTrigger?.focus();
   });
 

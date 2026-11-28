@@ -154,10 +154,6 @@ No CSS cleanup has been performed yet.
 >
 > This is a future enhancement only. No decoy field or trap behavior has been implemented.
 
-## Update Priority 05 — NLP Training Scalability
+## Search assistant retirement
 
-**Status:** Deferred until sufficient real-world performance data is available.
-
-The current supplementary intent training limit is 80 distinct article titles per language (English, Arabic and Spanish). Article-derived entity collection is not subject to this title-sample cap, and Pagefind indexing remains unaffected.
-
-As the website grows, evaluate classification accuracy, training duration, model size and browser inference performance. Based on measured results, increase the limit, improve sample selection or remove the cap entirely. Retain the existing implementation until this review is warranted.
+The Luxy Search Assistant, its NLP.js and RiveScript dependencies, training pipeline and associated tests have been retired. Normal Search continues to use native Pagefind through `ui-pagefind.js`; Tag Search remains independent. Luxy's Mail Cottage newsletter, its planned honeypot and all mascot assets remain unchanged.
