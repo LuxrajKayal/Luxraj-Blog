@@ -6,10 +6,7 @@ function syncPrimaryNavigation(){
  if(!techItem)return;
  const techLink=techItem.querySelector('[data-nav-parent="tech"]');
  const techToggle=techItem.querySelector("[data-dropdown-toggle]");
- if(techLink){techLink.textContent="Tech News";techLink.setAttribute("aria-label","Tech News");}
- if(techToggle){techToggle.setAttribute("aria-label","Open Tech News categories");techToggle.setAttribute("title","Open Tech News categories");}
  const techMenu=techItem.querySelector(".nav-dropdown");
- if(techMenu)techMenu.setAttribute("aria-label","Tech News categories");
  if(document.querySelector('.nav-item[data-nav-group="engineering"]'))return;
  if(!techLink||!techToggle||!techMenu)return;
  const root=document.body.dataset.siteRoot||"";
