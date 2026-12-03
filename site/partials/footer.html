@@ -1,8 +1,8 @@
-<!-- Shared footer: publication identity, author profile, discovery links and copyright. -->
+<!-- Shared footer: publication identity, author profiles, discovery links and copyright. -->
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <div class="site-footer__grid">
-      <section class="site-footer__brand-block" aria-labelledby="site-footer-brand">
+    <div class="site-footer__identity-grid">
+      <section class="site-footer__brand-block site-footer__identity-card" data-footer-block="website" aria-labelledby="site-footer-brand">
         <a class="site-footer__brand" href="{{ROOT}}index.html" aria-label="Luxraj Blog home">
           <img class="site-footer__brand-emblem" src="{{ROOT}}assets/images/brand/Luxraj-Blog-App-Icon.svg" alt="" width="58" height="58">
           <span class="site-footer__brand-copy">
@@ -13,50 +13,67 @@
 
         <p class="site-footer__tagline">Technology. Without the noise.</p>
         <p class="site-footer__description">Luxraj Blog covers technology news, software and hardware, product reviews, engineering, and practical how-to guides. We focus on clear explanations that help readers understand how technology works and make informed decisions.</p>
-
-        <a class="site-footer__author" href="https://example.com" aria-label="Open Luxraj Kayal's author profile">
-          <img class="site-footer__author-avatar" src="https://avatars.githubusercontent.com/u/321472419?v=4" alt="Luxraj Kayal profile picture" width="56" height="56" loading="lazy" decoding="async">
-          <span class="site-footer__author-copy">
-            <span class="site-footer__author-role">AUTHOR &amp; MAINTAINER</span>
-            <span class="site-footer__author-name">Luxraj Kayal</span>
-            <span class="site-footer__author-action">View author profile <span aria-hidden="true">↗</span></span>
-          </span>
-        </a>
       </section>
-
-      <nav class="site-footer__link-group" aria-labelledby="site-footer-explore-heading">
-        <h2 class="site-footer__heading" id="site-footer-explore-heading">Explore</h2>
-        <ul class="site-footer__link-list">
-          <li><a class="site-footer__link" href="{{ROOT}}categories/tech-news/tech-news-index.html">Tech News</a></li>
-          <li><a class="site-footer__link" href="{{ROOT}}categories/engineering/engineering-index.html">Engineering</a></li>
-          <li><a class="site-footer__link" href="{{ROOT}}categories/reviews/reviews-index.html">Reviews</a></li>
-          <li><a class="site-footer__link" href="{{ROOT}}categories/how-to/how-to-index.html">How To</a></li>
-          <li><a class="site-footer__link" href="{{ROOT}}categories/hardware/hardware-index.html">Hardware</a></li>
-          <li><a class="site-footer__link" href="{{ROOT}}categories/software/software-index.html">Software</a></li>
-          <li><a class="site-footer__link" href="{{ROOT}}categories/buying-advice/buying-advice-index.html">Buying Advice</a></li>
-        </ul>
-      </nav>
-
-      <section class="site-footer__link-group" aria-labelledby="site-footer-quick-links-heading">
-        <h2 class="site-footer__heading" id="site-footer-quick-links-heading">Quick Links</h2>
-        <ul class="site-footer__link-list">
-          <li>
-            <button class="site-footer__search-trigger" type="button" data-search-open aria-haspopup="dialog">
-              Search Articles
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <circle cx="10.8" cy="10.8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
-                <path d="m15.5 15.5 4.3 4.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
-              </svg>
-            </button>
-          </li>
-          <li><a class="site-footer__link" href="{{ROOT}}pages/contact.html">Contact</a></li>
-          <li><a class="site-footer__link" href="{{ROOT}}pages/editorial.html">The Editor&#39;s Desk</a></li>
-          <li><a class="site-footer__link" href="{{ROOT}}pages/privacy.html">Privacy Policy</a></li>
-        </ul>
+      <section class="site-footer__authors-block site-footer__identity-card" data-footer-block="authors" aria-labelledby="site-footer-authors-heading">
+        <div class="site-footer__authors-header">
+          <h2 class="site-footer__heading" id="site-footer-authors-heading">Authors</h2>
+          <button class="site-footer__authors-motion" type="button" data-footer-authors-motion aria-controls="site-footer-authors-viewport" hidden>Pause scrolling</button>
+        </div>
+        <div class="site-footer__authors-viewport" id="site-footer-authors-viewport" data-footer-authors-viewport>
+          <ul class="site-footer__authors-track" data-footer-authors-list>
+            <li>
+              <a class="site-footer__author" data-footer-author href="https://example.com" aria-label="Open Luxraj Kayal's author profile" title="View author profile">
+                <img class="site-footer__author-avatar" src="https://avatars.githubusercontent.com/u/321472419?v=4" alt="Luxraj Kayal profile picture" width="80" height="80" loading="lazy" decoding="async">
+                <span class="site-footer__author-copy">
+                  <span class="site-footer__author-name">Luxraj Kayal</span>
+                  <span class="site-footer__author-role">AUTHOR &amp; MAINTAINER</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
       </section>
     </div>
 
-    <div class="site-footer__bottom">
+    <div class="site-footer__content-grid" data-footer-area="content">
+      <div class="site-footer__column" data-footer-column="1">
+        <nav class="site-footer__link-group" data-footer-section aria-labelledby="site-footer-explore-heading">
+          <h2 class="site-footer__heading" id="site-footer-explore-heading" data-footer-heading>Explore</h2>
+          <ul class="site-footer__link-list" data-footer-links>
+            <li><a class="site-footer__link" href="{{ROOT}}categories/tech-news/tech-news-index.html">Tech News</a></li>
+            <li><a class="site-footer__link" href="{{ROOT}}categories/engineering/engineering-index.html">Engineering</a></li>
+            <li><a class="site-footer__link" href="{{ROOT}}categories/reviews/reviews-index.html">Reviews</a></li>
+            <li><a class="site-footer__link" href="{{ROOT}}categories/how-to/how-to-index.html">How To</a></li>
+            <li><a class="site-footer__link" href="{{ROOT}}categories/hardware/hardware-index.html">Hardware</a></li>
+            <li><a class="site-footer__link" href="{{ROOT}}categories/software/software-index.html">Software</a></li>
+            <li><a class="site-footer__link" href="{{ROOT}}categories/buying-advice/buying-advice-index.html">Buying Advice</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="site-footer__column" data-footer-column="2">
+        <section class="site-footer__link-group" data-footer-section aria-labelledby="site-footer-quick-links-heading">
+          <h2 class="site-footer__heading" id="site-footer-quick-links-heading" data-footer-heading>Quick Links</h2>
+          <ul class="site-footer__link-list" data-footer-links>
+            <li>
+              <button class="site-footer__search-trigger" type="button" data-search-open aria-haspopup="dialog">
+                Search Articles
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <circle cx="10.8" cy="10.8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+                  <path d="m15.5 15.5 4.3 4.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                </svg>
+              </button>
+            </li>
+            <li><a class="site-footer__link" href="{{ROOT}}pages/contact.html">Contact</a></li>
+            <li><a class="site-footer__link" href="{{ROOT}}pages/editorial.html">The Editor&#39;s Desk</a></li>
+            <li><a class="site-footer__link" href="{{ROOT}}pages/privacy.html">Privacy Policy</a></li>
+          </ul>
+        </section>
+      </div>
+      <div class="site-footer__column" data-footer-column="3"></div>
+      <div class="site-footer__column" data-footer-column="4"></div>
+    </div>
+
+    <div class="site-footer__bottom" data-footer-block="bottom">
       <p class="site-footer__copyright">© 2026 Luxraj Blog</p>
       <a class="site-footer__back-to-top" href="#">Back to Top <span aria-hidden="true">↑</span></a>
     </div>

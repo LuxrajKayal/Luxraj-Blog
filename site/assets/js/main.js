@@ -4,12 +4,14 @@ import { initSearch } from "./search.js";
 import { initTagFetcher } from "./tag-fetcher.js";
 import { initHeroShowcase } from "./hero-showcase.js";
 import { initAuthorBar } from "./author-bar.js";
+import { initFooter } from "./footer.js";
 initTheme();
 initNavigation();
 initSearch();
 initTagFetcher();
 initHeroShowcase();
 initAuthorBar();
+initFooter();
 
 // Load the universal loader independently from the normal site initializers.
 // The delegated trigger remains active while its small bootstrap module loads.
