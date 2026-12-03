@@ -4,11 +4,11 @@ function validPath(path) {
 function validateSettings(value) {
   if (!value || typeof value !== "object" || Array.isArray(value) ||
       !["manual", "auto"].includes(value.mode) ||
-      !Number.isInteger(value.maximumArticles) || value.maximumArticles < 1 || value.maximumArticles > 5 ||
-      !Number.isInteger(value.rotationIntervalMs) || value.rotationIntervalMs < 3000 || value.rotationIntervalMs > 15000 ||
-      !Array.isArray(value.manualArticles) || value.manualArticles.length > 5 ||
+      !Number.isSafeInteger(value.maximumArticles) || value.maximumArticles < 1 ||
+      !Number.isInteger(value.rotationIntervalMs) || value.rotationIntervalMs < 1000 || value.rotationIntervalMs > 60000 ||
+      !Array.isArray(value.manualArticles) ||
       !value.manualArticles.every(validPath) || new Set(value.manualArticles).size !== value.manualArticles.length) {
-    throw new Error("Invalid hero settings. Use one to five articles, unique website-relative article paths, and a rotation interval of 3–15 seconds.");
+    throw new Error("Invalid hero settings. Use a positive whole-number article count, unique website-relative article paths, and a rotation interval of 1–60 seconds.");
   }
   return { mode: value.mode, maximumArticles: value.maximumArticles, rotationIntervalMs: value.rotationIntervalMs, manualArticles: [...value.manualArticles] };
 }

@@ -15,6 +15,7 @@ button{cursor:pointer;background:#a81d39;color:white;border:0;font-weight:600}bu
 fieldset{border:0;padding:0;margin:0;min-width:0}fieldset:disabled{opacity:.6}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{font-size:.875rem;color:GrayText;margin:.4rem 0}
 #status{min-height:1.5em;overflow-wrap:anywhere}.actions{margin-top:1.5rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid GrayText;padding:12px;border-radius:6px;font-size:.8rem}
+.article-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:.5rem}.article-entry label{grid-column:1/-1;margin-bottom:0}.article-entry input{min-width:0}
 @media(max-width:500px){body{padding:12px}.grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -29,17 +30,14 @@ fieldset{border:0;padding:0;margin:0;min-width:0}fieldset:disabled{opacity:.6}
 <label for="mode">Article selection</label>
 <select id="mode"><option value="manual">Manual</option><option value="auto">Automatic — newest published articles</option></select>
 <div class="grid">
-<div><label for="maximum">Maximum articles</label><select id="maximum"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
-<div><label for="interval">Rotation interval (seconds)</label><input id="interval" type="number" min="3" max="15" step="0.001" required></div>
+<div><label for="maximum">Maximum articles</label><input id="maximum" type="number" min="1" step="1" required></div>
+<div><label for="interval">Rotation interval (seconds)</label><input id="interval" type="number" min="1" max="60" step="0.001" required></div>
 </div>
 <div id="manual">
 <h2>Manual article paths</h2>
 <p class="hint">Enter paths relative to the website root, without a leading slash or domain. Order controls the carousel sequence.</p>
-<label for="article0">Article 1</label><input id="article0" type="text" placeholder="categories/…/articles/….html" autocomplete="off">
-<label for="article1">Article 2</label><input id="article1" type="text" placeholder="categories/…/articles/….html" autocomplete="off">
-<label for="article2">Article 3</label><input id="article2" type="text" placeholder="categories/…/articles/….html" autocomplete="off">
-<label for="article3">Article 4</label><input id="article3" type="text" placeholder="categories/…/articles/….html" autocomplete="off">
-<label for="article4">Article 5</label><input id="article4" type="text" placeholder="categories/…/articles/….html" autocomplete="off">
+<div id="articlePaths"></div>
+<button id="addArticle" type="button">Add article</button>
 </div>
 <p id="autoHint" class="hint" hidden>Automatic mode uses the published dates of eligible articles listed in the website sitemap. Manual paths remain saved.</p>
 <h2>JSON preview</h2>
@@ -55,19 +53,59 @@ function validPath(path) {
 function validateSettings(value) {
   if (!value || typeof value !== "object" || Array.isArray(value) ||
       !["manual", "auto"].includes(value.mode) ||
-      !Number.isInteger(value.maximumArticles) || value.maximumArticles < 1 || value.maximumArticles > 5 ||
-      !Number.isInteger(value.rotationIntervalMs) || value.rotationIntervalMs < 3000 || value.rotationIntervalMs > 15000 ||
-      !Array.isArray(value.manualArticles) || value.manualArticles.length > 5 ||
+      !Number.isSafeInteger(value.maximumArticles) || value.maximumArticles < 1 ||
+      !Number.isInteger(value.rotationIntervalMs) || value.rotationIntervalMs < 1000 || value.rotationIntervalMs > 60000 ||
+      !Array.isArray(value.manualArticles) ||
       !value.manualArticles.every(validPath) || new Set(value.manualArticles).size !== value.manualArticles.length) {
-    throw new Error("Invalid hero settings. Use one to five articles, unique website-relative article paths, and a rotation interval of 3–15 seconds.");
+    throw new Error("Invalid hero settings. Use a positive whole-number article count, unique website-relative article paths, and a rotation interval of 1–60 seconds.");
   }
   return { mode: value.mode, maximumArticles: value.maximumArticles, rotationIntervalMs: value.rotationIntervalMs, manualArticles: [...value.manualArticles] };
 }
 const byId = id => document.getElementById(id);
 const source = byId("source"), form = byId("form"), fields = byId("fields"), status = byId("status");
 const mode = byId("mode"), maximum = byId("maximum"), interval = byId("interval");
-const paths = Array.from({length:5}, (_, i) => byId("article" + i));
+const articlePaths = byId("articlePaths");
+function renumberArticles() {
+  Array.from(articlePaths.children).forEach((row, index) => {
+    const label = row.querySelector("label");
+    const input = row.querySelector("input");
+    const remove = row.querySelector("button");
+    input.id = "article" + index;
+    label.htmlFor = input.id;
+    label.textContent = "Article " + (index + 1);
+    remove.setAttribute("aria-label", "Remove article " + (index + 1));
+  });
+}
+function appendArticle(value = "") {
+  const row = document.createElement("div");
+  row.className = "article-entry";
+  const label = document.createElement("label");
+  const input = document.createElement("input");
+  input.type = "text";
+  input.placeholder = "categories/…/articles/….html";
+  input.autocomplete = "off";
+  input.value = value;
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.textContent = "Remove";
+  remove.addEventListener("click", () => {
+    row.remove();
+    renumberArticles();
+    refresh();
+  });
+  row.append(label, input, remove);
+  articlePaths.append(row);
+  return input;
+}
+byId("addArticle").addEventListener("click", () => {
+  const input = appendArticle();
+  renumberArticles();
+  refresh();
+  input.focus();
+});
 function readForm() {
+  if (!interval.validity.valid) throw new Error("Enter a rotation interval of 1–60 seconds with millisecond precision.");
+  const paths = Array.from(articlePaths.querySelectorAll("input"));
   return validateSettings({mode:mode.value, maximumArticles:Number(maximum.value), rotationIntervalMs:Math.round(Number(interval.value)*1000), manualArticles:paths.map(input=>input.value.trim()).filter(Boolean)});
 }
 function refresh() {
@@ -84,7 +122,9 @@ source.addEventListener("change", async () => {
     mode.value = settings.mode;
     maximum.value = String(settings.maximumArticles);
     interval.value = String(settings.rotationIntervalMs/1000);
-    paths.forEach((input, i) => input.value = settings.manualArticles[i] || "");
+    articlePaths.replaceChildren();
+    settings.manualArticles.forEach(path => appendArticle(path));
+    renumberArticles();
     fields.disabled = false;
     status.textContent = "Settings imported.";
     refresh();
