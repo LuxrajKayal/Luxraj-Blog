@@ -26,6 +26,7 @@ const PARTIALS = {
 };
 const NEWSLETTER_POPUP_PARTIAL = path.join(PARTIAL_DIR, 'newsletter-popup.html');
 const SEARCH_DIALOG_PARTIAL = path.join(PARTIAL_DIR, 'search-dialog.html');
+const THEME_INIT_PARTIAL = path.join(PARTIAL_DIR, 'theme-init.html');
 const STANDALONE_NEWSLETTER_PAGES = new Set([
   'newsletter-thank-you.html'
 ]);
@@ -180,6 +181,33 @@ function pageRootPrefix(html, relativeFile) {
   const directory = path.posix.dirname(relativeFile.split(path.sep).join('/'));
   if (directory === '.') return '';
   return '../'.repeat(directory.split('/').filter(Boolean).length);
+}
+
+// Embed the early theme initializer after charset and before render-blocking resources.
+// This affects generated shared pages only, never their source files.
+function injectThemeInitializer(html, fragment, relativeFile) {
+  const head = html.match(/<head\b[^>]*>[\s\S]*?<\/head\s*>/i);
+  if (!head) throw new Error(relativeFile + ' has no head for theme initialization.');
+
+  const marker = 'id="luxraj-theme-init"';
+  if (html.includes(marker)) {
+    throw new Error(relativeFile + ' already contains the shared theme initializer.');
+  }
+
+  // Use one consistent pair of theme metadata declarations, including on articles.
+  const themeMeta = /<meta\b(?=[^>]*\bname\s*=\s*(["'])(?:theme-color|color-scheme)\1)[^>]*>/gi;
+  const cleaned = head[0].replace(themeMeta, '');
+  const charset = cleaned.match(/<meta\b[^>]*\bcharset\s*=[^>]*>/i);
+  if (!charset) throw new Error(relativeFile + ' has no charset declaration before theme initialization.');
+
+  const at = charset.index + charset[0].length;
+  const firstResource = cleaned.search(/<(?:link|style|script)\b/i);
+  if (firstResource !== -1 && firstResource < at) {
+    throw new Error(relativeFile + ' loads head resources before its charset declaration.');
+  }
+
+  const assembled = cleaned.slice(0, at) + '\n' + fragment.trim() + '\n' + cleaned.slice(at);
+  return html.slice(0, head.index) + assembled + html.slice(head.index + head[0].length);
 }
 
 function injectFaviconLinks(html, rootPrefix, relativeFile) {
@@ -395,6 +423,7 @@ function expandSharedComponents(sourceHtml, relativeFile, partialContents) {
   if (/<!-- SHARED:|{{ROOT}}/.test(html)) {
     throw new Error(relativeFile + ' contains an unresolved shared marker or root token after assembly.');
   }
+  html = injectThemeInitializer(html, partialContents.THEME_INIT, relativeFile);
   html = injectFooterStylesheet(html, rootPrefix, relativeFile);
   html = injectNewsletterPlaceholder(html, relativeFile);
   html = injectSearchDialog(html, partialContents.SEARCH_DIALOG, rootPrefix, relativeFile);
@@ -424,6 +453,21 @@ function injectSearchDialog(html, searchDialogHtml, rootPrefix, relativeFile) {
 }
 
 function validateBuiltPage(html, relativeFile, usesArticleLayout = false) {
+  const initializer = html.match(/<script\b[^>]*\bid="luxraj-theme-init"[^>]*>[\s\S]*?<\/script>/gi) || [];
+  const head = html.match(/<head\b[^>]*>[\s\S]*?<\/head\s*>/i)?.[0] || '';
+  const at = head.indexOf(initializer[0] || '\0');
+  const firstResource = head.search(/<(?:link|style|script)\b/i);
+  if (initializer.length !== 1 || at < 0 || at !== firstResource ||
+      !/^<script id="luxraj-theme-init" data-cfasync="false">/.test(initializer[0])) {
+    throw new Error(relativeFile + ' must contain one synchronous theme initializer before head resources.');
+  }
+  for (const name of ['color-scheme', 'theme-color']) {
+    const declarations = head.match(new RegExp('<meta\\b[^>]*\\bname="' + name + '"[^>]*>', 'gi')) || [];
+    if (declarations.length !== 1 || head.indexOf(declarations[0]) > at) {
+      throw new Error(relativeFile + ' must contain one early ' + name + ' declaration.');
+    }
+  }
+
   const required = [
     ['topbar', /<aside\b[^>]*class\s*=\s*(["'])[^"']*\btopbar\b[^"']*\1/gi],
     ['main header', /<header\b[^>]*class\s*=\s*(["'])[^"']*\bsite-header\b[^"']*\1/gi],
@@ -579,6 +623,7 @@ async function main() {
 
   const newsletterPopupHtml = await readFile(NEWSLETTER_POPUP_PARTIAL, 'utf8');
   partialContents.SEARCH_DIALOG = await readFile(SEARCH_DIALOG_PARTIAL, 'utf8');
+  partialContents.THEME_INIT = await readFile(THEME_INIT_PARTIAL, 'utf8');
 
   const stats = {
     builtPages: 0,
