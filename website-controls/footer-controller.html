@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Luxraj Footer Controller</title>
+<style>
+:root{color-scheme:light dark;font-family:system-ui,sans-serif;line-height:1.5}*{box-sizing:border-box}body{margin:0;padding:clamp(12px,3vw,24px);background:Canvas;color:CanvasText}main{max-width:1000px;margin:auto;border:1px solid GrayText;border-radius:12px;padding:clamp(12px,3vw,28px)}h1{font-size:1.65rem;margin:0 0 1rem}h2{font-size:1.2rem;margin:1rem 0 .5rem}h3{font-size:1rem;margin:0}p{margin:.5rem 0}details,.card{border:1px solid GrayText;border-radius:8px;padding:12px}summary{cursor:pointer;font-weight:600}label{display:block;font-weight:600;font-size:.9rem;margin:.55rem 0 .25rem}input,textarea,button,select{font:inherit;border:1px solid GrayText;border-radius:6px;padding:.55rem .65rem;background:Field;color:FieldText;min-width:0}input,textarea{width:100%}textarea{resize:vertical}button{cursor:pointer;font-weight:600}button.primary,button[aria-pressed=true]{background:#a81d39;color:white;border-color:#a81d39}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid Highlight;outline-offset:2px}fieldset{border:0;margin:0;padding:0;min-width:0}fieldset:disabled{opacity:.65}.row,.actions,.tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>input{flex:1 1 220px}.row>h3{flex:1}.hint{font-size:.85rem;color:GrayText}.tabs,.actions,.stack{margin-top:1rem}.stack{display:grid;gap:10px}.entry{border-top:1px solid GrayText;padding-top:8px;margin-top:8px}.entry .row button,.card .row button{font-size:.85rem;padding:.35rem .5rem}#status,#summary{overflow-wrap:anywhere;min-height:1.5em}#editor{margin-top:12px}.error{font-weight:600;border-left:3px solid #d34a4a;padding-left:8px}
+</style></head><body><main>
+<h1>Footer Controller</h1>
+<details open><summary>How to use this application</summary><label for="sourcePath">Source file location</label><div class="row"><input id="sourcePath" value="site/partials/footer.html" readonly><button type="button" id="copyPath">Copy path</button></div><p class="hint">Repository root → site → partials → footer.html</p><ol><li>Import the shared footer source using the repository picker in Internal Mode.</li><li>Edit website identity, authors, sections and links, or the bottom bar.</li><li>Select Save Modified File. Confirm the original output destination in CMS, select Save Drafts, then review and commit in Source Control.</li><li>In Local Mode or a normal browser the generated file downloads instead.</li></ol><p class="hint">Use {{ROOT}} for site-root-relative paths. The search button can be renamed, reordered and moved with its section but not deleted or converted to a URL. Long author labels may be visually limited by the website stylesheet.</p></details>
+<label for="source">Import footer.html</label><input id="source" type="file" accept=".html,text/html"><p id="status" role="status" aria-live="polite"></p>
+<fieldset id="fields" disabled><div class="tabs" id="tabs"></div><div id="editor"></div><div class="card" id="confirmation" hidden role="group" aria-label="Confirm action" style="margin-top:12px"></div><h2>Changes</h2><p id="summary" role="status" aria-live="polite">Import the source file first.</p><div class="actions"><button type="button" class="primary" id="save" disabled>Save Modified File</button><button type="button" id="reset">Reset</button></div></fieldset></main>
+<script>
+
+"use strict";
+const SOURCE_PATH="site/partials/footer.html";
+const fail=m=>{throw Error(m)};
+const copy=x=>JSON.parse(JSON.stringify(x));
+// Canonical object keys; array order remains meaningful.
+function canonical(x){return Array.isArray(x)?x.map(canonical):x&&typeof x==="object"?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x}
+const same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+function decode(s){return s.replace(/&(?:amp|lt|gt|quot|apos|#\d+|#x[\da-f]+);/gi,e=>{const n=e.slice(1,-1).toLowerCase();return n[0]==="#"?String.fromCodePoint(n[1]==="x"?parseInt(n.slice(2),16):Number(n.slice(1))):{amp:"&",lt:"<",gt:">",quot:'"',apos:"'"}[n]})}
+function parse(s){
+ const root={tag:"root",children:[],attrs:{},start:0,end:s.length},stack=[root];let last=0;
+ for(const m of s.matchAll(/<!--[\s\S]*?-->|<\/?[a-zA-Z][\w:-]*(?:[^<>"']|"[^"]*"|'[^']*')*>/g)){
+  if(s.slice(last,m.index).includes("<"))fail("Malformed HTML.");last=m.index+m[0].length;const raw=m[0];if(raw.startsWith("<!--"))continue;
+  const tag=/^<\/?([\w:-]+)/.exec(raw)[1].toLowerCase();
+  if(/^(html|head|body|script|style|iframe|object|embed|form|base|link|meta|template)$/.test(tag))fail("Import the shared footer fragment, not a page or active HTML.");
+  if(raw.startsWith("</")){const n=stack.pop();if(n?.tag!==tag)fail("Unbalanced HTML: "+tag);n.close=m.index;n.end=last;continue}
+  const attrs=Object.create(null),off=tag.length+1,tail=raw.slice(off,-1).replace(/\/$/,"");let cursor=0;
+  for(const a of tail.matchAll(/\s+([\w:.-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'))?/g)){
+   if(tail.slice(cursor,a.index).trim())fail("Unsupported attribute syntax.");cursor=a.index+a[0].length;const k=a[1].toLowerCase();if(Object.hasOwn(attrs,k)||/^on/i.test(k)||k==="srcdoc")fail("Unsafe or duplicate attribute.");
+   const v=a[2]??a[3],start=v===undefined?null:m.index+off+a.index+a[0].length-v.length-1;attrs[k]={value:v===undefined?"":decode(v),start,end:start===null?null:start+v.length};
+  }
+  if(tail.slice(cursor).trim())fail("Unsupported attribute syntax.");
+  const n={tag,attrs,children:[],start:m.index,open:last,close:last,end:last};stack.at(-1).children.push(n);
+  if(!/^(img|br|hr|input|source|wbr|area|col|param|track)$/.test(tag)&&!raw.endsWith("/>"))stack.push(n);
+ }
+ if(stack.length!==1||s.slice(last).includes("<"))fail("Malformed footer.");return root;
+}
+const has=(n,k)=>Object.hasOwn(n.attrs,k);
+const attr=(n,k)=>{if(!has(n,k)||n.attrs[k].start===null)fail("Missing "+k);return n.attrs[k].value};
+const cls=(n,k)=>(n.attrs.class?.value||"").split(/\s+/).includes(k);
+const descendants=(n,p)=>n.children.flatMap(c=>[...(p(c)?[c]:[]),...descendants(c,p)]);
+function one(n,p,label){const x=descendants(n,p);if(x.length!==1)fail("Expected one "+label);return x[0]}
+const c=(n,k)=>one(n,x=>cls(x,k),k),d=(n,k)=>one(n,x=>has(x,k),k),b=(n,k)=>one(n,x=>x.attrs["data-footer-block"]?.value===k,k);
+const inner=n=>({start:n.open,end:n.close});
+function tr(s,n,end=n.close){const raw=s.slice(n.open,end);return {start:n.open+raw.length-raw.trimStart().length,end:end-(raw.length-raw.trimEnd().length)}}
+function plain(s,n){if(n.children.length)fail("Unsupported nested text.");return decode(s.slice(n.open,n.close).trim())}
+function listShape(s,n){let at=n.open;for(const child of n.children){if(s.slice(at,child.start).trim())fail("Unsupported text or comments between list entries.");at=child.end}if(s.slice(at,n.close).trim())fail("Unsupported text or comments between list entries.")}
+function read(s){
+ const root=parse(s);if(root.children.length!==1||root.children[0].tag!=="footer"||!cls(root.children[0],"site-footer"))fail("Choose the original shared footer.html.");
+ const f=root.children[0],web=b(f,"website"),authors=b(f,"authors"),bottom=b(f,"bottom"),brand=c(web,"site-footer__brand"),emblem=c(brand,"site-footer__brand-emblem"),wordmark=c(brand,"site-footer__brand-wordmark"),back=c(bottom,"site-footer__back-to-top");
+ const list=d(d(authors,"data-footer-authors-viewport"),"data-footer-authors-list"),motion=d(authors,"data-footer-authors-motion"),area=d(f,"data-footer-area");
+ if(list.tag!=="ul"||motion.tag!=="button"||back.children.length!==1||attr(back,"href")!=="#")fail("Unexpected footer controls.");
+ if(area.attrs["data-footer-area"].value!=="content"||area.children.length!==4||area.children.some((n,i)=>n.attrs["data-footer-column"]?.value!==String(i+1)))fail("Expected four permanent columns.");
+ const ids=descendants(root,n=>has(n,"id")).map(n=>attr(n,"id"));if(new Set(ids).size!==ids.length)fail("Duplicate HTML IDs.");
+ const fields={},nodes={authors:{},sections:{},links:{}};
+ function field(k,n,a){fields[k]={n,a};return a?attr(n,a):plain(s,n)}
+ const identity={home:field("home",brand,"href"),homeLabel:field("homeLabel",brand,"aria-label"),emblem:field("emblem",emblem,"src"),wordmark:field("wordmark",wordmark,"src"),wordmarkAlt:field("wordmarkAlt",wordmark,"alt"),publication:field("publication",c(brand,"site-footer__brand-publication")),tagline:field("tagline",c(web,"site-footer__tagline")),description:field("description",c(web,"site-footer__description")),authorsHeading:field("authorsHeading",c(authors,"site-footer__heading")),copyright:field("copyright",c(bottom,"site-footer__copyright")),back:decode(s.slice(back.open,back.children[0].start).trim())};fields.back={n:back,end:back.children[0].start};
+ listShape(s,list);
+ const av=list.children.map((li,i)=>{
+  if(li.tag!=="li"||li.children.length!==1)fail("Unsupported author entry.");
+  const a=d(li,"data-footer-author"),img=c(a,"site-footer__author-avatar"),name=c(a,"site-footer__author-name"),role=c(a,"site-footer__author-role"),id="a"+i;
+  if(a.tag!=="a"||img.tag!=="img")fail("Invalid author markup.");attr(a,"aria-label");attr(img,"alt");nodes.authors[id]={li,a,img,name,role};
+  return {id,name:plain(s,name),role:plain(s,role),image:attr(img,"src"),url:attr(a,"href")};
+ });
+ let si=0,lii=0;
+ const columns=area.children.map(col=>{listShape(s,col);return col.children.map(sec=>{
+  if(!has(sec,"data-footer-section")||!["nav","section"].includes(sec.tag))fail("Unexpected section.");
+  const h=d(sec,"data-footer-heading"),ul=d(sec,"data-footer-links"),headingId=attr(h,"id"),id="s"+si++;
+  if(ul.tag!=="ul"||attr(sec,"aria-labelledby")!==headingId)fail("Invalid section heading.");listShape(s,ul);nodes.sections[id]={sec,h,ul};
+  const links=ul.children.map(li=>{
+   if(li.tag!=="li"||li.children.length!==1)fail("Unexpected link entry.");const a=li.children[0],id="l"+lii++;nodes.links[id]={li,a};
+   if(a.tag==="button"&&has(a,"data-search-open")){if(a.children.length!==1||a.children[0].tag!=="svg")fail("Invalid search trigger.");return {id,type:"search",name:decode(s.slice(a.open,a.children[0].start).trim())}}
+   if(a.tag!=="a"||!cls(a,"site-footer__link"))fail("Unsupported content entry.");return {id,type:"link",name:plain(s,a),url:attr(a,"href")};
+  });return {id,name:plain(s,h),headingId,links};
+ })});
+ return {model:{identity,authors:av,columns},fields,nodes,list,columns:area.children,ids};
+}
+function validText(v,label){if(typeof v!=="string"||!v.trim()||v!==v.trim()||/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(v))fail(label+": enter a value without outer whitespace.")}
+function validURL(v,label,image=false){
+ validText(v,label);if(/[\s<>"'\\\u0000-\u001f]/.test(v)||v.startsWith("//"))fail(label+": use a safe URL or path.");
+ if(/^https?:\/\//i.test(v)){if(!/^https?:\/\/(?:[a-z0-9.-]+|\[[0-9a-f:]+\])(?::\d{1,5})?(?:[/?#]|$)/i.test(v))fail(label+": invalid HTTP URL.");if(typeof URL==="function"){let u;try{u=new URL(v)}catch{fail(label+": invalid URL.")}if(u.username||u.password||!u.hostname)fail(label+": invalid URL.")}return}
+ if(!image&&/^(?:mailto|tel):[^:]+$/i.test(v))return;
+ if(image&&/^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(v))return;
+ const path=v.replace(/^\{\{ROOT\}\}/,"");if(path.startsWith("//")||path.includes(":")||path.includes("{{")||path.includes("}}")||(!path&&v!=="{{ROOT}}"))fail(label+": unsupported URL scheme.");
+}
+function validate(m){
+ if(m.columns.length!==4)fail("Four columns required.");const seen=new Set(),ids=new Set();let search=0;
+ const unique=id=>{if(seen.has(id))fail("Duplicate entry.");seen.add(id)};
+ for(const [k,v] of Object.entries(m.identity)){if(["home","emblem","wordmark"].includes(k))validURL(v,k,k!=="home");else validText(v,k)}
+ for(const a of m.authors){unique(a.id);validText(a.name,"Author name");validText(a.role,"Designation");validURL(a.image,"Portrait URL",true);validURL(a.url,"Profile URL")}
+ for(const col of m.columns)for(const sec of col){unique(sec.id);validText(sec.name,"Section name");if(ids.has(sec.headingId)||!/^[A-Za-z][\w:.-]*$/.test(sec.headingId))fail("Invalid section ID.");ids.add(sec.headingId);
+  for(const l of sec.links){unique(l.id);validText(l.name,"Content label");if(l.type==="search")search++;else if(l.type==="link")validURL(l.url,"Destination link");else fail("Unsupported link type.")}
+ }
+ if(search!==1)fail("Keep the single functional search button.");
+}
+function build(s,p,m){
+ validate(m);const o=p.model,n=p.nodes,edits=[];
+ function patch(start,end,es){let result=s.slice(start,end);for(const e of es.sort((a,b)=>b.start-a.start)){if(e.start<start||e.end>end)fail("Invalid edit range.");result=result.slice(0,e.start-start)+e.value+result.slice(e.end-start)}return result}
+ const put=(es,r,v)=>es.push({start:r.start,end:r.end,value:esc(v)});
+ function txt(es,node,old,v,end){if(old!==v)put(es,tr(s,node,end),v)}
+ function at(es,node,k,v){if(attr(node,k)!==v)put(es,node.attrs[k],v)}
+ const fmt=(arr,indent)=>arr.length?"\n"+arr.map(x=>indent+x).join("\n")+"\n"+indent.slice(2):"";
+ const oa=new Map(o.authors.map(x=>[x.id,x])),os=new Map(o.columns.flat().map(x=>[x.id,x])),ol=new Map(o.columns.flatMap(c=>c.flatMap(x=>x.links)).map(x=>[x.id,x]));
+ for(const [k,v] of Object.entries(m.identity)){if(v===o.identity[k])continue;const f=p.fields[k];if(f.a)at(edits,f.n,f.a,v);else txt(edits,f.n,o.identity[k],v,f.end)}
+ function author(a){
+  const x=n.authors[a.id],old=oa.get(a.id);
+  if(!x)return '<li>\n              <a class="site-footer__author" data-footer-author href="'+esc(a.url)+'" aria-label="'+esc("Open "+a.name+"'s author profile")+'" title="View author profile">\n                <img class="site-footer__author-avatar" src="'+esc(a.image)+'" alt="'+esc(a.name+" profile picture")+'" width="80" height="80" loading="lazy" decoding="async">\n                <span class="site-footer__author-copy">\n                  <span class="site-footer__author-name">'+esc(a.name)+'</span>\n                  <span class="site-footer__author-role">'+esc(a.role)+'</span>\n                </span>\n              </a>\n            </li>';
+  const e=[];txt(e,x.name,old.name,a.name);txt(e,x.role,old.role,a.role);at(e,x.a,"href",a.url);at(e,x.img,"src",a.image);if(a.name!==old.name){at(e,x.a,"aria-label","Open "+a.name+"'s author profile");at(e,x.img,"alt",a.name+" profile picture")}return patch(x.li.start,x.li.end,e);
+ }
+ function link(l){
+  const x=n.links[l.id],old=ol.get(l.id);
+  if(!x){if(l.type!=="link")fail("Cannot add functional buttons.");return '<li><a class="site-footer__link" href="'+esc(l.url)+'">'+esc(l.name)+'</a></li>'}
+  if(old.type!==l.type)fail("Cannot convert the search button.");const e=[];txt(e,x.a,old.name,l.name,l.type==="search"?x.a.children[0].start:undefined);if(l.type==="link")at(e,x.a,"href",l.url);return patch(x.li.start,x.li.end,e);
+ }
+ function sequence(es,container,old,arr,render,lookup,indent){
+  if(same(old,arr))return;
+  if(same(old.map(x=>x.id),arr.map(x=>x.id))){arr.forEach((x,i)=>{if(!same(old[i],x)){const q=lookup(x.id);es.push({start:q.start,end:q.end,value:render(x)})}})}
+  else es.push({...inner(container),value:fmt(arr.map(render),indent)});
+ }
+ function section(sec){
+  const x=n.sections[sec.id],old=os.get(sec.id);
+  if(!x)return '<section class="site-footer__link-group" data-footer-section aria-labelledby="'+esc(sec.headingId)+'">\n          <h2 class="site-footer__heading" id="'+esc(sec.headingId)+'" data-footer-heading>'+esc(sec.name)+'</h2>\n          <ul class="site-footer__link-list" data-footer-links>'+fmt(sec.links.map(link),"            ")+'</ul>\n        </section>';
+  const e=[];txt(e,x.h,old.name,sec.name);sequence(e,x.ul,old.links,sec.links,link,id=>n.links[id].li,"            ");return patch(x.sec.start,x.sec.end,e);
+ }
+ sequence(edits,p.list,o.authors,m.authors,author,id=>n.authors[id].li,"            ");
+ m.columns.forEach((col,i)=>sequence(edits,p.columns[i],o.columns[i],col,section,id=>n.sections[id].sec,"        "));
+ const result=patch(0,s.length,edits),actual=read(result).model;
+ const comparable=x=>({identity:x.identity,authors:x.authors.map(({id,...a})=>a),columns:x.columns.map(c=>c.map(({id,links,...sec})=>({...sec,links:links.map(({id,...l})=>l)})))});
+ if(!same(comparable(actual),comparable(m)))fail("Output verification failed.");return result;
+}
+
+const $=id=>document.getElementById(id),status=$("status"),summary=$("summary"),editor=$("editor"),save=$("save");
+let source="",parsed=null,model=null,tab="website",selected=0,serial=0,version=0;
+function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+function btn(text,fn,disabled=false,cls=""){const n=el("button",text,cls);n.type="button";n.disabled=disabled;n.addEventListener("click",fn);return n}
+function field(parent,label,obj,key,multi=false){const l=el("label",label),n=el(multi?"textarea":"input");if(multi)n.rows=4;else n.type="text";n.value=obj[key];n.autocomplete="off";l.append(n);parent.append(l);n.addEventListener("input",()=>{obj[key]=n.value;refresh()})}
+// The CMS sandbox does not allow browser modal dialogs.
+function ask(message,action){
+ const panel=$("confirmation");panel.replaceChildren();panel.hidden=false;
+ const cancel=btn("Cancel",()=>{panel.hidden=true;panel.replaceChildren()});
+ const accept=btn("Confirm",()=>{panel.hidden=true;panel.replaceChildren();action()},false,"primary");
+ panel.append(el("p",message),cancel,accept);panel.scrollIntoView({block:"nearest"});cancel.focus();
+}
+function reorder(arr,i,d){const j=i+d;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];render()}
+function controls(row,arr,i,remove,locked=false){row.append(btn("Move up",()=>reorder(arr,i,-1),i===0),btn("Move down",()=>reorder(arr,i,1),i===arr.length-1),btn("Remove",remove,locked))}
+function next(prefix){return "new-"+prefix+"-"+(++serial)}
+function newSection(){const id=next("section");let headingId="site-footer-"+id;while(parsed.ids.includes(headingId)||model.columns.flat().some(s=>s.headingId===headingId))headingId="site-footer-"+next("section");return {id,headingId,name:"",links:[]}}
+function refresh(){save.disabled=true;summary.className="";if(!model){summary.textContent="Import the source file first.";return}try{const out=build(source,parsed,model);const sections=model.columns.flat();summary.textContent=(out===source?"No changes.":"Modified footer ready to save.")+" "+model.authors.length+" authors · "+sections.length+" sections · "+sections.reduce((a,s)=>a+s.links.length,0)+" content entries.";save.disabled=out===source}catch(e){summary.textContent=e.message;summary.className="error"}}
+function render(){
+ editor.replaceChildren();$("tabs").replaceChildren();$("confirmation").hidden=true;$("confirmation").replaceChildren();
+ for(const [key,label] of [["website","Website"],["authors","Authors"],["columns","Columns"],["bottom","Bottom"]]){const b=btn(label,()=>{tab=key;render()});b.setAttribute("aria-pressed",String(tab===key));$("tabs").append(b)}
+ if(!model){refresh();return}const m=model;
+ if(tab==="website"){
+  editor.append(el("h2","Website identity"));
+  for(const [label,key,multi] of [["Homepage destination","home"],["Homepage accessible label","homeLabel"],["Logo location","emblem"],["Wordmark location","wordmark"],["Wordmark alternative text","wordmarkAlt"],["Publication label","publication"],["Tagline","tagline"],["Description","description",true]])field(editor,label,m.identity,key,multi);
+ }else if(tab==="authors"){
+  editor.append(el("h2","Authors"));field(editor,"Author section heading",m.identity,"authorsHeading");const stack=el("div",undefined,"stack");editor.append(stack);
+  m.authors.forEach((a,i)=>{const card=el("div",undefined,"card"),row=el("div",undefined,"row");row.append(el("h3","Author "+(i+1)));controls(row,m.authors,i,()=>ask("Remove this author?",()=>{m.authors.splice(i,1);render()}));card.append(row);for(const [label,key] of [["Name","name"],["Designation","role"],["Portrait URL","image"],["Profile URL","url"]])field(card,label,a,key);stack.append(card)});
+  editor.append(btn("+ Add author",()=>{m.authors.push({id:next("author"),name:"",role:"",image:"",url:""});render()},false,"primary"));
+ }else if(tab==="columns"){
+  editor.append(el("h2","Content columns"),el("p","Four permanent columns. Add any number of sections vertically in each column; all section titles, content labels and ordinary link destinations are editable.","hint"));
+  const tabs=el("div",undefined,"tabs");m.columns.forEach((col,i)=>{const b=btn("Column "+(i+1)+" ("+col.length+")",()=>{selected=i;render()});b.setAttribute("aria-pressed",String(selected===i));tabs.append(b)});editor.append(tabs);
+  const col=m.columns[selected],stack=el("div",undefined,"stack");editor.append(stack);if(!col.length)stack.append(el("p","This column is empty. Add a section.","hint"));
+  col.forEach((sec,i)=>{
+   const card=el("div",undefined,"card"),row=el("div",undefined,"row");row.append(el("h3","Section "+(i+1)));controls(row,col,i,()=>ask("Remove this section and its contents?",()=>{col.splice(i,1);render()}),sec.links.some(l=>l.type==="search"));card.append(row);field(card,"Section name",sec,"name");
+   const move=el("div",undefined,"row"),label=el("label","Move section to column"),sel=el("select");m.columns.forEach((_,j)=>{const opt=el("option","Column "+(j+1));opt.value=String(j);sel.append(opt)});sel.value=String(selected);label.append(sel);move.append(label,btn("Move",()=>{const j=Number(sel.value);if(j===selected)return;col.splice(i,1);m.columns[j].push(sec);selected=j;render()}));card.append(move);
+   sec.links.forEach((l,j)=>{const e=el("div",undefined,"entry"),r=el("div",undefined,"row");r.append(el("h3",l.type==="search"?"Search action":"Content "+(j+1)));controls(r,sec.links,j,()=>ask("Remove this content?",()=>{sec.links.splice(j,1);render()}),l.type==="search");e.append(r);field(e,"Display name",l,"name");if(l.type==="link")field(e,"Destination URL",l,"url");else e.append(el("p","Functional search button; original action and icon are preserved.","hint"));card.append(e)});
+   card.append(btn("+ Add content link",()=>{sec.links.push({id:next("link"),type:"link",name:"",url:""});render()}));stack.append(card);
+  });
+  editor.append(btn("+ Add section",()=>{col.push(newSection());render()},false,"primary"));
+ }else{editor.append(el("h2","Bottom bar"));field(editor,"Copyright text",m.identity,"copyright");field(editor,"Back to Top label",m.identity,"back")}
+ refresh();
+}
+$("source").addEventListener("change",async()=>{
+ const v=++version;source="";parsed=null;model=null;$("fields").disabled=true;render();const f=$("source").files[0];if(!f){status.textContent="";return}
+ status.textContent="Reading source file…";try{if(f.name!=="footer.html"&&f.name!==SOURCE_PATH)fail("Choose "+SOURCE_PATH+".");const s=new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(await f.arrayBuffer());if(v!==version)return;const p=read(s);if(build(s,p,p.model)!==s)fail("Unchanged round-trip failed.");source=s;parsed=p;model=copy(p.model);serial=0;tab="website";selected=0;$("fields").disabled=false;status.textContent="Source imported. Edit the desired content.";render()}catch(e){if(v===version){status.textContent=e.message;refresh()}}
+});
+$("reset").addEventListener("click",()=>{if(!parsed)return;ask("Restore all imported values?",()=>{model=copy(parsed.model);serial=0;status.textContent="Imported values restored.";render()})});
+$("copyPath").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(SOURCE_PATH);status.textContent="Source path copied."}catch{$("sourcePath").focus();$("sourcePath").select();status.textContent="Path selected. Press Ctrl+C to copy."}});
+save.addEventListener("click",()=>{if(!model)return;try{const out=build(source,parsed,model);if(out===source)fail("No changes to save.");const url=URL.createObjectURL(new Blob([out],{type:"text/html;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="footer.html";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent="Modified footer.html generated. In CMS, confirm "+SOURCE_PATH+" and save the draft before committing."}catch(e){status.textContent=e.message}});
+render();
+
+</script></body></html>
