@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luxraj Topbar Controller</title>
+<style>
+:root{color-scheme:light dark;font-family:system-ui,sans-serif;line-height:1.5}
+*{box-sizing:border-box}body{margin:0;padding:24px;background:Canvas;color:CanvasText}
+main{max-width:700px;margin:auto;border:1px solid GrayText;border-radius:12px;padding:clamp(16px,4vw,32px)}
+h1{font-size:1.65rem;margin:0 0 1rem}h2{font-size:1.1rem;margin:1.25rem 0 .5rem}
+label{display:block;font-weight:600;margin:.9rem 0 .35rem}input,button{font:inherit;border:1px solid GrayText;border-radius:6px;padding:.65rem .75rem;background:Field;color:FieldText}
+input{width:100%;min-width:0}button{cursor:pointer;background:#a81d39;color:white;border:0;font-weight:600}button:disabled{opacity:.5;cursor:not-allowed}
+fieldset{border:0;padding:0;margin:0;min-width:0}fieldset:disabled{opacity:.6}
+details{border:1px solid GrayText;border-radius:8px;padding:12px}summary{cursor:pointer;font-weight:600}
+.hint{font-size:.875rem;color:GrayText;margin:.4rem 0}ol{padding-left:1.4rem}.path-row,.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.path-row input{flex:1 1 220px}.actions{margin-top:1.25rem}.secondary{background:Field;color:FieldText;border:1px solid GrayText}
+#status,#summary{overflow-wrap:anywhere;min-height:1.5em}pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid GrayText;border-radius:6px;padding:12px;font-size:.85rem}
+@media(max-width:500px){body{padding:12px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Topbar Controller</h1>
+<details open>
+<summary>How to use this application</summary>
+<p>Only the five existing social profile URLs and the topbar email address can be changed. All other source content is preserved.</p>
+<label for="sourcePath">Source file location</label>
+<div class="path-row"><input id="sourcePath" value="site/partials/topbar.html" readonly><button id="copyPath" type="button" class="secondary">Copy path</button></div>
+<p class="hint">Repository root → site → partials → topbar.html</p>
+<ol>
+<li>Choose Import topbar.html and navigate to the exact source location above in the repository file explorer.</li>
+<li>Change the desired social URLs or email address. Both desktop and mobile email values are synchronized.</li>
+<li>Review the changes and select Save Modified File. The complete HTML is generated immediately using the original filename.</li>
+<li>In Luxraj CMS Internal Mode, confirm the output destination is site/partials/topbar.html, select Save Drafts, then review and commit in Source Control. The public website changes after deployment. In a normal browser or Local Mode, the file downloads instead.</li>
+</ol>
+</details>
+<label for="source">Import topbar.html</label>
+<input id="source" type="file" accept=".html,text/html">
+<p id="status" role="status" aria-live="polite"></p>
+<form id="form">
+<fieldset id="fields" disabled>
+<h2>Social media links</h2>
+<label for="facebook">Facebook</label><input id="facebook" type="url" required autocomplete="off">
+<label for="instagram">Instagram</label><input id="instagram" type="url" required autocomplete="off">
+<label for="x">X</label><input id="x" type="url" required autocomplete="off">
+<label for="youtube">YouTube</label><input id="youtube" type="url" required autocomplete="off">
+<label for="github">GitHub</label><input id="github" type="url" required autocomplete="off">
+<h2>Email</h2>
+<label for="email">Topbar email address</label><input id="email" type="email" required autocomplete="off">
+<p class="hint">Updates the visible address and mailto destination in both desktop and mobile versions. The existing mail application behavior is unchanged.</p>
+<h2>Changes</h2>
+<p id="summary" role="status" aria-live="polite">Import the source file first.</p>
+<pre id="preview" hidden></pre>
+<div class="actions"><button id="save" type="submit" disabled>Save Modified File</button><button id="reset" type="button" class="secondary">Reset</button></div>
+</fieldset>
+</form>
+</main>
+<script>
+"use strict";
+const SOURCE_PATH = "site/partials/topbar.html";
+const PLATFORMS = [
+  ["facebook","Facebook",["facebook.com"]],
+  ["instagram","Instagram",["instagram.com"]],
+  ["x","X",["x.com","twitter.com"]],
+  ["youtube","YouTube",["youtube.com"]],
+  ["github","GitHub",["github.com"]]
+];
+const KEYS = [...PLATFORMS.map(([key]) => key), "email"];
+const fail = message => { throw new Error(message); };
+function decode(value) {
+  return value.replace(/&(?:amp|quot|apos|lt|gt|#\d+|#x[\da-f]+);/gi, entity => {
+    const name = entity.slice(1,-1).toLowerCase();
+    if (name.startsWith("#")) {
+      const point = name.startsWith("#x") ? parseInt(name.slice(2),16) : Number(name.slice(1));
+      if (!Number.isInteger(point) || point <= 0 || point > 0x10ffff) fail("Unsupported HTML entity.");
+      return String.fromCodePoint(point);
+    }
+    return {amp:"&",quot:'"',apos:"'",lt:"<",gt:">"}[name];
+  });
+}
+function escapeHtml(value) {
+  return value.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/'/g,"&#39;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function validateValue(key,value) {
+  if (key === "email") {
+    if (!/^[a-zA-Z0-9.!#$%&'*+/=?^_\x60{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?)+$/.test(value) || value.split("@")[0].startsWith(".") || value.split("@")[0].endsWith(".") || value.split("@")[0].includes("..")) fail("Enter a valid email address.");
+    // Reserved mailto separators must not introduce recipients or query parameters.
+    if (/[?&#%]/.test(value)) fail("Use an email address without reserved mailto characters.");
+    return;
+  }
+  const [_,label,domains] = PLATFORMS.find(p=>p[0]===key);
+  let url;
+  try { url = new URL(value); } catch { fail(label + ": enter a complete HTTPS profile URL."); }
+  if (url.protocol !== "https:" || url.username || url.password || url.port || /[\s<>"\x60\\]/.test(value) || !domains.some(d=>url.hostname===d || url.hostname==="www."+d || (key==="facebook" && url.hostname==="m.facebook.com")) || url.pathname.replace(/\/+$/,"")==="") fail(label + ": enter an HTTPS link to an actual profile on the correct platform.");
+}
+// Parse only the known source fragment. Match quoted attributes by name and
+// record the precise original text offsets; never serialize the DOM.
+function attrs(tag,offset) {
+  const result = new Map();
+  const pattern = /\s+([a-zA-Z_:][\w:.-]*)\s*=\s*(["'])([\s\S]*?)\2/g;
+  for (const m of tag.matchAll(pattern)) {
+    const name = m[1].toLowerCase();
+    if (result.has(name)) fail("Duplicate HTML attribute.");
+    const start = offset + m.index + m[0].length - m[3].length - 1;
+    result.set(name,{start,end:start+m[3].length,value:decode(m[3])});
+  }
+  return result;
+}
+const hasClass = (a,name) => (a.get("class")?.value || "").split(/\s+/).includes(name);
+function inspect(source) {
+  // Mask comments for structural matching, retaining exactly the same offsets.
+  const scan = source.replace(/<!--[\s\S]*?-->/g, comment=>comment.replace(/[^\r\n]/g," "));
+  if (!/^\s*<aside\b/i.test(scan) || !/<\/aside>\s*$/i.test(scan) || /<(?:html|body|script|iframe|style)\b/i.test(scan)) fail("Select the shared source topbar.html, not a complete page or generated output.");
+  const outer = [...scan.matchAll(/<aside\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi)];
+  if (outer.length!==1 || !hasClass(attrs(outer[0][0],outer[0].index),"topbar") || !source.includes("{{ROOT}}")) fail("The expected shared topbar source was not found.");
+  const disclosure = [...scan.matchAll(/<details\b(?:[^>"']|"[^"]*"|'[^']*')*>[\s\S]*?<\/details\s*>/gi)].filter(m=>hasClass(attrs(m[0].slice(0,m[0].indexOf(">")+1),m.index),"topbar__email-disclosure"));
+  if(disclosure.length!==1) fail("Expected one mobile email disclosure.");
+  const anchors = [...scan.matchAll(/<a\b(?:[^>"']|"[^"]*"|'[^']*')*>([\s\S]*?)<\/a\s*>/gi)].map(m=>{
+    const opening = /^<a\b(?:[^>"']|"[^"]*"|'[^']*')*>/i.exec(m[0])[0];
+    return {start:m.index,end:m.index+m[0].length,attributes:attrs(opening,m.index),textStart:m.index+opening.length,text:source.slice(m.index+opening.length,m.index+opening.length+m[1].length)};
+  });
+  const social = anchors.filter(a=>hasClass(a.attributes,"topbar__social-link"));
+  if(social.length!==PLATFORMS.length) fail("Expected exactly five existing social links.");
+  const values={}, ranges={};
+  for(const [key,label] of PLATFORMS){
+    const matches=social.filter(a=>a.attributes.get("aria-label")?.value===label);
+    if(matches.length!==1 || !matches[0].attributes.has("href")) fail("Missing or ambiguous "+label+" link.");
+    const href=matches[0].attributes.get("href");
+    values[key]=href.value;
+    ranges[key]=[{start:href.start,end:href.end}];
+  }
+  const desktop=anchors.filter(a=>hasClass(a.attributes,"topbar__email"));
+  const mobile=anchors.filter(a=>a.start>disclosure[0].index && a.end<disclosure[0].index+disclosure[0][0].length);
+  if(desktop.length!==1 || mobile.length!==1 || desktop[0]===mobile[0]) fail("Expected one desktop and one mobile email link.");
+  ranges.email=[];
+  for(const a of [desktop[0],mobile[0]]){
+    const href=a.attributes.get("href");
+    if(!href || !href.value.startsWith("mailto:") || /[<>]/.test(a.text)) fail("Unexpected email markup.");
+    const address=href.value.slice(7);
+    const text=decode(a.text.trim());
+    if(address!==text || (values.email!==undefined && values.email!==address)) fail("Desktop and mobile email values do not match; inspect the source before editing.");
+    values.email=address;
+    // Preserve any whitespace around the displayed address.
+    const leading=a.text.length-a.text.trimStart().length;
+    const trailing=a.text.length-a.text.trimEnd().length;
+    // Replace only the href's address, retaining the original mailto prefix.
+    if(source.slice(href.start,href.start+7)!=="mailto:") fail("Unexpected mailto encoding.");
+    ranges.email.push({start:href.start+7,end:href.end},{start:a.textStart+leading,end:a.textStart+a.text.length-trailing});
+  }
+  return {values,ranges};
+}
+function build(source,model,values){
+  const edits=[];
+  for(const key of KEYS){
+    validateValue(key,values[key]);
+    if(values[key]===model.values[key]) continue;
+    for(const range of model.ranges[key]) edits.push({...range,value:escapeHtml(values[key])});
+  }
+  let result=source;
+  for(const edit of edits.sort((a,b)=>b.start-a.start)) result=result.slice(0,edit.start)+edit.value+result.slice(edit.end);
+  const verified=inspect(result);
+  if(KEYS.some(key=>verified.values[key]!==values[key])) fail("Output verification failed. No file generated.");
+  return result;
+}
+function validName(name){
+  return name==="topbar.html" || name===SOURCE_PATH;
+}
+const byId=id=>document.getElementById(id);
+const sourceInput=byId("source"), form=byId("form"), fields=byId("fields"), status=byId("status"), summary=byId("summary"), preview=byId("preview"), save=byId("save");
+let sourceText="", model=null, importVersion=0;
+function valuesFromForm(){return Object.fromEntries(KEYS.map(key=>[key,byId(key).value.trim()]));}
+function refresh(){
+  save.disabled=true;
+  preview.hidden=true;
+  if(!model){summary.textContent="Import the source file first.";return;}
+  try{
+    const values=valuesFromForm();
+    const result=build(sourceText,model,values);
+    const changed=KEYS.filter(key=>values[key]!==model.values[key]);
+    summary.textContent=changed.length+" of 6 values modified.";
+    preview.textContent=changed.map(key=>key+": "+model.values[key]+"\n→ "+values[key]).join("\n\n");
+    preview.hidden=!changed.length;
+    save.disabled=result===sourceText;
+  }catch(error){summary.textContent=error.message;}
+}
+sourceInput.addEventListener("change",async()=>{
+  const version=++importVersion;
+  model=null;sourceText="";fields.disabled=true;save.disabled=true;preview.hidden=true;
+  for(const key of KEYS) byId(key).value="";
+  const file=sourceInput.files[0];
+  if(!file){status.textContent="";refresh();return;}
+  status.textContent="Reading source file…";
+  try{
+    if(!validName(file.name)) fail("Choose site/partials/topbar.html.");
+    const contents=new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer());
+    if(version!==importVersion)return;
+    const imported=inspect(contents);
+    sourceText=contents;model=imported;
+    for(const key of KEYS) byId(key).value=model.values[key];
+    fields.disabled=false;status.textContent="Source imported. Edit the desired values.";refresh();
+  }catch(error){if(version===importVersion){status.textContent=error.message;refresh();}}
+});
+form.addEventListener("input",refresh);
+form.addEventListener("change",refresh);
+byId("reset").addEventListener("click",()=>{
+  if(!model)return;
+  for(const key of KEYS) byId(key).value=model.values[key];
+  status.textContent="Restored imported values.";refresh();
+});
+byId("copyPath").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(SOURCE_PATH);status.textContent="Source path copied.";}
+  catch{byId("sourcePath").focus();byId("sourcePath").select();status.textContent="Source path selected. Press Ctrl+C (or Command+C) to copy.";}
+});
+form.addEventListener("submit",event=>{
+  event.preventDefault();
+  if(!model)return;
+  try{
+    const output=build(sourceText,model,valuesFromForm());
+    if(output===sourceText)fail("No values changed.");
+    const blob=new Blob([output],{type:"text/html;charset=utf-8"});
+    const url=URL.createObjectURL(blob);
+    const anchor=document.createElement("a");
+    anchor.href=url;anchor.download="topbar.html";
+    document.body.append(anchor);anchor.click();anchor.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    status.textContent="Modified topbar.html generated. In CMS, confirm the destination and save the draft before committing.";
+  }catch(error){status.textContent=error.message;}
+});
+</script>
+</body>
+</html>
