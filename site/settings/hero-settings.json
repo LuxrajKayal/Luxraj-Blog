@@ -1,7 +1,7 @@
 {
   "mode": "manual",
-  "maximumArticles": 5,
-  "rotationIntervalMs": 1000,
+  "maximumArticles": 6,
+  "rotationIntervalMs": 2000,
   "manualArticles": [
     "categories/tech-news/ai/articles/ai-on-the-edge-what-local-inference-changes.html",
     "categories/how-to/linux/articles/how-to-choose-a-linux-desktop-for-an-older-computer.html",
