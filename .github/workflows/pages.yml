@@ -13,20 +13,22 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write # Built-in GITHUB_TOKEN persists injected source metadata.
-  pages: write
-  id-token: write
+  contents: read
 
 concurrency:
-  group: github-pages
+  group: github-pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 15
+    permissions:
+      contents: write # Preserve existing SEO metadata persistence.
+      pages: read
+    outputs:
+      artifact_name: ${{ steps.package.outputs.name }}
+      artifact_id: ${{ steps.upload.outputs.artifact_id }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -41,6 +43,9 @@ jobs:
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
+
+      - name: Test deployment artifact validation
+        run: node --test scripts/verify-pages-artifact.test.mjs
 
       - name: Build public site
         shell: bash
@@ -75,16 +80,134 @@ jobs:
           git commit -m "chore: persist SEO markers and pinned Pagefind distribution"
           git push origin "HEAD:${GITHUB_REF}"
 
+      - name: Name Pages artifact
+        if: github.ref == 'refs/heads/main'
+        id: package
+        shell: bash
+        run: echo "name=github-pages-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/main'
+        id: upload
         uses: actions/upload-pages-artifact@v5
         with:
-          name: github-pages-${{ github.run_attempt }}
+          name: ${{ steps.package.outputs.name }}
           path: _site
+          retention-days: 7
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out deployment verification helper
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Verify expected artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_ARTIFACT_NAME: ${{ needs.build.outputs.artifact_name }}
+          EXPECTED_ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
+        run: node scripts/verify-pages-artifact.mjs
+
+      # The REST API can see artifacts before the internal artifact service does.
+      # Download by the exact upload ID using the official action and its default
+      # same-run internal service (do not supply github-token).
+      - name: Confirm artifact visibility (attempt 1)
+        id: probe_1
+        continue-on-error: true
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact_id }}
+          path: ${{ runner.temp }}/pages-artifact-probe-1
+
+      - name: Artifact discovery backoff (10s)
+        if: ${{ steps.probe_1.outcome == 'failure' }}
+        run: sleep 10
+
+      - name: Confirm artifact visibility (attempt 2)
+        id: probe_2
+        if: ${{ steps.probe_1.outcome == 'failure' }}
+        continue-on-error: true
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact_id }}
+          path: ${{ runner.temp }}/pages-artifact-probe-2
+
+      - name: Artifact discovery backoff (30s)
+        if: ${{ steps.probe_1.outcome == 'failure' && steps.probe_2.outcome == 'failure' }}
+        run: sleep 30
+
+      - name: Confirm artifact visibility (attempt 3)
+        id: probe_3
+        if: ${{ steps.probe_1.outcome == 'failure' && steps.probe_2.outcome == 'failure' }}
+        continue-on-error: true
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact_id }}
+          path: ${{ runner.temp }}/pages-artifact-probe-3
+
+      - name: Artifact discovery backoff (60s)
+        if: ${{ steps.probe_1.outcome == 'failure' && steps.probe_2.outcome == 'failure' && steps.probe_3.outcome == 'failure' }}
+        run: sleep 60
+
+      - name: Confirm artifact visibility (attempt 4)
+        id: probe_4
+        if: ${{ steps.probe_1.outcome == 'failure' && steps.probe_2.outcome == 'failure' && steps.probe_3.outcome == 'failure' }}
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact_id }}
+          path: ${{ runner.temp }}/pages-artifact-probe-4
+
+      - name: Require a successful artifact download
+        if: ${{ success() }}
+        env:
+          PROBE_1: ${{ steps.probe_1.outcome }}
+          PROBE_2: ${{ steps.probe_2.outcome }}
+          PROBE_3: ${{ steps.probe_3.outcome }}
+          PROBE_4: ${{ steps.probe_4.outcome }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          outcomes=("$PROBE_1" "$PROBE_2" "$PROBE_3" "$PROBE_4")
+          for i in "${!outcomes[@]}"; do
+            if [[ "${outcomes[$i]}" == success ]]; then
+              test -s "$RUNNER_TEMP/pages-artifact-probe-$((i+1))/artifact.tar"
+              echo "Verified expected Pages archive via the internal artifact service."
+              exit 0
+            fi
+          done
+          echo "::error::No artifact visibility probe succeeded. Deployment was not attempted."
+          exit 1
 
       - name: Deploy to GitHub Pages
-        if: github.ref == 'refs/heads/main'
         id: deployment
         uses: actions/deploy-pages@v5
         with:
-          artifact_name: github-pages-${{ github.run_attempt }}
+          artifact_name: ${{ needs.build.outputs.artifact_name }}
+
+      - name: Check public website reachability
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for delay in 0 5 15 30; do
+            sleep "$delay"
+            if curl --fail --silent --show-error --location --max-time 20 --output /dev/null "$PAGE_URL"; then
+              echo "Public site responds successfully: $PAGE_URL"
+              exit 0
+            fi
+          done
+          echo "::warning::Pages reported deployment success, but public URL reachability was not confirmed. Check the published site before re-running deployment."
