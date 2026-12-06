@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multiple File Download Test</title>
+<style>
+body{font:16px system-ui,sans-serif;background:#f5f6f8;color:#18212f;margin:0;padding:24px}main{max-width:650px;margin:auto;background:white;border:1px solid #d9dee5;border-radius:12px;padding:24px}h1{font-size:24px;margin-top:0}button{font:inherit;padding:10px 14px;border:1px solid #b9c3d1;border-radius:7px;background:#fff;color:#18212f;cursor:pointer;margin:4px 0}button.primary{background:#174eb6;color:white;border-color:#174eb6}.file{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #e5e7eb;padding:8px 0}#log{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f3f6;padding:12px;border-radius:6px;font:13px monospace;min-height:42px}p{line-height:1.5}small{color:#536174}
+</style>
+</head>
+<body><main>
+<h1>Multiple File Download Test</h1>
+<p>No input required. Download one file or generate all five files in a single click.</p>
+<button class="primary" id="all">Download all 5 files</button>
+<div id="files"></div>
+<p><small>The log records download requests, not successful disk writes. Check your browser's Downloads list to confirm.</small></p>
+<pre id="log" aria-live="polite">Ready.</pre>
+<script>
+(function(){
+'use strict';
+const files=[
+ {name:'test-01.txt',type:'text/plain',content:'File 01: Hello from the download test.\n'},
+ {name:'test-02.txt',type:'text/plain',content:'File 02: Multiple download test.\n'},
+ {name:'test-03.json',type:'application/json',content:JSON.stringify({test:3,generated:true},null,2)},
+ {name:'test-04.csv',type:'text/csv',content:'id,value\n1,Alpha\n2,Beta\n'},
+ {name:'test-05.txt',type:'text/plain',content:'File 05: Final test file.\n'}
+];
+const log=document.getElementById('log');
+function download(file){
+ const url=URL.createObjectURL(new Blob([file.content],{type:file.type}));
+ const a=document.createElement('a');
+ a.href=url;a.download=file.name;document.body.appendChild(a);
+ try{a.click();log.textContent+='\nRequested: '+file.name;}catch(e){log.textContent+='\nError: '+file.name+' — '+e.message;}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);}
+}
+for(const file of files){
+ const row=document.createElement('div');row.className='file';
+ const name=document.createElement('span');name.textContent=file.name;
+ const button=document.createElement('button');button.type='button';button.textContent='Download';
+ button.addEventListener('click',()=>download(file));row.append(name,button);document.getElementById('files').append(row);
+}
+document.getElementById('all').addEventListener('click',()=>{log.textContent='Batch started.';for(const file of files)download(file);});
+})();
+</script>
+</main></body></html>
