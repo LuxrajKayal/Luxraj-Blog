@@ -19,7 +19,7 @@ export const AUTHORS = Object.freeze([
     // Temporary sample record for the author-bar pilot.
     // Replace the sample photograph and confirm the author-page route before launch.
     id: "author-luxraj-kayal",
-    name: "Luxraj Kayal",
+    name: "Luxraj Kayal (Subrata)",
     handle: "@Luxraj_Kayal",
     profileUrl: "authors/luxraj-kayal/",
     image: "assets/images/authors/luxraj-author-sample.webp"
