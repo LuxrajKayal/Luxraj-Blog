@@ -36,18 +36,36 @@ function validate(d){
  }return keys;
 }
 
-function doc(title,content){return `<!doctype html>
-<html lang="en">
+function doc(title,content,kind){return `<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, follow">
+  <meta name="color-scheme" content="dark">
   <title>${esc(title)} | Luxraj Blog</title>
+  <script src="attributions.js"></script>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/brand/Luxraj-Blog-App-Icon.svg">
   <link rel="icon" href="../favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800;900&amp;family=Source+Serif+4:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="attributions.css">
 </head>
-<body data-site-root="../" data-pagefind-ignore="all">
-  <a href="../index.html"><img src="../assets/images/brand/luxraj-blog-wordmark-tm.svg" alt="Luxraj Blog home" width="240" height="60"></a>
+<body class="pioneer-page pioneer-page--${kind}" data-site-root="../" data-pagefind-ignore="all">
+  <header class="pioneer-masthead">
+    <div class="pioneer-masthead__inner">
+      <a class="pioneer-brand" href="../index.html" aria-label="Luxraj Blog home"><img src="../assets/images/brand/luxraj-blog-wordmark-tm.svg" alt="" width="1912" height="477"><span aria-hidden="true">BLOG</span></a>
+      <button type="button" class="pioneer-theme" data-pioneer-theme hidden aria-label="Switch to light theme">
+        <svg data-icon="sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg>
+        <svg data-icon="moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" hidden><path d="M20.9 13.1A9 9 0 0 1 10.9 3.1a9 9 0 1 0 10 10Z"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="pioneer-shell">
 ${content}
+  </div>
 </body>
 </html>
 `}
@@ -57,60 +75,77 @@ function displayDate(k){return MONTHS[Number(k.slice(0,2))-1]+" "+Number(k.slice
 function anchor(url,label,id=""){return `<a${id?' id="'+id+'"':""} href="${esc(url)}">${esc(label)}</a>`}
 
 function renderRecord(d,k,keys){const p=d.pioneers[k],a=p.attribution,s=d.settings,i=keys.indexOf(k),image=s.portraitDirectory+k+s.portraitExtension,prev=keys[(i+365)%366],next=keys[(i+1)%366],articles=p.articles.length?p.articles:[s.article0];
-return doc(p.name+" | Sources and attributions",`  <nav aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="${LANDING}">Pioneer Attributions</a> / ${esc(displayDate(k))}</nav>
-  <main>
-    <h1 id="pioneer-name">${esc(p.name)}</h1>
-    <figure>
-      <a href="${esc(image)}"><img id="pioneer-portrait" src="${esc(image)}" alt="Portrait of ${esc(p.name)}" width="240" height="240" decoding="async"></a>
-      <figcaption><a href="${esc(image)}">View portrait in original size</a></figcaption>
-    </figure>
-    <h2>Date of birth</h2>
-    <p>${anchor(p.birthDateSource,p.birthDate,"pioneer-birth-date")}</p>
-    <h2>Contribution</h2>
-    <p id="pioneer-contribution">${esc(p.contribution)}</p>
-    <h2>Scientific passage</h2>
-    <p>${anchor(p.quoteSource,p.quote,"pioneer-quote")}</p>
-    <section id="pioneer-attribution">
-      <h2>Image attribution</h2>
-      <p><strong>Licence:</strong> ${esc(a.licence)}</p>
-      <p>${esc(a.text)}</p>
-      <h3>Original sources and licence links</h3>
-      <ul>
-${a.links.map(l=>"        <li>"+anchor(l.url,l.label)+"</li>").join("\n")}
-      </ul>
-${a.linkNote?"      <p>"+esc(a.linkNote)+"</p>\n":""}      <h3>Modification details</h3>
-      <p>${esc(a.modificationDetails)}</p>
-    </section>
-    <section id="pioneer-articles">
-      <h2>Related articles</h2>
-      <ol>
-${articles.map(v=>`        <li><a href="../${esc(v)}" data-article-path="${esc(v)}">${esc(v===s.article0?"A Tribute to the Minds That Shaped Our World":v.split("/").pop().replace(/\.html$/,"").replace(/-/g," "))}</a></li>`).join("\n")}
-      </ol>
-    </section>
-  </main>
-  <hr>
-  <nav aria-label="Pioneer record navigation"><a href="${prev}.html">Previous pioneer (${esc(displayDate(prev))})</a> | <a href="${LANDING}#month-${k.slice(0,2)}">All pioneers</a> | <a href="${next}.html">Next pioneer (${esc(displayDate(next))})</a></nav>`)
+return doc(p.name+" | Sources and attributions",`    <nav class="pioneer-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="${LANDING}#month-${k.slice(0,2)}">Pioneer Attributions</a><span aria-hidden="true">/</span><span aria-current="page">${esc(displayDate(k))}</span></nav>
+    <main class="pioneer-record">
+      <header class="pioneer-identity">
+        <figure class="pioneer-portrait">
+          <a href="${esc(image)}"><img id="pioneer-portrait" src="${esc(image)}" alt="Portrait of ${esc(p.name)}" width="240" height="240" decoding="async"></a>
+          <figcaption><a href="${esc(image)}">View portrait in original size</a></figcaption>
+        </figure>
+        <div class="pioneer-identity__text">
+          <p class="pioneer-eyebrow">LUXRAJ PIONEERS · ${esc(displayDate(k))}</p>
+          <h1 id="pioneer-name">${esc(p.name)}</h1>
+          <p class="pioneer-birth"><strong>Date of birth:</strong> ${anchor(p.birthDateSource,p.birthDate,"pioneer-birth-date")}</p>
+          <p id="pioneer-contribution">${esc(p.contribution)}</p>
+        </div>
+      </header>
+      <section class="pioneer-section pioneer-science" aria-labelledby="scientific-heading">
+        <h2 id="scientific-heading">Scientific passage</h2>
+        <p>${anchor(p.quoteSource,p.quote,"pioneer-quote")}</p>
+      </section>
+      <section id="pioneer-attribution" class="pioneer-section" aria-labelledby="attribution-heading">
+        <h2 id="attribution-heading">Image credits and licensing</h2>
+        <dl class="pioneer-credits">
+          <div><dt>Licence</dt><dd>${esc(a.licence)}</dd></div>
+          <div><dt>Attribution</dt><dd>${esc(a.text)}</dd></div>
+          <div><dt>Original sources and licence links</dt><dd><ul>
+${a.links.map(l=>"            <li>"+anchor(l.url,l.label)+"</li>").join("\n")}
+          </ul>${a.linkNote?"<p>"+esc(a.linkNote)+"</p>":""}</dd></div>
+          <div><dt>Modification details</dt><dd>${esc(a.modificationDetails)}</dd></div>
+        </dl>
+      </section>
+      <section id="pioneer-articles" class="pioneer-section" aria-labelledby="articles-heading">
+        <h2 id="articles-heading">Related articles</h2>
+        <ul class="pioneer-article-links">
+${articles.map(v=>`          <li><a href="../${esc(v)}" data-article-path="${esc(v)}">${esc(v===s.article0?"A Tribute to the Minds That Shaped Our World":v.split("/").pop().replace(/\.html$/,"").replace(/-/g," "))}</a></li>`).join("\n")}
+        </ul>
+      </section>
+      <nav class="pioneer-record-nav" aria-label="Pioneer record navigation">
+        <a href="${prev}.html"><span>← Previous pioneer</span><small>${esc(displayDate(prev))}</small></a>
+        <a href="${LANDING}#month-${k.slice(0,2)}">All pioneers</a>
+        <a href="${next}.html"><span>Next pioneer →</span><small>${esc(displayDate(next))}</small></a>
+      </nav>
+    </main>`,"record")
 }
 
-function renderDirectory(d,keys){return doc("Luxraj Pioneers: Sources & Attributions",`  <nav aria-label="Breadcrumb"><a href="../index.html">Home</a> / Pioneer Attributions</nav>
-  <main id="top">
-    <h1>Luxraj Pioneers: Sources &amp; Attributions</h1>
-    <p>Explore the original sources, scientific references, image credits, licensing information and modification details for all 366 pioneers featured on Luxraj Blog.</p>
-    <p><strong>366 pioneer records · 12 calendar months</strong></p>
-    <nav aria-label="Browse by month">
-      ${MONTHS.map((m,i)=>`<a href="#month-${String(i+1).padStart(2,"0")}">${m}</a>`).join(" | ")}
-    </nav>
-${MONTHS.map((m,i)=>{const month=String(i+1).padStart(2,"0");return `    <section id="month-${month}">
-      <h2>${m}</h2>
-      <table>
-        <thead><tr><th scope="col">Date</th><th scope="col">Pioneer</th></tr></thead>
-        <tbody>
-${keys.filter(k=>k.startsWith(month+"-")).map(k=>`          <tr><td>${Number(k.slice(3))} ${m.slice(0,3)}</td><td>${anchor(k+".html",d.pioneers[k].name)}</td></tr>`).join("\n")}
-        </tbody>
-      </table>
-      <p><a href="#top">Back to top</a></p>
-    </section>`}).join("\n")}
-  </main>`)}
+function renderDirectory(d,keys){return doc("Luxraj Pioneers: Sources & Attributions",`    <nav class="pioneer-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Pioneer Attributions</span></nav>
+    <main id="top" class="pioneer-directory">
+      <header class="pioneer-directory-heading">
+        <p class="pioneer-eyebrow">LUXRAJ PIONEERS</p>
+        <h1>Sources &amp; Attributions</h1>
+        <p>Explore the original sources, scientific references, image credits, licensing information and modification details for all 366 pioneers featured on Luxraj Blog.</p>
+        <p class="pioneer-count">366 pioneer records · 12 calendar months</p>
+      </header>
+      <h2 class="pioneer-month-label" id="browse-month-heading">Browse by month</h2>
+      <nav class="pioneer-months" aria-labelledby="browse-month-heading" data-month-selector>
+${MONTHS.map((m,i)=>`        <a href="#month-${String(i+1).padStart(2,"0")}">${m}</a>`).join("\n")}
+      </nav>
+${MONTHS.map((m,i)=>{const month=String(i+1).padStart(2,"0");return `      <section class="pioneer-month-panel" id="month-${month}" data-month-panel aria-labelledby="heading-${month}">
+        <div class="pioneer-month-heading"><h2 id="heading-${month}">${m}</h2><span>${LENGTHS[i]} records</span></div>
+        <table class="pioneer-table">
+          <thead><tr><th scope="col">Date</th><th scope="col">Pioneer</th></tr></thead>
+          <tbody>
+${keys.filter(k=>k.startsWith(month+"-")).map(k=>`            <tr><td>${k.slice(3)} ${m.slice(0,3)}</td><td>${anchor(k+".html",d.pioneers[k].name)}</td></tr>`).join("\n")}
+          </tbody>
+        </table>
+        <p class="pioneer-fallback-top"><a href="#top">Back to top</a></p>
+      </section>`}).join("\n")}
+      <nav class="pioneer-month-controls" aria-label="Month navigation" data-month-controls hidden>
+        <a data-month-prev href="#month-12">← Previous</a>
+        <span data-month-count aria-live="polite"></span>
+        <a data-month-next href="#month-02">Next →</a>
+      </nav>
+    </main>`,"directory")}
 
 function renderAll(d){const keys=validate(d);return new Map([...keys.map(k=>[k+".html",renderRecord(d,k,keys)]),[LANDING,renderDirectory(d,keys)]])}
 

@@ -12,7 +12,17 @@ test("366 dates, directory, fallback, escaping and navigation",()=>{
   assert.match(pages.get("01-01.html"),/href="12-31.html"/);
   assert.match(pages.get("12-31.html"),/href="01-01.html"/);
   assert.equal((pages.get("pioneer-attributions.html").match(/href="\d{2}-\d{2}\.html"/g)||[]).length,366);
-  assert.ok([...pages.values()].every(html=>!/<script\b|<style\b|rel="stylesheet"|<!-- SHARED:/i.test(html)));
+  for(const [name,html] of pages){
+    assert.ok(html.includes('href="../assets/css/tokens.css"'));
+    assert.ok(html.includes('href="attributions.css"'));
+    assert.ok(html.includes('src="attributions.js"'));
+    assert.ok(!/<!-- SHARED:|assets\/js\/main\.js|<style\b/.test(html));
+    if(name!=="pioneer-attributions.html"){
+      for(const id of ["pioneer-name","pioneer-portrait","pioneer-birth-date","pioneer-contribution","pioneer-quote","pioneer-articles","pioneer-attribution"])
+        assert.equal(html.split('id="'+id+'"').length,2);
+    }
+  }
+  assert.equal((pages.get("pioneer-attributions.html").match(/data-month-panel/g)||[]).length,12);
   const d=structuredClone(master);
   d.pioneers["01-01"].name='<script>alert("x")</script>';
   d.pioneers["01-01"].articles=["categories/engineering/electrical/articles/example.html"];
