@@ -13,6 +13,17 @@ initHeroShowcase();
 initAuthorBar();
 initFooter();
 
+// The daily feature is homepage-only and does not gate other initializers.
+if (document.querySelector("[data-technical-pioneer]")) {
+  import("./technical-pioneer.js")
+    .then(({ initTechnicalPioneer }) => initTechnicalPioneer())
+    .catch(error => {
+      console.warn("[Luxraj pioneer] initialization failed", error);
+      const status = document.querySelector("[data-pioneer-status]");
+      if (status) status.textContent = "Today's pioneer is temporarily unavailable.";
+    });
+}
+
 // Load the universal loader independently from the normal site initializers.
 // The delegated trigger remains active while its small bootstrap module loads.
 let lazyLoaderPromise = null;
