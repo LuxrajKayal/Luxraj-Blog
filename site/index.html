@@ -56,7 +56,11 @@
   </div>
   <div class="technical-pioneer__panel" data-technical-pioneer>
    <div class="technical-pioneer__information">
-    <p class="technical-pioneer__status" data-pioneer-status role="status">Loading today's pioneer… <a href="pioneers/pioneer-attributions.html">Browse pioneer records</a></p>
+    <div class="technical-pioneer__loading" data-pioneer-loading>
+     <p class="technical-pioneer__status" data-pioneer-status role="status">Loading today's pioneer… <a href="pioneers/pioneer-attributions.html">Browse pioneer records</a></p>
+     <button type="button" class="technical-pioneer__retry" data-pioneer-retry hidden aria-label="Retry loading today's pioneer" title="Retry loading today's pioneer"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.7 8a7 7 0 0 1 11.7-2L20 12M4 12l2.6 6a7 7 0 0 0 11.7-2"/></svg></button>
+    </div>
+    <template data-pioneer-article-retry><button type="button" class="technical-pioneer__retry" data-pioneer-retry-articles aria-label="Retry loading related articles" title="Retry loading related articles"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.7 8a7 7 0 0 1 11.7-2L20 12M4 12l2.6 6a7 7 0 0 0 11.7-2"/></svg></button></template>
     <div class="technical-pioneer__content" data-pioneer-content hidden>
      <div class="technical-pioneer__identity">
       <div class="technical-pioneer__portrait-slot" data-pioneer-portrait-slot>

@@ -56,48 +56,98 @@ export async function initTechnicalPioneer() {
   const siteRoot = new URL(document.body.dataset.siteRoot || "./", document.baseURI);
   const recordURL = new URL("pioneers/" + pioneerDateKey() + ".html", siteRoot);
   const status = root.querySelector("[data-pioneer-status]");
+  const loading = root.querySelector("[data-pioneer-loading]");
+  const retry = root.querySelector("[data-pioneer-retry]");
+  const articleRetry = root.querySelector("[data-pioneer-article-retry]");
   const content = root.querySelector("[data-pioneer-content]");
   const carouselRoot = root.querySelector("[data-pioneer-carousel]");
-  root.dataset.pioneerState = "loading";
-  const carousel = createCarousel(carouselRoot, {
-    unavailableMessage: "Related articles are temporarily unavailable.",
-    unavailableHref: recordURL.href, unavailableLabel: "View today's pioneer record"
-  });
-  try {
-    const response = await fetch(recordURL, { headers: { Accept: "text/html" }, signal: AbortSignal.timeout(12000) });
-    if (!response.ok) throw new Error("Pioneer request failed: " + response.status);
-    const finalURL = new URL(response.url || recordURL.href);
-    if (finalURL.origin !== recordURL.origin || finalURL.pathname !== recordURL.pathname) throw new Error("Unexpected pioneer record URL");
-    const record = parsePioneerRecord(await response.text(), recordURL);
-    root.querySelector("[data-pioneer-name]").textContent = record.name;
-    fillLink(root.querySelector("[data-pioneer-birth]"), record.birthDate, record.birthSource);
-    root.querySelector("[data-pioneer-contribution]").textContent = record.contribution;
-    fillLink(root.querySelector("[data-pioneer-quote]"), record.quote, record.quoteSource);
-    root.querySelector("[data-pioneer-attribution-link]").href = recordURL.href;
-    const image = root.querySelector("[data-pioneer-portrait]");
-    const imageStatus = root.querySelector("[data-pioneer-image-status]");
-    const imageUnavailable = () => { image.hidden = true; imageStatus.hidden = false; };
-    image.alt = record.portraitAlt || "Portrait of " + record.name;
-    image.addEventListener("error", imageUnavailable, { once: true });
-    // Publish text first. Neither image decode nor article metadata gates it.
-    content.hidden = false;
-    status.hidden = true;
-    root.dataset.pioneerState = "ready";
-    if (record.portraitURL) image.src = record.portraitURL;
-    else imageUnavailable();
-    if (carousel) {
-      loadArticlePaths(record.articles, siteRoot, validArticle)
-        .then(articles => carousel.setArticles(articles))
-        .catch(error => { console.warn("[Luxraj pioneer carousel]", error); carousel.unavailable(); });
-    }
-  } catch (error) {
-    console.warn("[Luxraj pioneer]", error);
-    root.dataset.pioneerState = "unavailable";
-    status.replaceChildren(document.createTextNode("Today's pioneer is temporarily unavailable. "));
-    const link = document.createElement("a");
-    link.href = recordURL.href;
-    link.textContent = "View today's record";
-    status.append(link);
-    carousel?.unavailable();
+  if (!status || !loading || !retry || !articleRetry || !content || !carouselRoot) return;
+  const slide = carouselRoot.querySelector("[data-hero-slide]");
+  const count = carouselRoot.querySelector("[data-hero-count]");
+  if (!slide || !count) return;
+  const carousel = createCarousel(carouselRoot);
+  let recordPending = false;
+  let articlesPending = false;
+
+  function carouselStatus(message, label = "Loading…") {
+    count.textContent = label;
+    const placeholder = document.createElement("p");
+    placeholder.className = "hero-showcase__status";
+    placeholder.textContent = message;
+    slide.replaceChildren(placeholder);
   }
+
+  async function loadRelated(paths) {
+    if (!carousel || articlesPending) return;
+    articlesPending = true;
+    carouselStatus("Loading related articles…");
+    try {
+      const articles = await loadArticlePaths(paths, siteRoot, validArticle);
+      if (articles.length) {
+        carousel.setArticles(articles);
+      } else {
+        showArticleRetry(paths);
+      }
+    } catch (error) {
+      console.warn("[Luxraj pioneer carousel]", error);
+      showArticleRetry(paths);
+    } finally {
+      articlesPending = false;
+    }
+  }
+
+  function showArticleRetry(paths) {
+    count.textContent = "0 / 0";
+    const button = articleRetry.content.firstElementChild.cloneNode(true);
+    button.addEventListener("click", () => { void loadRelated(paths); });
+    slide.replaceChildren(button);
+  }
+
+  async function loadRecord() {
+    if (recordPending) return;
+    recordPending = true;
+    root.dataset.pioneerState = "loading";
+    retry.hidden = true;
+    retry.disabled = true;
+    status.hidden = false;
+    loading.hidden = false;
+    carouselStatus("Related articles will appear here.");
+    try {
+      const response = await fetch(recordURL, { headers: { Accept: "text/html" }, signal: AbortSignal.timeout(12000) });
+      if (!response.ok) throw new Error("Pioneer request failed: " + response.status);
+      const finalURL = new URL(response.url || recordURL.href);
+      if (finalURL.origin !== recordURL.origin || finalURL.pathname !== recordURL.pathname) throw new Error("Unexpected pioneer record URL");
+      const record = parsePioneerRecord(await response.text(), recordURL);
+      root.querySelector("[data-pioneer-name]").textContent = record.name;
+      fillLink(root.querySelector("[data-pioneer-birth]"), record.birthDate, record.birthSource);
+      root.querySelector("[data-pioneer-contribution]").textContent = record.contribution;
+      fillLink(root.querySelector("[data-pioneer-quote]"), record.quote, record.quoteSource);
+      root.querySelector("[data-pioneer-attribution-link]").href = recordURL.href;
+      const image = root.querySelector("[data-pioneer-portrait]");
+      const imageStatus = root.querySelector("[data-pioneer-image-status]");
+      const imageUnavailable = () => { image.hidden = true; imageStatus.hidden = false; };
+      image.alt = record.portraitAlt || "Portrait of " + record.name;
+      image.addEventListener("error", imageUnavailable, { once: true });
+      // Text and links never wait for the image or carousel.
+      content.hidden = false;
+      loading.hidden = true;
+      status.hidden = true;
+      root.dataset.pioneerState = "ready";
+      if (record.portraitURL) image.src = record.portraitURL;
+      else imageUnavailable();
+      void loadRelated(record.articles);
+    } catch (error) {
+      console.warn("[Luxraj pioneer]", error);
+      root.dataset.pioneerState = "unavailable";
+      status.hidden = true;
+      retry.hidden = false;
+      carouselStatus("", "—");
+    } finally {
+      recordPending = false;
+      retry.disabled = false;
+    }
+  }
+
+  retry.addEventListener("click", () => { void loadRecord(); });
+  return loadRecord();
 }
