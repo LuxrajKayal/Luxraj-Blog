@@ -1,0 +1,40 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile, writeFile, mkdir, mkdtemp, rm } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { buildPioneers, renderAll } from "./build-pioneers.mjs";
+const master=JSON.parse(await readFile(new URL("../site/settings/pioneers.json",import.meta.url),"utf8"));
+test("366 dates, directory, fallback, escaping and navigation",()=>{
+  const pages=renderAll(master);
+  assert.equal(pages.size,367);
+  assert.ok(pages.has("02-29.html"));
+  assert.match(pages.get("01-01.html"),/href="12-31.html"/);
+  assert.match(pages.get("12-31.html"),/href="01-01.html"/);
+  assert.equal((pages.get("pioneer-attributions.html").match(/href="\d{2}-\d{2}\.html"/g)||[]).length,366);
+  assert.ok([...pages.values()].every(html=>!/<script\b|<style\b|rel="stylesheet"|<!-- SHARED:/i.test(html)));
+  const d=structuredClone(master);
+  d.pioneers["01-01"].name='<script>alert("x")</script>';
+  d.pioneers["01-01"].articles=["categories/engineering/electrical/articles/example.html"];
+  const html=renderAll(d).get("01-01.html");
+  assert.ok(html.includes("&lt;script&gt;"));
+  assert.ok(!html.includes('data-article-path="pages/pioneer-tribute.html"'));
+  assert.ok(html.includes('data-article-path="categories/engineering/electrical/articles/example.html"'));
+  d.pioneers["01-01"].articles=["../unsafe.html"];
+  assert.throws(()=>renderAll(d));
+});
+test("first build, no-op rerun, one record edit, invalid input",async()=>{
+  const dir=await mkdtemp(path.join(os.tmpdir(),"pioneers-"));
+  try{
+    await mkdir(path.join(dir,"settings"));
+    const file=path.join(dir,"settings","pioneers.json");
+    await writeFile(file,JSON.stringify(master));
+    assert.deepEqual(await buildPioneers(dir),{created:367,updated:0,unchanged:0});
+    assert.deepEqual(await buildPioneers(dir),{created:0,updated:0,unchanged:367});
+    const d=structuredClone(master);d.pioneers["01-01"].quote+=" test";
+    await writeFile(file,JSON.stringify(d));
+    assert.deepEqual(await buildPioneers(dir),{created:0,updated:1,unchanged:366});
+    delete d.pioneers["02-29"];await writeFile(file,JSON.stringify(d));
+    await assert.rejects(()=>buildPioneers(dir));
+  }finally{await rm(dir,{recursive:true,force:true})}
+});
