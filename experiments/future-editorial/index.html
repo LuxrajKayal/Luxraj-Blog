@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151d">
+  <meta name="description" content="An isolated future-facing Luxraj Blog editorial experience prototype.">
+  <title>Luxraj / Future Editorial Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="reading-progress" aria-hidden="true"><span data-progress></span></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Luxraj Future Editorial Lab home">
+      <span class="brand-mark">L<span>.</span></span><span class="brand-name">LUXRAJ <small>EDITORIAL LAB</small></span>
+    </a>
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a class="active" href="#discover">Discover</a><a href="#signals">Signals</a><a href="#library">Library</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-button" type="button" data-command-open aria-label="Open command menu" title="Command menu (Ctrl/⌘ K)">⌘K</button>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle colour theme">◐</button>
+      <button class="avatar" type="button" data-saved-open aria-label="Open saved articles">0</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="discover">
+      <div class="hero-copy">
+        <p class="kicker"><span class="live-dot"></span> AN EXPERIMENT IN WHAT COMES NEXT</p>
+        <h1>Curiosity deserves<br><em>better interfaces.</em></h1>
+        <p class="hero-description">A calmer, more capable home for ideas about technology, engineering and the systems shaping tomorrow.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#latest">Explore the journal <span>↗</span></a><button class="text-button" type="button" data-command-open>Search the archive <kbd>⌘ K</kbd></button></div>
+      </div>
+      <div class="hero-art" aria-label="Abstract layered editorial illustration">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+        <div class="core"><span>LX</span><small>IDEAS IN MOTION</small></div>
+        <div class="art-label label-top">FIELD NOTES / 001</div><div class="art-label label-bottom">THINK DEEPER · BUILD BETTER</div>
+      </div>
+      <div class="hero-foot"><span>INDEPENDENT THINKING, PRACTICAL KNOWLEDGE</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section class="signal-strip" id="signals" aria-label="Editorial principles">
+      <div><span class="signal-number">01</span><span>Understand the system</span></div><div><span class="signal-number">02</span><span>Question the obvious</span></div><div><span class="signal-number">03</span><span>Make knowledge useful</span></div>
+    </section>
+
+    <section class="content-section" id="latest">
+      <div class="section-heading"><div><p class="kicker">THE EDITORIAL DESK / 01</p><h2>Ideas worth your attention.</h2></div><p class="section-note">A small, curated sample of the directions this interface could take.</p></div>
+      <div class="filter-row" role="group" aria-label="Filter articles">
+        <button class="filter-chip active" type="button" data-filter="All">All stories <span>06</span></button>
+        <button class="filter-chip" type="button" data-filter="Engineering">Engineering</button>
+        <button class="filter-chip" type="button" data-filter="Technology">Technology</button>
+        <button class="filter-chip" type="button" data-filter="Field notes">Field notes</button>
+      </div>
+      <div class="article-grid" data-article-grid></div>
+    </section>
+
+    <section class="manifesto">
+      <p class="kicker">A DIFFERENT KIND OF READING EXPERIENCE</p>
+      <blockquote>“The best interface is the one that helps the idea stay with you.”</blockquote>
+      <div class="manifesto-meta"><span>LUXRAJ EDITORIAL PRINCIPLE</span><span>EST. FOR THE NEXT WEB</span></div>
+    </section>
+
+    <section class="content-section library-section" id="library">
+      <div class="section-heading"><div><p class="kicker">YOUR PERSONAL SPACE / 02</p><h2>Keep what matters.</h2></div><p class="section-note">Saved locally in this browser. No account or backend required.</p></div>
+      <div class="saved-panel" data-saved-list><div class="empty-state"><span>✳</span><p>Your reading list is waiting.</p><small>Save any story to collect it here.</small></div></div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#"><span class="brand-mark">L<span>.</span></span><span class="brand-name">LUXRAJ <small>EDITORIAL LAB</small></span></a><span>AN EXPERIMENTAL BRANCH · NOT THE PRODUCTION WEBSITE</span><a href="#discover">BACK TO TOP ↑</a></footer>
+
+  <dialog class="command-dialog" data-command-dialog aria-label="Command menu">
+    <div class="command-head"><span class="kicker">LUXRAJ QUICK FIND</span><button class="dialog-close" type="button" data-command-close aria-label="Close">✕</button></div>
+    <label class="search-field"><span>⌕</span><input type="search" placeholder="Search ideas, topics, keywords…" data-search-input autocomplete="off"><kbd>ESC</kbd></label>
+    <div class="command-results" data-command-results><p class="result-hint">TYPE TO SEARCH THE EXPERIMENTAL ARCHIVE</p></div>
+    <div class="command-foot"><span>↑ ↓ NAVIGATE</span><span>ENTER OPEN</span><span>ESC CLOSE</span></div>
+  </dialog>
+  <dialog class="saved-dialog" data-saved-dialog aria-label="Saved stories">
+    <div class="command-head"><span class="kicker">YOUR READING LIST</span><button class="dialog-close" type="button" data-saved-close aria-label="Close">✕</button></div>
+    <div data-saved-dialog-list></div>
+  </dialog>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+</body>
+</html>
