@@ -7,7 +7,7 @@ permissions:
 jobs:
   experiment:
     if: github.ref == 'refs/heads/Luxraj-Deffred-Experiment'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -21,9 +21,7 @@ jobs:
       - name: Build experimental static site
         run: node scripts/build-site.mjs
       - name: Build existing search index
-        run: |
-          node scripts/build-pagefind.mjs
-          node scripts/test-pagefind.mjs
+        run: node scripts/build-pagefind.mjs
       - name: Verify generated outputs
         run: |
           test -s _site/deffred/index.html
@@ -36,3 +34,15 @@ jobs:
           path: _site/
           include-hidden-files: true
           retention-days: 7
+      - name: Verify Chrome startup
+        shell: bash
+        run: |
+          set -euo pipefail
+          CHROME_BIN="$(command -v google-chrome-stable || command -v google-chrome || command -v chromium)"
+          "$CHROME_BIN" --version
+          PROFILE="$(mktemp -d)"
+          trap 'rm -rf "$PROFILE"' EXIT
+          timeout 45s "$CHROME_BIN" --headless --no-sandbox --disable-dev-shm-usage --disable-gpu --user-data-dir="$PROFILE" --dump-dom about:blank
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+      - name: Run existing browser regression suite
+        run: node scripts/test-pagefind.mjs
