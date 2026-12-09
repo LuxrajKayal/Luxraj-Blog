@@ -33,6 +33,10 @@ const STANDALONE_NEWSLETTER_PAGES = new Set([
 const STANDALONE_UNSUBSCRIBE_PAGES = new Set([
   'pages/newsletter/unsubscribe.html'
 ]);
+// Frozen author mockup: publish unchanged until shared-shell integration is approved.
+const PREBUILT_AUTHOR_MOCKUPS = new Set([
+  'authors/@LuxrajKayal.html'
+]);
 
 // The source tree is mirrored into the public site. Keep retired public routes
 // as generated redirects so existing newsletter links continue to work.
@@ -70,7 +74,7 @@ async function collectSourceMetadataUpdates(sourceDirectory, relativeDirectory, 
 
     if (!entry.isFile() || !normalizedRelativePath.toLowerCase().endsWith('.html')) continue;
 
-    if (isPrebuiltPioneer(normalizedRelativePath)) continue;
+    if (isPrebuiltPioneer(normalizedRelativePath) || PREBUILT_AUTHOR_MOCKUPS.has(normalizedRelativePath)) continue;
 
     const sourceHtml = await readFile(sourcePath, 'utf8');
 
@@ -531,7 +535,7 @@ async function walkAndBuild(sourceDirectory, relativeDirectory, partialContents,
       continue;
     }
 
-    if (isPrebuiltPioneer(normalizedRelativePath)) {
+    if (isPrebuiltPioneer(normalizedRelativePath) || PREBUILT_AUTHOR_MOCKUPS.has(normalizedRelativePath)) {
       await cp(sourcePath, outputPath);
       stats.standalonePages += 1;
       continue;
