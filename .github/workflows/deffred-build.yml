@@ -1,0 +1,38 @@
+name: Deffred isolated build
+on:
+  push:
+    branches: [Luxraj-Deffred-Experiment]
+permissions:
+  contents: read
+jobs:
+  experiment:
+    if: github.ref == 'refs/heads/Luxraj-Deffred-Experiment'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - name: Verify engine
+        run: node scripts/deffred-experiment.mjs --test
+      - name: Build experimental static site
+        run: node scripts/build-site.mjs
+      - name: Build existing search index
+        run: |
+          node scripts/build-pagefind.mjs
+          node scripts/test-pagefind.mjs
+      - name: Verify generated outputs
+        run: |
+          test -s _site/deffred/index.html
+          test -s _site/deffred/catalog.json
+          test -s _site/assets/css/deffred.generated.css
+          grep -q 'data-dx-generated' _site/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: luxraj-deffred-static-preview
+          path: _site/
+          include-hidden-files: true
+          retention-days: 7
