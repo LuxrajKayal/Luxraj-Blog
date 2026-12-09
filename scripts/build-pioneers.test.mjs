@@ -8,6 +8,12 @@ const master=JSON.parse(await readFile(new URL("../site/settings/pioneers.json",
 test("366 dates, directory, fallback, escaping and navigation",()=>{
   const pages=renderAll(master);
   assert.equal(pages.size,367);
+  const authorLink='<a href="../authors/@LuxrajKayal.html">Luxraj Kayal (Subrata)</a>';
+  for(const [key,record] of Object.entries(master.pioneers)){
+    const expected=[record.attribution.text,record.attribution.modificationDetails].reduce((n,v)=>n+v.split("Luxraj Kayal (Subrata)").length-1,0);
+    assert.equal(pages.get(key+".html").split(authorLink).length-1,expected);
+    assert.ok(!pages.get(key+".html").includes("Luxraj Kayal (Subrata Kayal)"));
+  }
   assert.ok(pages.has("02-29.html"));
   assert.match(pages.get("01-01.html"),/href="12-31.html"/);
   assert.match(pages.get("12-31.html"),/href="01-01.html"/);

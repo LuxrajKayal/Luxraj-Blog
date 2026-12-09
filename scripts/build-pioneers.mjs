@@ -74,6 +74,9 @@ function displayDate(k){return MONTHS[Number(k.slice(0,2))-1]+" "+Number(k.slice
 
 function anchor(url,label,id=""){return `<a${id?' id="'+id+'"':""} href="${esc(url)}">${esc(label)}</a>`}
 
+// Link only this publication's own author credit; escape all source text first.
+function authorCredit(value){return esc(value).replaceAll("Luxraj Kayal (Subrata)",anchor("../authors/@LuxrajKayal.html","Luxraj Kayal (Subrata)"))}
+
 function renderRecord(d,k,keys){const p=d.pioneers[k],a=p.attribution,s=d.settings,i=keys.indexOf(k),image=s.portraitDirectory+k+s.portraitExtension,prev=keys[(i+365)%366],next=keys[(i+1)%366],articles=p.articles.length?p.articles:[s.article0];
 return doc(p.name+" | Sources and attributions",`    <nav class="pioneer-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="${LANDING}#month-${k.slice(0,2)}">Pioneer Attributions</a><span aria-hidden="true">/</span><span aria-current="page">${esc(displayDate(k))}</span></nav>
     <main class="pioneer-record">
@@ -97,11 +100,11 @@ return doc(p.name+" | Sources and attributions",`    <nav class="pioneer-breadcr
         <h2 id="attribution-heading">Image credits and licensing</h2>
         <dl class="pioneer-credits">
           <div><dt>Licence</dt><dd>${esc(a.licence)}</dd></div>
-          <div><dt>Attribution</dt><dd>${esc(a.text)}</dd></div>
+          <div><dt>Attribution</dt><dd>${authorCredit(a.text)}</dd></div>
           <div><dt>Original sources and licence links</dt><dd><ul>
 ${a.links.map(l=>"            <li>"+anchor(l.url,l.label)+"</li>").join("\n")}
           </ul>${a.linkNote?"<p>"+esc(a.linkNote)+"</p>":""}</dd></div>
-          <div><dt>Modification details</dt><dd>${esc(a.modificationDetails)}</dd></div>
+          <div><dt>Modification details</dt><dd>${authorCredit(a.modificationDetails)}</dd></div>
         </dl>
       </section>
       <section id="pioneer-articles" class="pioneer-section" aria-labelledby="articles-heading">
