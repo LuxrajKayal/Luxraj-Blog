@@ -891,8 +891,8 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column}
 
 
 /* V17: identity branding, with small-screen fit. */
-.brand-row{flex-wrap:wrap;column-gap:8px;row-gap:3px}.brand-pulse{flex:none}.brand-badge{white-space:nowrap}
-@media(max-width:360px){.brand-row{column-gap:6px}.brand-title{font-size:.94rem}.brand-badge{font-size:.68rem;padding:2px 7px}}
+.brand-row{flex-wrap:wrap;column-gap:8px;row-gap:3px}.brand-pulse{flex:none}.brand-badge{white-space:nowrap;display:inline-flex;align-items:center;gap:4px;flex:none}.brand-wordmark{display:block;width:64px;height:auto;flex:none}.brand-publication{font-size:.64rem;letter-spacing:.04em;line-height:1}
+@media(max-width:360px){.brand-row{column-gap:6px}.brand-title{font-size:.94rem}.brand-badge{font-size:.68rem;padding:2px 7px;gap:3px}.brand-wordmark{width:56px}.brand-publication{font-size:.59rem}}
 </style>
 </head>
 <body>
@@ -905,7 +905,7 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column}
       <div class="brand-row">
         <span class="brand-pulse" aria-hidden="true"></span>
         <h1 class="brand-title">Luxraj Kayal (Subrata)</h1>
-        <span class="brand-badge">Luxraj Blog</span>
+        <span class="brand-badge"><img class="brand-wordmark" src="../assets/images/brand/luxraj-blog-wordmark-tm.svg" width="1912" height="477" alt="Luxraj"><span class="brand-publication">BLOG</span></span>
       </div>
       <p class="brand-sub">Electrical &amp; UAV Engineering &bull; Software Development &bull; Technical Research</p>
     </div>
