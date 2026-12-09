@@ -38,13 +38,16 @@ const server=http.createServer(async(req,res)=>{
 });
 await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
 const origin="http://127.0.0.1:"+server.address().port, profile=await mkdtemp(path.join(os.tmpdir(),"luxraj-chrome-"));
-const chrome=spawn(process.env.CHROME_BIN||"google-chrome",["--headless=new","--no-sandbox","--disable-gpu","--disable-dev-shm-usage","--disable-background-networking","--remote-debugging-port=0","--user-data-dir="+profile,"about:blank"],{stdio:"ignore"});
-let chromeError;chrome.on("error",err=>{chromeError=err;});
+const chrome=spawn(process.env.CHROME_BIN||"google-chrome",["--headless","--no-sandbox","--disable-gpu","--disable-dev-shm-usage","--disable-background-networking","--remote-debugging-port=0","--user-data-dir="+profile,"about:blank"],{stdio:["ignore","ignore","pipe"]});
+let chromeError, chromeStderr="";
+chrome.stderr.on("data",chunk=>{chromeStderr=(chromeStderr+chunk.toString()).slice(-8000);});
+chrome.on("error",err=>{chromeError=err;});
+chrome.on("exit",(code,signal)=>{chromeError=new Error("Chrome exited: "+code+" / "+signal+"\n"+chromeStderr);});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function until(fn,label,timeout=20000){const end=Date.now()+timeout;let last;while(Date.now()<end){if(chromeError)throw chromeError;try{const v=await fn();if(v)return v;}catch(e){last=e;}await wait(150);}throw Error("Timeout: "+label+(last?" ("+last.message+")":""));}
 let ws;
 try{
-  const port=await until(async()=>Number((await readFile(path.join(profile,"DevToolsActivePort"),"utf8")).split("\n")[0]),"Chrome startup");
+  const port=await until(async()=>Number((await readFile(path.join(profile,"DevToolsActivePort"),"utf8")).split("\n")[0]),"Chrome startup",60000);
   const tabs=await (await fetch("http://127.0.0.1:"+port+"/json/list")).json();
   ws=new WebSocket(tabs.find(t=>t.type==="page").webSocketDebuggerUrl);
   await new Promise((resolve,reject)=>{ws.addEventListener("open",resolve,{once:true});ws.addEventListener("error",reject,{once:true});});
