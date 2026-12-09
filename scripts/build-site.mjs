@@ -11,6 +11,7 @@
 import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { runDeffred } from './deffred-experiment.mjs';
 import { ensureSeoEligibilityMarker } from './injectors/permanent-element-injector.mjs';
 
 const REPOSITORY_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -666,6 +667,8 @@ async function main() {
 
   await walkAndBuild(SITE_DIR, '', partialContents, stats);
   await writeLegacyRouteRedirects();
+  // Branch-only experiment runs on generated HTML, not article source.
+  await runDeffred(OUTPUT_DIR);
   await writeFile(path.join(OUTPUT_DIR, '.nojekyll'), '', 'utf8');
 
   console.log(
