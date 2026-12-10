@@ -24,7 +24,7 @@ export function initAuthorCard() {
 
     let websiteUrl;
     try {
-      websiteUrl = new URL(author.website);
+      websiteUrl = new URL(author.profileUrl || author.website, new URL(siteRoot || "./", window.location.href));
       if (!["http:", "https:"].includes(websiteUrl.protocol)) {
         throw new TypeError("Author website must use HTTP or HTTPS.");
       }
@@ -46,12 +46,12 @@ export function initAuthorCard() {
     avatarLink.href = websiteUrl.href;
     avatarLink.target = "_blank";
     avatarLink.rel = "noopener noreferrer";
-    avatarLink.setAttribute("aria-label", `Visit ${author.name}'s website`);
+    avatarLink.setAttribute("aria-label", `Visit ${author.name}'s ${author.profileUrl ? "author profile" : "website"}`);
 
     const avatar = document.createElement("img");
     avatar.className = "author-card__avatar";
     avatar.src = `${siteRoot}${author.image}`;
-    avatar.alt = "Luxraj Blog logo";
+    avatar.alt = author.profileUrl ? `${author.name} profile picture` : "Luxraj Blog logo";
     avatar.width = 72;
     avatar.height = 72;
     avatar.loading = "lazy";
@@ -73,7 +73,7 @@ export function initAuthorCard() {
     nameLink.target = "_blank";
     nameLink.rel = "noopener noreferrer";
     nameLink.textContent = author.name;
-    nameLink.setAttribute("aria-label", `Visit ${author.name}'s website`);
+    nameLink.setAttribute("aria-label", `Visit ${author.name}'s ${author.profileUrl ? "author profile" : "website"}`);
     name.append(nameLink);
 
     const description = document.createElement("p");
@@ -85,7 +85,7 @@ export function initAuthorCard() {
     websiteLink.href = websiteUrl.href;
     websiteLink.target = "_blank";
     websiteLink.rel = "noopener noreferrer";
-    websiteLink.textContent = "Visit website";
+    websiteLink.textContent = author.profileUrl ? "View author profile" : "Visit website";
 
     const externalMark = document.createElement("span");
     externalMark.setAttribute("aria-hidden", "true");

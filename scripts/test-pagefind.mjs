@@ -54,6 +54,73 @@ try{
   const evaluate=async expression=>{const r=await send("Runtime.evaluate",{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
   await send("Page.enable");await send("Page.navigate",{url:origin+prefix});
   await until(()=>evaluate("document.readyState !== 'loading' && !!document.querySelector('#search-dialog')"),"site loaded");
+  // Pioneer and existing hero regression: exercise the real project-relative page.
+  if (await evaluate("!!document.querySelector('[data-technical-pioneer]')")) {
+    const daily = await evaluate(`(async()=>{const p=await import("${prefix}assets/js/technical-pioneer.js");return {key:p.pioneerDateKey(),leap:p.pioneerDateKey(new Date(2024,1,29))}})()`);
+    assert.equal(daily.leap,"02-29");
+    const expected=await readFile(path.join(root,"pioneers",daily.key+".html"),"utf8");
+    await until(()=>evaluate("document.querySelector('[data-technical-pioneer]').dataset.pioneerState==='ready'"),"pioneer text ready");
+    const pioneer=await evaluate(`(()=>{const r=document.querySelector('[data-technical-pioneer]');return {name:r.querySelector('[data-pioneer-name]').textContent,quote:r.querySelector('[data-pioneer-quote]').textContent,attribution:r.querySelector('[data-pioneer-attribution-link]').href,requests:performance.getEntriesByType('resource').map(e=>e.name)}})()`);
+    assert(pioneer.name&&pioneer.quote&&expected.includes("pioneer-name"));
+    assert(pioneer.attribution.endsWith("/pioneers/"+daily.key+".html"));
+    assert(!pioneer.requests.some(url=>url.includes("/settings/pioneers.json")),"no master JSON request");
+    await until(()=>evaluate("performance.getEntriesByType(\'resource\').filter(e=>e.name.endsWith(\'/pioneers/"+daily.key+".html\')).length===1"),"one daily HTML request");
+    const dailyRequests=await evaluate("performance.getEntriesByType(\'resource\').map(e=>e.name)");
+    assert.equal(dailyRequests.filter(url=>/\/pioneers\/\d{2}-\d{2}\.html$/.test(url)).length,1);
+    await until(()=>evaluate("!!document.querySelector('[data-pioneer-carousel] .hero-showcase__headline')"),"pioneer carousel");
+    const link=await evaluate("document.querySelector('[data-pioneer-carousel] .hero-showcase__headline').href");
+    assert(link.startsWith(origin+prefix));
+    if(expected.includes('data-article-path="pages/pioneer-tribute.html"'))assert(link.endsWith("/pages/pioneer-tribute.html"));
+    await until(()=>evaluate("!!document.querySelector('[data-hero-showcase] .hero-showcase__headline')"),"original hero carousel");
+    const heroCount=await evaluate("document.querySelector('[data-hero-showcase] [data-hero-count]').textContent");
+    const pioneerCount=await evaluate("document.querySelector('[data-pioneer-carousel] [data-hero-count]').textContent");
+    assert(/\d+ \/ \d+/.test(heroCount)&&/\d+ \/ \d+/.test(pioneerCount));
+    // Two independent carousel instances, using the actual engine and no network.
+    const independent=await evaluate(`(async()=>{const {createCarousel}=await import("${prefix}assets/js/carousel.js");const a=document.createElement('div'),b=document.createElement('div');for(const r of [a,b]){r.innerHTML='<span data-hero-count></span><div data-hero-slide></div>';document.body.append(r)}const x=createCarousel(a),y=createCarousel(b);const articles=['First','Second'].map(title=>({title,url:location.href,imageUrl:'data:,',alt:title}));x.setArticles(articles,60000);y.setArticles(articles,60000);a.querySelector('.hero-showcase__arrow--next').click();const result=[a.querySelector('[data-hero-count]').textContent,b.querySelector('[data-hero-count]').textContent];x.setArticles([]);y.setArticles([]);a.remove();b.remove();return result})()`);
+    assert.deepEqual(independent,["02 / 02","01 / 02"]);
+    console.log("Pioneer daily record, leap day, Article 0/assignment, original hero and independent instances passed");
+    // Reopen with all pioneer image requests blocked and the record request held.
+    await send("Network.enable");
+    await send("Network.setBlockedURLs",{urls:["*://assets.luxraj.com/luxraj-blog/images/pioneers/*","*technical-pioneers-tribute.webp"]});
+    const hold=await send("Page.addScriptToEvaluateOnNewDocument",{source:`(()=>{const original=window.fetch.bind(window);window.fetch=(input,opts)=>{if(/\\/pioneers\\/\\d{2}-\\d{2}\\.html$/.test(String(input))){return new Promise((resolve,reject)=>{window.__releasePioneer=()=>original(input,opts).then(resolve,reject);window.__rejectPioneer=()=>reject(Error("Test blocked record"));})}return original(input,opts)}})()`});
+    await send("Page.navigate",{url:origin+prefix});
+    await until(()=>evaluate("typeof window.__releasePioneer==='function'"),"held pioneer request");
+    assert(await evaluate("document.querySelector('#home-hero-title').getBoundingClientRect().height>0 && document.querySelector('[data-technical-pioneer]').dataset.pioneerState==='loading'"),"homepage visible before daily data");
+    await evaluate("window.__releasePioneer()");
+    await until(()=>evaluate("document.querySelector('[data-technical-pioneer]').dataset.pioneerState==='ready'"),"pioneer text with images blocked");
+    assert(await evaluate("!document.querySelector('[data-pioneer-content]').hidden && document.querySelector('[data-pioneer-name]').textContent.length>0"));
+    await until(()=>evaluate("!document.querySelector('[data-pioneer-image-status]').hidden"),"portrait failure isolated");
+    await until(()=>evaluate("!!document.querySelector('[data-pioneer-carousel] .hero-showcase__headline')"),"related article title without image");
+    await send("Page.navigate",{url:origin+prefix});
+    await until(()=>evaluate("typeof window.__rejectPioneer==='function'"),"held failed record");
+    await evaluate("window.__rejectPioneer()");
+    await until(()=>evaluate("document.querySelector('[data-technical-pioneer]').dataset.pioneerState==='unavailable'"),"record failure isolated");
+    assert(await evaluate("document.querySelector('#home-hero-title').getBoundingClientRect().height>0 && !document.querySelector('[data-pioneer-retry]').hidden && document.querySelector('[data-pioneer-status]').hidden"));
+    await evaluate("window.__sameHomepage=document.querySelector('#home-hero-title'); window.__sameHero=document.querySelector('[data-hero-showcase]'); document.querySelector('[data-pioneer-retry]').click();");
+    await until(()=>evaluate("document.querySelector('[data-technical-pioneer]').dataset.pioneerState==='loading' && document.querySelector('[data-pioneer-retry]').hidden"),"local retry pending");
+    await evaluate("window.__releasePioneer()");
+    await until(()=>evaluate("document.querySelector('[data-technical-pioneer]').dataset.pioneerState==='ready'"),"manual retry restored pioneer");
+    assert(await evaluate("window.__sameHomepage===document.querySelector('#home-hero-title') && window.__sameHero===document.querySelector('[data-hero-showcase]') && document.querySelector('[data-pioneer-retry]').hidden"),"retry never reloads page or replaces hero");
+    await until(()=>evaluate("!!document.querySelector('[data-pioneer-carousel] .hero-showcase__headline')"),"retry restored related articles");
+    await send("Page.removeScriptToEvaluateOnNewDocument",{identifier:hold.identifier});
+    await send("Network.setBlockedURLs",{urls:[]});
+    // Independently fail only the assigned article requests, then retry without fetching the daily record again.
+    const assigned=[...expected.matchAll(/data-article-path="([^"]+)"/g)].map(m=>m[1]);
+    assert(assigned.length>0);
+    const failArticles=await send("Page.addScriptToEvaluateOnNewDocument",{source:`(()=>{const original=window.fetch.bind(window);const paths=new Set(${JSON.stringify(assigned.map(p=>prefix+p))});window.__failRelated=true;window.fetch=(input,opts)=>{if(window.__failRelated&&paths.has(new URL(String(input),location.href).pathname))return Promise.reject(Error("Test failed related article"));return original(input,opts)}})()`});
+    await send("Page.navigate",{url:origin+prefix});
+    await until(()=>evaluate("!!document.querySelector('[data-pioneer-retry-articles]')"),"related articles retry shown");
+    assert(await evaluate("document.querySelector('[data-technical-pioneer]').dataset.pioneerState==='ready' && !document.querySelector('[data-pioneer-content]').hidden && document.querySelector('[data-pioneer-retry]').hidden"));
+    await evaluate("window.__samePioneerText=document.querySelector('[data-pioneer-name]'); window.__failRelated=false; document.querySelector('[data-pioneer-retry-articles]').click()");
+    await until(()=>evaluate("!!document.querySelector('[data-pioneer-carousel] .hero-showcase__headline')"),"related article retry restored");
+    assert(await evaluate("window.__samePioneerText===document.querySelector('[data-pioneer-name]') && !document.querySelector('[data-pioneer-retry-articles]')"));
+    const retriedRequests=await evaluate("performance.getEntriesByType('resource').map(e=>e.name)");
+    assert.equal(retriedRequests.filter(url=>url.endsWith("/pioneers/"+daily.key+".html")).length,1,"related retry does not refetch pioneer");
+    await send("Page.removeScriptToEvaluateOnNewDocument",{identifier:failArticles.identifier});
+    await send("Page.navigate",{url:origin+prefix});
+    await until(()=>evaluate("document.querySelector('[data-technical-pioneer]').dataset.pioneerState==='ready'"),"normal pioneer restored");
+    console.log("Pioneer non-blocking pending record, blocked images, failed record and recovery passed");
+  }
   // Test native placeholder handling, explicit metadata/filter/sort, and ignored content
   // against an isolated fixture. No content requirements are imposed on the real website.
   const checks=await evaluate("(async()=>{const p=await import('/fixture/pagefind/pagefind.js');await p.options({baseUrl:'/fixture/'});const r=await p.search('username');const d=await r.results[0]?.data();const f=await p.filters();const filtered=await p.search(null,{filters:{topic:'{{CATEGORY}}'}});const sorted=await p.search(null,{sort:{order:'asc'}});const sortedData=await Promise.all(sorted.results.map(x=>x.data()));const ignored=await p.search('zzignoredmarker');return {count:r.results.length,title:d?.meta?.title,description:d?.meta?.description,content:d?.content,filters:f,filtered:filtered.results.length,sorted:sortedData.map(x=>x.url),ignored:ignored.results.length}})()");

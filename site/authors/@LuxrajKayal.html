@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxraj Kayal (Subrata) | Author Profile | Luxraj Blog</title>
+  <meta name="description" content="Meet Luxraj Kayal (Subrata), electrical and UAV engineer, self-taught programmer and creator of Luxraj Blog. Explore his engineering experience, software development, research and personal interests.">
+  <meta name="author" content="Luxraj Kayal (Subrata)">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#121212">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Luxraj Blog">
+  <meta property="og:title" content="Luxraj Kayal (Subrata) | Author Profile | Luxraj Blog">
+  <meta property="og:description" content="Meet Luxraj Kayal (Subrata), electrical and UAV engineer, self-taught programmer and creator of Luxraj Blog. Explore his engineering experience, software development, research and personal interests.">
+  <meta property="profile:username" content="LuxrajKayal">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Luxraj Kayal (Subrata) | Author Profile | Luxraj Blog">
+  <meta name="twitter:description" content="Meet Luxraj Kayal (Subrata), electrical and UAV engineer, self-taught programmer and creator of Luxraj Blog. Explore his engineering experience, software development, research and personal interests.">
+  <!-- Existing Luxraj Blog site icons; standalone pages bypass shared favicon assembly. -->
+  <link rel="icon" type="image/svg+xml" href="../assets/images/brand/Luxraj-Blog-App-Icon.svg" sizes="any">
+  <link rel="icon" type="image/png" href="../favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico" sizes="96x96">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & WARM DARK PALETTE
+       Strictly avoiding pure black (#000000).
+       Canvas: #121212 | Surfaces: #1A1718 & #211C1D | Borders: #33292B
+       Accents: Crimson (#881337), Red (#DC2626), Orange (#EA580C), Amber (#D97706)
+       ========================================================================== */
+    :root {
+      --bg-canvas: #121212;
+      --surface-1: #1A1718;
+      --surface-2: #211C1D;
+      --surface-3: #2B2325;
+      --border-subtle: #33292B;
+      --border-strong: #4A3B3E;
+
+      --text-primary: #F5F2F2;
+      --text-secondary: #A69B9D;
+      --text-muted: #786D70;
+
+      --crimson: #881337;
+      --red: #DC2626;
+      --coral: #EF4444;
+      --orange: #EA580C;
+      --amber: #D97706;
+
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 9999px;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       TOP STUDIO HEADER
+       ========================================================================== */
+    .studio-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 24px;
+      background: var(--surface-1);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-pulse {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red), var(--amber));
+      box-shadow: 0 0 12px rgba(234, 88, 12, 0.75);
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #FDBA74;
+      background: rgba(234, 88, 12, 0.16);
+      border: 1px solid rgba(234, 88, 12, 0.38);
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .brand-sub {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.25s var(--ease-out);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .status-pill.typing {
+      background: rgba(136, 19, 55, 0.28);
+      border-color: var(--orange);
+      color: #FDE68A;
+      box-shadow: 0 0 18px rgba(220, 38, 38, 0.25);
+    }
+
+    .status-pill.typing .status-dot {
+      background: var(--coral);
+      box-shadow: 0 0 8px var(--coral);
+      animation: statusBlink 0.55s infinite alternate;
+    }
+
+    @keyframes statusBlink {
+      from { opacity: 0.45; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* ==========================================================================
+       MAIN SPLIT STAGE: AVATAR + FLOATING BUBBLES (LEFT) & MONITOR (RIGHT)
+       ========================================================================== */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      min-height: calc(100vh - 70px);
+    }
+
+    @media (max-width: 1024px) {
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       LEFT STAGE: CARTOON AVATAR & ORBITING TOPIC BUBBLES
+       ========================================================================== */
+    .avatar-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 16px 0 16px;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(136, 19, 55, 0.18) 0%, rgba(234, 88, 12, 0.06) 38%, rgba(18, 18, 18, 0) 70%),
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 26px 26px;
+      border-right: 1px solid var(--border-subtle);
+      overflow: hidden;
+      min-height: 560px;
+    }
+
+    @media (max-width: 1024px) {
+      .avatar-stage {
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+        min-height: 520px;
+      }
+    }
+
+    .stage-hint {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      background: rgba(26, 23, 24, 0.85);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      z-index: 15;
+      text-align: center;
+    }
+
+    /* Orbit Arena holding both the floating bubbles and the central SVG avatar */
+    .orbit-arena {
+      position: relative;
+      width: 100%;
+      max-width: 650px;
+      height: 510px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin-top: auto;
+    }
+
+    @media (max-width: 600px) {
+      .orbit-arena {
+        height: 470px;
+      }
+    }
+
+    /* ==========================================================================
+       FLOATING TOPIC BUBBLES
+       ========================================================================== */
+    .topic-bubble {
+      position: absolute;
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      background: rgba(33, 28, 29, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s var(--ease-out), border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      animation: bubbleFloat var(--float-dur, 4.6s) ease-in-out infinite alternate;
+      animation-delay: var(--float-delay, 0s);
+    }
+
+    @keyframes bubbleFloat {
+      0% {
+        transform: translate3d(0, -6px, 0);
+      }
+      100% {
+        transform: translate3d(0, 8px, 0);
+      }
+    }
+
+    .topic-bubble:hover {
+      animation-play-state: paused;
+      transform: scale(1.07) translateY(-2px);
+      border-color: var(--accent, var(--orange));
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 18px var(--accent-glow, rgba(234, 88, 12, 0.4));
+      background: var(--surface-3);
+      z-index: 25;
+    }
+
+    .topic-bubble.active {
+      border-color: var(--accent, var(--orange));
+      background: linear-gradient(135deg, rgba(136, 19, 55, 0.45), rgba(33, 28, 29, 0.96));
+      box-shadow: 0 0 22px var(--accent-glow, rgba(234, 88, 12, 0.48));
+      color: #FFFFFF;
+    }
+
+    .bubble-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent, var(--orange));
+      box-shadow: 0 0 8px var(--accent, var(--orange));
+      flex-shrink: 0;
+    }
+
+    .bubble-code {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      opacity: 0.85;
+    }
+
+    /* Orbital Positions around upper arc of avatar */
+    .bubble-1 {
+      top: 16%;
+      left: 4%;
+      --accent: #DC2626;
+      --accent-glow: rgba(220, 38, 38, 0.45);
+      --float-dur: 4.2s;
+      --float-delay: -0.4s;
+    }
+
+    .bubble-2 {
+      top: 4%;
+      left: 26%;
+      --accent: #EA580C;
+      --accent-glow: rgba(234, 88, 12, 0.45);
+      --float-dur: 4.8s;
+      --float-delay: -1.6s;
+    }
+
+    .bubble-3 {
+      top: 4%;
+      right: 22%;
+      --accent: #D97706;
+      --accent-glow: rgba(217, 119, 6, 0.45);
+      --float-dur: 4.5s;
+      --float-delay: -2.5s;
+    }
+
+    .bubble-4 {
+      top: 18%;
+      right: 3%;
+      --accent: #881337;
+      --accent-glow: rgba(225, 29, 72, 0.5);
+      --float-dur: 5.1s;
+      --float-delay: -1.1s;
+    }
+
+    .bubble-5 {
+      top: 36%;
+      left: 2%;
+      --accent: #EF4444;
+      --accent-glow: rgba(239, 68, 68, 0.45);
+      --float-dur: 4.4s;
+      --float-delay: -3.1s;
+    }
+
+    @media (max-width: 600px) {
+      .topic-bubble {
+        padding: 7px 11px;
+        font-size: 0.75rem;
+      }
+      .bubble-code {
+        display: none;
+      }
+      .bubble-1 { top: 14%; left: 2%; }
+      .bubble-2 { top: 2%; left: 18%; }
+      .bubble-3 { top: 2%; right: 14%; }
+      .bubble-4 { top: 15%; right: 2%; }
+      .bubble-5 { top: 29%; left: 2%; }
+    }
+
+    /* ==========================================================================
+       CARTOON DEVELOPER AVATAR SVG & TYPING KEYFRAME ANIMATIONS
+       ========================================================================== */
+    .avatar-svg-wrap {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    /* Exec floating badge above avatar's head when typing */
+    .exec-badge {
+      position: absolute;
+      top: 23%;
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      background: rgba(26, 23, 24, 0.94);
+      border: 1px solid var(--orange);
+      color: #FDBA74;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 0 18px rgba(234, 88, 12, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s var(--ease-out);
+      z-index: 22;
+      white-space: nowrap;
+    }
+
+    .orbit-arena.is-typing .exec-badge {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Subtle breathing motion in idle */
+    #avatarTorsoGroup {
+      transform-origin: 220px 330px;
+      animation: idleBreathe 3.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes idleBreathe {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-2.5px); }
+    }
+
+    /* Screen glow reflection on avatar glasses & face */
+    #screenReflectionGlow {
+      opacity: 0.28;
+      transition: opacity 0.3s ease;
+    }
+
+    .orbit-arena.is-typing #screenReflectionGlow {
+      opacity: 0.85;
+      animation: screenFlicker 0.22s infinite alternate;
+    }
+
+    @keyframes screenFlicker {
+      from { opacity: 0.72; }
+      to { opacity: 0.95; }
+    }
+
+    /* Left & Right Hands/Arms Typing Animations */
+    #leftArmGroup {
+      transform-origin: 158px 255px;
+      transition: transform 0.2s ease;
+    }
+
+    #rightArmGroup {
+      transform-origin: 282px 255px;
+      transition: transform 0.2s ease;
+    }
+
+    .orbit-arena.is-typing #leftArmGroup {
+      animation: typeLeftHand 0.16s ease-in-out infinite alternate;
+    }
+
+    .orbit-arena.is-typing #rightArmGroup {
+      animation: typeRightHand 0.16s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes typeLeftHand {
+      0% { transform: rotate(0deg) translateY(0px); }
+      100% { transform: rotate(-5.5deg) translateY(-4px); }
+    }
+
+    @keyframes typeRightHand {
+      0% { transform: rotate(0deg) translateY(0px); }
+      100% { transform: rotate(5.5deg) translateY(-4px); }
+    }
+
+    /* Slight focused head nod while typing */
+    #avatarHeadGroup {
+      transform-origin: 220px 225px;
+      transition: transform 0.25s var(--ease-out);
+    }
+
+    .orbit-arena.is-typing #avatarHeadGroup {
+      animation: typingHeadNod 0.36s ease-in-out infinite alternate;
+    }
+
+    @keyframes typingHeadNod {
+      0% { transform: translateY(0px) rotate(-0.8deg); }
+      100% { transform: translateY(1px) rotate(0.8deg); }
+    }
+
+    /* Natural Eyelid Blink */
+    .eyelid {
+      transform-origin: center;
+      transform-box: fill-box;
+      transform: scaleY(0);
+      transition: transform 0.08s ease-in-out;
+    }
+
+    .eyelid.blink {
+      transform: scaleY(1);
+    }
+
+    /* ==========================================================================
+       RIGHT STAGE: RETRO-MODERN TECHNICAL CRT / CODE MONITOR
+       ========================================================================== */
+    .monitor-stage {
+      background: var(--surface-1);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    @media (max-width: 600px) {
+      .monitor-stage {
+        padding: 16px;
+      }
+    }
+
+    .crt-bezel {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 510px;
+      position: relative;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .crt-bezel.active-glow {
+      border-color: rgba(234, 88, 12, 0.65);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.6),
+        0 0 28px rgba(220, 38, 38, 0.18);
+    }
+
+    /* Terminal Top Window Bar */
+    .terminal-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #171314;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .win-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .win-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .win-dot.red { background: var(--red); }
+    .win-dot.amber { background: var(--amber); }
+    .win-dot.crimson { background: var(--crimson); }
+
+    .terminal-title {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .terminal-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .term-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .term-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--orange);
+      background: var(--surface-3);
+    }
+
+    /* Live Typing Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: #171314;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--crimson), var(--red), var(--orange), var(--amber));
+      transform-origin: left;
+      transform: scaleX(1);
+      transition: transform 0.08s linear;
+    }
+
+    /* CRT Screen Body with subtle scanline texture */
+    .crt-screen {
+      position: relative;
+      flex: 1;
+      padding: 22px;
+      background:
+        linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.22) 50%),
+        radial-gradient(circle at 50% 20%, rgba(234, 88, 12, 0.05) 0%, transparent 75%);
+      background-size: 100% 4px, 100% 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .cmd-line {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: #FDBA74;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cmd-prompt {
+      color: var(--coral);
+      font-weight: 700;
+    }
+
+    .topic-header-card {
+      border-left: 3px solid var(--orange);
+      padding-left: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .topic-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+    }
+
+    .topic-heading {
+      font-size: 1.38rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    /* Typewriter Text Output Container */
+    .typewriter-box {
+      font-family: var(--font-mono);
+      font-size: 0.89rem;
+      line-height: 1.68;
+      color: #E7E0E1;
+      min-height: 112px;
+      white-space: pre-wrap;
+    }
+
+    .block-cursor {
+      display: inline-block;
+      width: 9px;
+      height: 1.05em;
+      background: var(--amber);
+      vertical-align: -2px;
+      margin-left: 2px;
+      box-shadow: 0 0 8px var(--orange);
+      animation: cursorBlink 0.7s steps(2) infinite;
+    }
+
+    @keyframes cursorBlink {
+      0% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Structured Metadata & Projects Reveal Section */
+    .structured-details {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+    }
+
+    .structured-details.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .detail-label {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .meta-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: #F5F2F2;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-strong);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .builds-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .build-item {
+      background: rgba(18, 18, 18, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      transition: border-color 0.2s ease;
+    }
+
+    .build-item:hover {
+      border-color: var(--orange);
+    }
+
+    .build-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #FDBA74;
+      margin-bottom: 3px;
+    }
+
+    .build-desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.48;
+    }
+
+    /* Terminal Footer Status Bar */
+    .terminal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 16px;
+      background: #171314;
+      border-top: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--text-muted);
+    }
+  
+    /* Drone vignette: temporary motion state, no changes to character proportions. */
+    .orbit-arena.drone-scene #rightArmGroup,
+    .orbit-arena.drone-scene #leftArmGroup,
+    .orbit-arena.drone-scene #avatarHeadGroup,
+    .orbit-arena.drone-scene #avatarTorsoGroup { animation: none; transition: none; transform: none; }
+    .orbit-arena.drone-scene #droneGroup { will-change: transform; }
+    #leftPropellerGroup, #rightPropellerGroup { transform-box: fill-box; transform-origin: center; }
+    .orbit-arena.drone-flying #leftPropellerGroup,
+    .orbit-arena.drone-flying #rightPropellerGroup { animation: rotorSpin .085s linear infinite; }
+    @keyframes rotorSpin { 0% { transform: scaleX(1); } 50% { transform: scaleX(.18); } 100% { transform: scaleX(1); } }
+
+
+    /* Topic-specific interactions */
+    .orbit-arena.research-scene #avatarTorsoGroup { animation: none; transform: none; }
+    .orbit-arena.research-scene #leftArmGroup,
+    .orbit-arena.research-scene #rightArmGroup,
+    .orbit-arena.research-scene #avatarHeadGroup,
+    .orbit-arena.research-scene #avatarTorsoGroup,
+    .orbit-arena.embedded-scene #avatarHeadGroup,
+    .orbit-arena.embedded-scene #avatarTorsoGroup { transition: none; }
+
+    #codeBurstGroup,
+    #equationThoughtGroup {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #codeBurstGroup text,
+    #equationThoughtGroup text {
+      font-family: var(--font-mono);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .orbit-arena.web-scene #codeBurstGroup { opacity: 1; }
+    .orbit-arena.web-scene #codeBurstGroup text { animation: codeLift 1.45s ease-in-out infinite; }
+    .orbit-arena.web-scene #codeBurstGroup .code-2 { animation-delay: .18s; }
+    .orbit-arena.web-scene #codeBurstGroup .code-3 { animation-delay: .34s; }
+    .orbit-arena.web-scene #codeBurstGroup .code-4 { animation-delay: .5s; }
+
+    @keyframes codeLift {
+      0% { opacity: 0; transform: translateY(9px) scale(0.92); }
+      18% { opacity: 1; }
+      65% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-14px) scale(1.05); }
+    }
+
+    .orbit-arena.embedded-scene #equationThoughtGroup { opacity: 1; }
+    .orbit-arena.embedded-scene #equationThoughtGroup .eq-a { animation: equationPop 2.4s ease-in-out infinite; }
+    .orbit-arena.embedded-scene #equationThoughtGroup .eq-b { animation: equationPop 2.4s ease-in-out infinite .28s; }
+    .orbit-arena.embedded-scene #equationThoughtGroup .eq-c { animation: equationPop 2.4s ease-in-out infinite .52s; }
+    .orbit-arena.embedded-scene #equationThoughtGroup .eq-d { animation: equationPop 2.4s ease-in-out infinite .76s; }
+
+    @keyframes equationPop {
+      0% { opacity: 0; transform: scale(0.95) translateY(6px); }
+      18% { opacity: 1; }
+      70% { opacity: 1; }
+      100% { opacity: 0; transform: scale(1.03) translateY(-6px); }
+    }
+
+
+/* V13 viewport layout */
+html,body{min-height:0;overflow-x:visible}
+body{height:100vh;height:100dvh;display:flex;flex-direction:column}
+.studio-header{flex:none;position:relative;min-width:0;padding:10px 20px}.brand-block,.brand-row,.status-pill{min-width:0}.status-pill{max-width:100%;overflow-wrap:anywhere}.status-dot{flex:none}
+.studio-grid{flex:1 1 0;min-height:0;min-width:0;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-rows:minmax(0,1fr)}
+.avatar-stage{min-width:0;min-height:0;padding:12px 12px 0;justify-content:flex-start;gap:8px}.stage-hint{flex:none;max-width:100%}
+.orbit-arena{flex:1 1 0;min-height:0;min-width:0;height:auto;margin:0;max-width:760px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);justify-items:center;align-items:stretch;gap:5px}
+.topic-controls{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;width:100%;padding:5px 0;min-width:0}
+.topic-bubble{position:relative;inset:auto;padding:7px 11px;min-height:44px;max-width:100%;white-space:normal;text-align:center;justify-content:center;line-height:1.2;animation:topicDrift 4.6s ease-in-out infinite alternate}
+@keyframes topicDrift{from{transform:translateY(-2px)}to{transform:translateY(2px)}}
+.topic-bubble:hover,.topic-bubble:focus-visible{animation:none;transform:none}.topic-bubble:focus-visible,.term-btn:focus-visible,.topic-select:focus-visible{outline:2px solid #FDBA74;outline-offset:2px}
+.topic-select-wrap{display:none;width:100%;min-width:0}.topic-select{width:100%;min-width:0;min-height:44px;padding:8px 12px;font:600 .88rem var(--font-sans);color:var(--text-primary);background:var(--surface-2);border:1px solid var(--border-strong);border-radius:10px;color-scheme:dark}
+.exec-badge{grid-row:2;position:relative;top:auto;left:auto;transform:none;align-self:center;padding:2px 9px;font-size:.68rem;max-width:100%;overflow:hidden;text-overflow:ellipsis}.orbit-arena.is-typing .exec-badge{transform:none}
+.avatar-svg-wrap{grid-row:3;display:block;width:100%;height:100%;min-height:0;min-width:0;max-width:650px;align-self:stretch}
+.monitor-stage{min-width:0;min-height:0;padding:16px;justify-content:center;overflow:hidden}.crt-bezel{min-width:0;min-height:0;max-height:100%;width:100%;height:min(100%,740px)}
+.terminal-topbar,.progress-track,.terminal-footer{flex:none;min-width:0}.terminal-title{flex:1 1 0;min-width:0}.terminal-actions,.win-dots{flex:none}.term-btn{min-height:36px}
+.crt-screen{min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;overflow-wrap:anywhere;flex:1 1 auto}.crt-screen>*{flex-shrink:0;min-width:0}.typewriter-box{min-height:0}.structured-details:not(.revealed){display:none}.terminal-footer{gap:8px;flex-wrap:wrap}
+@media (max-width:899px) and (orientation:portrait),(max-width:599px){
+.studio-header{padding:7px 12px;gap:3px;display:block}.brand-title{font-size:1rem}.brand-sub{display:none}.status-pill{font-size:.65rem;padding:2px 8px;margin-top:3px}
+.studio-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,52fr) minmax(0,48fr)}
+.avatar-stage{padding:5px 8px 0;border-right:0;border-bottom:1px solid var(--border-subtle);gap:0}.stage-hint,.exec-badge{display:none}.orbit-arena{grid-template-rows:auto minmax(0,1fr);gap:2px}.avatar-svg-wrap{grid-row:2;max-width:440px}
+.topic-controls{gap:5px;padding:2px 0}.topic-bubble{flex:0 1 calc(50% - 3px);font-size:.75rem;padding:4px 6px;animation:none;min-height:44px}.bubble-code{display:none}
+.monitor-stage{padding:5px 8px 8px;justify-content:stretch}.crt-bezel{height:100%;border-radius:12px}.terminal-topbar{padding:4px 8px;gap:6px}.win-dots{gap:3px}.win-dot{width:6px;height:6px}.terminal-title{font-size:.66rem}.term-btn{min-height:44px;padding:4px 9px}
+.crt-screen{padding:9px 12px;gap:8px}.cmd-line{display:none}.topic-header-card{padding-left:8px;gap:1px}.topic-kicker{font-size:.61rem;letter-spacing:.025em}.topic-heading{font-size:1.02rem;line-height:1.22}.typewriter-box{font-size:.84rem;line-height:1.48}#codeBurstGroup text,#equationThoughtGroup text{font-size:18px}#codeBurstGroup .code-1,#codeBurstGroup .code-3,#equationThoughtGroup .eq-a,#equationThoughtGroup .eq-c{text-anchor:end}.terminal-footer{padding:4px 9px;font-size:.62rem}.terminal-footer span:last-child{display:none}
+
+}
+
+@media (orientation:landscape) and (max-height:650px){
+.studio-header{padding:4px 10px;display:flex;gap:5px}.brand-sub,.stage-hint,.exec-badge{display:none}.status-pill{padding:3px 8px;font-size:.66rem}
+.studio-grid,body.topic-selected .studio-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}.avatar-stage{padding:4px 8px 0;border-right:1px solid var(--border-subtle);border-bottom:0}.orbit-arena{grid-template-rows:auto minmax(0,1fr)}.avatar-svg-wrap{grid-row:2}
+.monitor-stage{padding:5px 8px}.crt-bezel{height:100%}.terminal-topbar{padding:4px 8px}.term-btn{min-height:44px}.crt-screen{padding:8px 10px;gap:7px}.cmd-line{display:none}.topic-heading{font-size:1.05rem}.topic-kicker{font-size:.64rem}.typewriter-box{font-size:.84rem;line-height:1.45}.terminal-footer{padding:4px 8px;font-size:.64rem}.terminal-footer span:last-child{display:none}
+}
+@media (max-height:300px),(max-width:280px){body{height:auto;min-height:100dvh}.studio-grid,body.topic-selected .studio-grid{flex:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}.avatar-stage{min-height:250px}.orbit-arena{min-height:245px}.monitor-stage{overflow:visible}.crt-bezel{max-height:none;min-height:250px}.crt-screen{overflow:visible}}
+
+
+/* V14: always-visible topic navigation; shared controls, no dropdown. */
+.topic-short-label{display:none}
+@media (max-width:899px) and (orientation:portrait),(max-width:599px),(orientation:landscape) and (max-height:650px){
+ .topic-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;padding:2px 0;width:100%;align-items:stretch}
+ .topic-bubble{flex:0 0 calc((100% - 10px)/3);min-width:0;min-height:44px;box-sizing:border-box;padding:4px 5px;font-size:.76rem;gap:5px;line-height:1.18;animation:none;transform:none;white-space:normal}
+ .topic-bubble .bubble-dot{width:6px;height:6px}.topic-bubble .bubble-code,.topic-full-label{display:none}.topic-short-label{display:inline}
+ .topic-bubble.active{outline:1px solid var(--accent,var(--orange));outline-offset:-2px}
+ .topic-bubble:focus-visible{outline:2px solid #FDBA74;outline-offset:1px}
+}
+@media (max-width:899px) and (orientation:portrait),(max-width:599px){
+ .studio-grid,body.topic-selected .studio-grid{grid-template-rows:minmax(0,1.16fr) minmax(0,1fr)}
+}
+@media (max-width:899px) and (orientation:portrait) and (max-height:700px){
+ .studio-grid,body.topic-selected .studio-grid{grid-template-rows:minmax(0,1.23fr) minmax(0,1fr)}
+}
+@media (orientation:landscape) and (max-height:650px) and (min-width:600px){
+ .studio-grid,body.topic-selected .studio-grid{grid-template-rows:minmax(0,1fr)}
+}
+@media (max-height:300px),(max-width:280px){.studio-grid,body.topic-selected .studio-grid{grid-template-rows:auto auto}}
+
+
+/* V15: single-line topic rail, independent of number of topics. */
+.topic-rail{grid-row:1;display:grid;grid-template-columns:36px minmax(0,1fr) 36px;align-items:center;gap:4px;width:100%;min-width:0;max-width:100%;direction:ltr}
+.topic-rail .topic-controls{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:8px;min-width:0;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#8b5967 transparent;padding:5px 3px 7px;scroll-padding-inline:3px;scroll-behavior:auto;touch-action:pan-x}
+.topic-rail .topic-controls::-webkit-scrollbar{height:4px}.topic-rail .topic-controls::-webkit-scrollbar-thumb{background:#8b5967;border-radius:4px}
+.topic-rail .topic-bubble{flex:0 0 auto;min-width:max-content;max-width:none;white-space:nowrap;min-height:44px;padding:7px 11px;animation:none;transform:none;gap:6px;box-shadow:none}
+.topic-rail .topic-bubble:hover,.topic-rail .topic-bubble:focus-visible{transform:none;animation:none}.topic-rail .topic-bubble.active{box-shadow:inset 0 0 0 1px var(--accent,var(--orange))}
+.topic-rail .topic-bubble:focus-visible{outline:2px solid #FDBA74;outline-offset:-3px}
+.topic-nav-arrow{width:100%;height:44px;border:1px solid var(--border-strong);border-radius:9px;background:var(--surface-2);color:var(--text-primary);font:600 23px/1 system-ui;cursor:pointer;display:grid;place-items:center;padding:0;touch-action:manipulation}
+.topic-nav-arrow:disabled{opacity:.3;cursor:default}.topic-nav-arrow:focus-visible{outline:2px solid #FDBA74;outline-offset:-3px}
+@media (max-width:899px) and (orientation:portrait),(max-width:599px),(orientation:landscape) and (max-height:650px){
+.topic-rail{grid-template-columns:44px minmax(0,1fr) 44px;gap:3px}.topic-rail .topic-controls{gap:6px;padding:2px 2px 5px}.topic-rail .topic-bubble{padding:5px 10px;font-size:.78rem;min-height:44px}.topic-rail .bubble-dot{flex:none}
+}
+@media (max-width:899px) and (orientation:portrait),(max-width:599px){.studio-grid,body.topic-selected .studio-grid{grid-template-rows:minmax(0,52fr) minmax(0,48fr)}}
+@media (max-height:300px),(max-width:280px){.studio-grid,body.topic-selected .studio-grid{grid-template-rows:auto auto}}
+
+
+/* V17: identity branding, with small-screen fit. */
+.brand-row{flex-wrap:wrap;column-gap:8px;row-gap:3px}.brand-pulse{flex:none}.brand-badge{white-space:nowrap;display:inline-flex;align-items:center;gap:4px;flex:none}.brand-wordmark{display:block;width:64px;height:auto;flex:none}.brand-publication{font-size:.64rem;letter-spacing:.04em;line-height:1}
+@media(max-width:360px){.brand-row{column-gap:6px}.brand-title{font-size:.94rem}.brand-badge{font-size:.68rem;padding:2px 7px;gap:3px}.brand-wordmark{width:56px}.brand-publication{font-size:.59rem}}
+
+/* Standalone profile return navigation. */
+.studio-header-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;min-width:0}
+.home-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:6px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-pill);background:var(--surface-2);color:var(--text-primary);font-family:var(--font-mono);font-size:.76rem;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s,border-color .2s}
+.home-button:hover{background:var(--surface-3);border-color:var(--orange)}
+.home-button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+@media (max-width:899px) and (orientation:portrait),(max-width:599px){
+  .studio-header-actions{justify-content:space-between;gap:4px;margin-top:3px}
+  .studio-header-actions .status-pill{margin-top:0}
+  .home-button{min-height:36px;padding:4px 9px;font-size:.68rem}
+}
+@media (pointer:coarse){.home-button{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.home-button{transition:none}}
+.brand-handle{color:var(--text-secondary);font-family:var(--font-mono);font-size:.7rem;white-space:nowrap}
+</style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER
+       ======================================================================== -->
+  <header class="studio-header">
+    <div class="brand-block">
+      <div class="brand-row">
+        <span class="brand-pulse" aria-hidden="true"></span>
+        <h1 class="brand-title">Luxraj Kayal (Subrata)</h1>
+        <span class="brand-handle">@LuxrajKayal</span>
+        <span class="brand-badge"><img class="brand-wordmark" src="../assets/images/brand/luxraj-blog-wordmark-tm.svg" width="1912" height="477" alt="Luxraj"><span class="brand-publication">BLOG</span></span>
+      </div>
+      <p class="brand-sub">Electrical &amp; UAV Engineering &bull; Software Development &bull; Technical Research</p>
+    </div>
+
+    <div class="studio-header-actions">
+      <div id="globalStatusPill" class="status-pill" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="globalStatusText">IDLE / TRACKING CURSOR</span>
+      </div>
+      <a class="home-button" href="../index.html"><span aria-hidden="true">←</span> Back to Home</a>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN INTERACTIVE STUDIO GRID
+       ======================================================================== -->
+  <main class="studio-grid">
+
+    <!-- LEFT STAGE: CARTOON AVATAR + FLOATING TOPIC BUBBLES -->
+    <section class="avatar-stage" aria-label="Interactive Cartoon Avatar and Topic Bubbles">
+      <p class="stage-hint">Move cursor to guide my eyes &bull; Scroll through topics and select one to explore</p>
+
+      <div id="orbitArena" class="orbit-arena">
+        <!-- Floating Execution Pill (visible during typing) -->
+        <div id="execBadge" class="exec-badge">[EXEC: profile_init.sh]</div>
+
+        <!-- 5 FLOATING ORBITAL TOPIC BUBBLES -->
+        <nav class="topic-rail" aria-label="Explore profile topics">
+          <button class="topic-nav-arrow" id="topicPrev" type="button" aria-label="Scroll topics left" aria-controls="topicTrack" disabled>‹</button>
+          <div class="topic-controls" id="topicTrack" aria-label="Profile topics">
+<button class="topic-bubble bubble-1" data-topic="welcome" type="button" aria-label="About Me" title="About Me"><span class="bubble-dot" aria-hidden="true"></span><span class="topic-full-label">About Me</span><span class="topic-short-label" aria-hidden="true">About Me</span><span class="bubble-code">.me</span></button>
+<button class="topic-bubble bubble-2" data-topic="avionics" type="button" aria-label="Drone &amp; Avionics" title="Drone &amp; Avionics"><span class="bubble-dot" aria-hidden="true"></span><span class="topic-full-label">Drone &amp; Avionics</span><span class="topic-short-label" aria-hidden="true">Drone &amp; RF</span><span class="bubble-code">.rf</span></button>
+<button class="topic-bubble bubble-3" data-topic="embedded" type="button" aria-label="Electrical Engineering" title="Electrical Engineering"><span class="bubble-dot" aria-hidden="true"></span><span class="topic-full-label">Electrical Engineering</span><span class="topic-short-label" aria-hidden="true">Electrical</span><span class="bubble-code">.ee</span></button>
+<button class="topic-bubble bubble-4" data-topic="research" type="button" aria-label="Research &amp; Publishing" title="Research &amp; Publishing"><span class="bubble-dot" aria-hidden="true"></span><span class="topic-full-label">Research &amp; Publishing</span><span class="topic-short-label" aria-hidden="true">Research</span><span class="bubble-code">.md</span></button>
+<button class="topic-bubble bubble-5" data-topic="web" type="button" aria-label="Web &amp; Software" title="Web &amp; Software"><span class="bubble-dot" aria-hidden="true"></span><span class="topic-full-label">Web &amp; Software</span><span class="topic-short-label" aria-hidden="true">Web &amp; Software</span><span class="bubble-code">.js</span></button>
+<button class="topic-bubble bubble-6" data-topic="beyond" type="button" aria-label="Beyond Boundaries" title="Beyond Boundaries"><span class="bubble-dot" aria-hidden="true"></span><span class="topic-full-label">Beyond Boundaries</span><span class="topic-short-label" aria-hidden="true">Beyond Boundaries</span><span class="bubble-code">.life</span></button>
+</div>
+          <button class="topic-nav-arrow" id="topicNext" type="button" aria-label="Scroll topics right" aria-controls="topicTrack">›</button>
+        </nav>
+        <!-- ==================================================================
+             EXTERNAL SVG CARTOON BUILDER / ANIMATOR AT WORKSTATION
+             ================================================================== -->
+        <div id="avatarMount" class="avatar-svg-wrap" data-svg-src="../assets/images/authors/LuxrajKayal-avatar.svg" role="status" style="display:grid;place-items:center">Loading avatar…</div>
+
+      </div>
+    </section>
+
+    <!-- RIGHT STAGE: TECHNICAL MONITOR / CRT TERMINAL CONSOLE -->
+    <section class="monitor-stage" aria-label="Technical Profile Monitor Output">
+      <div id="crtBezel" class="crt-bezel">
+        <!-- Window Top Bar -->
+        <div class="terminal-topbar">
+          <div class="win-dots" aria-hidden="true">
+            <span class="win-dot red"></span>
+            <span class="win-dot amber"></span>
+            <span class="win-dot crimson"></span>
+          </div>
+          <div id="terminalWindowTitle" class="terminal-title">luxraj@luxraj-blog:~/profile/about_me.sh</div>
+          <div class="terminal-actions">
+            <button id="replayBtn" class="term-btn" type="button" title="Replay typing animation">Replay</button>
+            <button id="skipBtn" class="term-btn" type="button" title="Complete text immediately">Skip</button>
+          </div>
+        </div>
+
+        <!-- Live Typing Progress Bar -->
+        <div class="progress-track" aria-hidden="true">
+          <div id="typingProgressFill" class="progress-fill"></div>
+        </div>
+
+        <!-- Screen Output Content -->
+        <div class="crt-screen" tabindex="0" aria-label="Profile output, scroll for details">
+          <div class="cmd-line">
+            <span class="cmd-prompt">luxraj@luxraj-blog:~$</span>
+            <span id="cmdCommandText">./inspect_author.sh --mode=interactive</span>
+          </div>
+
+          <div id="topicHeaderCard" class="topic-header-card">
+            <span id="topicKicker" class="topic-kicker">01 // ABOUT ME</span>
+            <h2 id="topicHeading" class="topic-heading">Hello, I'm Luxraj Kayal (Subrata)</h2>
+          </div>
+
+          <!-- Typewriter Streaming Box -->
+          <div class="typewriter-box" aria-live="polite"><span id="typedOutputText"></span><span class="block-cursor" aria-hidden="true"></span></div>
+
+          <!-- Structured Tags & Featured Builds (Reveals smoothly as typing completes) -->
+          <div id="structuredDetails" class="structured-details">
+            <div>
+              <div class="detail-label">Expertise &amp; Interests</div>
+              <div id="metaTagsRow" class="tag-row"></div>
+            </div>
+
+            <div>
+              <div class="detail-label">Highlights</div>
+              <div id="buildsGrid" class="builds-grid"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terminal Footer -->
+        <div class="terminal-footer">
+          <span id="footerStateLabel">STATUS: STANDBY</span>
+          <span>UTF-8 &bull; ZERO-DEPENDENCY CRT</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* ==========================================================================
+       AUTHOR PROFILE TOPICS DATA
+       ========================================================================== */
+    const TOPICS = {
+  "welcome": {
+    "slug": "about_me.sh",
+    "cmd": "./load_profile.sh --domain=welcome",
+    "kicker": "01 // ABOUT ME",
+    "title": "Hello, I'm Luxraj Kayal (Subrata)",
+    "accent": "#EA580C",
+    "summary": "Hello, I'm Luxraj Kayal (Subrata).\n\nAn electrical engineer by education, an electrical and UAV engineer by professional experience, and a self-taught programmer by passion.\n\nMy professional journey spans the electrical switchgear industry and the agricultural and defence drone manufacturing sector. I am also currently pursuing a degree in Computer Science through a US-based online university, expanding my knowledge across engineering and computing.\n\nLuxraj Blog is the culmination of the knowledge, practical experience and curiosity I have accumulated over the years. Through this platform, I aim to make complex subjects more accessible, engaging and intuitive.\n\nTo learn more about my journey and the vision behind this platform, explore the About page of Luxraj Blog or visit my LinkedIn profile.",
+    "tags": [
+      "Electrical Engineering",
+      "UAV Engineering",
+      "Computer Science",
+      "Programming"
+    ],
+    "builds": [
+      {
+        "title": "Luxraj Blog",
+        "desc": "A platform for accessible, engaging and intuitive technical knowledge."
+      },
+      {
+        "title": "LinkedIn Profile",
+        "desc": "Detailed professional and academic background."
+      }
+    ]
+  },
+  "avionics": {
+    "slug": "drone_avionics_rf.sh",
+    "cmd": "./load_profile.sh --domain=avionics",
+    "kicker": "02 // DRONE & AVIONICS",
+    "title": "Unmanned Aerial Systems",
+    "accent": "#DC2626",
+    "summary": "My professional experience in unmanned aerial vehicles spans agricultural, defence and logistics drone platforms, with a particular focus on avionics, hardware integration, RF communication and system diagnostics.\n\nI have hands-on experience in flight controller configuration, firmware management, sensor integration, calibration, propulsion systems, telemetry and power distribution. My work also involves troubleshooting complex hardware and software interactions, analysing flight logs, investigating system failures and identifying their root causes.\n\nBeyond individual components, I approach UAVs as integrated engineering systems, where electronics, communication, control algorithms and mechanical structures must work together reliably.\n\nThrough Luxraj Blog, I aim to share this practical knowledge and explain the engineering principles behind unmanned aerial systems through technical articles, interactive illustrations and visual demonstrations.",
+    "tags": [
+      "UAV Avionics",
+      "Hardware Integration",
+      "RF Communication",
+      "ArduPilot",
+      "PX4",
+      "Mission Planner",
+      "QGroundControl",
+      "Flight Log Analysis",
+      "Radar & Sensors",
+      "Telemetry Systems",
+      "Power Distribution",
+      "System Diagnostics",
+      "Crash Investigation",
+      "UAV Maintenance"
+    ],
+    "builds": [
+      {
+        "title": "Systems Integration",
+        "desc": "Flight controllers, sensors, propulsion, telemetry and electrical power systems."
+      },
+      {
+        "title": "Diagnostics",
+        "desc": "Flight log analysis, fault investigation and root-cause identification."
+      }
+    ]
+  },
+  "embedded": {
+    "slug": "electrical_engineering.sh",
+    "cmd": "./load_profile.sh --domain=embedded",
+    "kicker": "03 // ELECTRICAL ENGINEERING",
+    "title": "Electrical Systems & Power Engineering",
+    "accent": "#881337",
+    "summary": "My foundation in electrical engineering encompasses circuit and network theory, electrical machines, power electronics, power transmission and distribution, renewable energy systems, switchgear and protection.\n\nBeyond theoretical studies, I have explored the integration of electrical engineering with electronics and computer programming. During my academic journey, I independently developed an ESP32-based remote-control system, combining embedded C programming with an integrated HTML-based web interface that enabled device operation over an IP network. I also participated in the development of an automatic power factor correction system.\n\nMy industrial experience includes electrical switchgear manufacturing, switching relays and colour light signalling (CLS) panels used in railway applications.\n\nMy subsequent experience in UAV engineering further extended my practical understanding of DC power systems, approximately 50 V battery systems, brushless DC motors, electronic speed controllers and electrical power distribution.\n\nI approach electrical engineering as an interconnected discipline, combining fundamental principles with modern electronics, computing and automation to solve practical engineering problems.",
+    "tags": [
+      "Electrical Circuit & Network",
+      "Electrical Machines",
+      "Power Electronics",
+      "Switchgear & Protection",
+      "Transmission & Distribution",
+      "Renewable Energy",
+      "Electrical Measurements",
+      "Power Factor Correction",
+      "Industrial Control",
+      "Switching Relays",
+      "Railway Signalling",
+      "DC Power Systems",
+      "BLDC Motors",
+      "ESP32 & Embedded C",
+      "Electrical Automation"
+    ],
+    "builds": [
+      {
+        "title": "ESP32 Remote-Control System",
+        "desc": "Independently developed embedded C firmware and an integrated HTML interface for remote operation over an IP network."
+      },
+      {
+        "title": "Automatic Power Factor Correction",
+        "desc": "Academic team project applying electrical power engineering principles."
+      }
+    ]
+  },
+  "research": {
+    "slug": "multilingual_research.sh",
+    "cmd": "./load_profile.sh --domain=research",
+    "kicker": "04 // RESEARCH & PUBLISHING",
+    "title": "Knowledge Beyond Language",
+    "accent": "#EF4444",
+    "summary": "I believe knowledge should not be restricted by language, geographical boundaries or the complexity of a subject.\n\nMy approach to technical research involves exploring multiple sources, examining fundamental principles, cross-verifying information and transforming complex concepts into accessible explanations.\n\nRather than relying solely on conventional text-based articles, I aim to incorporate interactive simulations, animated illustrations, mathematical visualizations and practical demonstrations wherever they improve understanding.\n\nThrough Luxraj Blog, I am building a multilingual publishing platform that aims to deliver technical knowledge in English, Spanish and Arabic. The objective is not merely to translate words, but to preserve technical accuracy, context and clarity across languages.\n\nMy ambition is to bridge the gap between theoretical knowledge and practical understanding, making learning more intuitive, engaging and accessible to a global audience.",
+    "tags": [
+      "Technical Research",
+      "Source Verification",
+      "Technical Writing",
+      "Multilingual Publishing",
+      "Information Synthesis",
+      "Interactive Learning",
+      "Scientific Visualization",
+      "Technical Illustration",
+      "Knowledge Accessibility"
+    ],
+    "builds": [
+      {
+        "title": "Multilingual Publishing",
+        "desc": "English, Spanish and Arabic editions, with an emphasis on technical accuracy and context."
+      },
+      {
+        "title": "Interactive Learning",
+        "desc": "Simulations, illustrations and visual explanations wherever they improve understanding."
+      }
+    ]
+  },
+  "web": {
+    "slug": "web_software.sh",
+    "cmd": "./load_profile.sh --domain=web",
+    "kicker": "05 // WEB & SOFTWARE DEVELOPMENT",
+    "title": "From Ideas to Functional Systems",
+    "accent": "#EA580C",
+    "summary": "As a self-taught programmer, my journey into software development began with curiosity and the desire to transform ideas into functional systems.\n\nMy interests span web development, application architecture, database management, automation and the integration of software with physical engineering systems.\n\nI conceptualized and developed Luxraj Blog as an independent publishing platform, supported by Luxraj CMS, a custom content management system designed to centralize website administration, editorial workflows, source control and application management.\n\nMy development philosophy emphasizes simplicity, modularity, maintainability, performance and control over the underlying architecture. I also embrace AI-assisted development as a means of accelerating experimentation, problem-solving and implementation.\n\nFor me, programming is not limited to writing code. It is a tool for translating ideas into practical solutions and connecting different engineering disciplines.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "C Programming",
+      "Web Architecture",
+      "Database Management",
+      "API Integration",
+      "Git & Source Control",
+      "CMS Development",
+      "Static Websites",
+      "Automation",
+      "AI-Assisted Development",
+      "Responsive Design",
+      "Software Architecture"
+    ],
+    "builds": [
+      {
+        "title": "Luxraj Blog",
+        "desc": "Independent technical publishing platform."
+      },
+      {
+        "title": "Luxraj CMS",
+        "desc": "Custom website administration, editorial workflow, source control and application management system."
+      }
+    ]
+  },
+  "beyond": {
+    "slug": "beyond_boundaries.sh",
+    "cmd": "./load_profile.sh --domain=beyond",
+    "kicker": "06 // HOBBIES & PERSONAL PHILOSOPHY",
+    "title": "Curiosity Without Boundaries",
+    "accent": "#D97706",
+    "summary": "My curiosity extends far beyond engineering and programming. I enjoy painting, digital art, creative experimentation and tinkering with practical projects.\n\nI have never believed that a person's capabilities should be confined to a particular profession or predefined role. I enjoy stepping outside my comfort zone, learning unfamiliar skills and challenging conventional boundaries.\n\nFrom working alongside construction workers during the foundation of my home to undertaking household electrical maintenance, plumbing and wall painting, I find satisfaction in understanding how things work and getting involved personally.\n\nI am not afraid of making mistakes, because experimentation and failure are often essential parts of learning. When faced with an unfamiliar challenge, my instinct is to understand it, attempt it and improve through experience rather than simply give up.\n\nFor me, learning has no fixed boundaries, creativity has no designated profession, and every practical experience offers an opportunity to grow.",
+    "tags": [
+      "Painting",
+      "Digital Art",
+      "Creative Experimentation",
+      "DIY Projects",
+      "Tinkering",
+      "Practical Craftsmanship",
+      "Independent Learning",
+      "Problem Solving",
+      "Perseverance",
+      "Multidisciplinary Thinking"
+    ],
+    "builds": [
+      {
+        "title": "Creative Pursuits",
+        "desc": "Painting, digital art and practical experimentation."
+      },
+      {
+        "title": "Hands-On Learning",
+        "desc": "Construction, household maintenance and practical craftsmanship."
+      }
+    ]
+  }
+};
+
+    // Load the shared SVG into this document so existing CSS and animation IDs remain accessible.
+    async function initializeAvatarProfile() {
+      const mount = document.getElementById('avatarMount');
+      const response = await fetch(mount.dataset.svgSrc);
+      if (!response.ok) throw new Error('Avatar request failed: ' + response.status);
+      const svgDocument = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
+      const svg = svgDocument.documentElement;
+      if (svg.localName !== 'svg' || svg.namespaceURI !== 'http://www.w3.org/2000/svg' || svg.id !== 'avatarSvg' || svgDocument.querySelector('parsererror')) {
+        throw new Error('Invalid avatar SVG');
+      }
+      mount.replaceWith(document.importNode(svg, true));
+
+    /* ==========================================================================
+       DOM REFERENCES & APPLICATION STATE
+       ========================================================================== */
+    const orbitArena = document.getElementById("orbitArena");
+    const execBadge = document.getElementById("execBadge");
+    const globalStatusPill = document.getElementById("globalStatusPill");
+    const globalStatusText = document.getElementById("globalStatusText");
+    const topicBubbles = document.querySelectorAll(".topic-bubble");
+
+    // Eye tracking SVG nodes
+    const leftPupilGroup = document.getElementById("leftPupilGroup");
+    const rightPupilGroup = document.getElementById("rightPupilGroup");
+    const leftEyelid = document.getElementById("leftEyelid");
+    const rightEyelid = document.getElementById("rightEyelid");
+    const avatarSvg = document.getElementById("avatarSvg");
+    const leftArmGroup = document.getElementById("leftArmGroup");
+    const rightArmGroup = document.getElementById("rightArmGroup");
+    const leftReachSleeve = document.getElementById("leftReachSleeve");
+    const leftReachSeam = document.getElementById("leftReachSeam");
+    const leftReachHand = document.getElementById("leftReachHand");
+    const coffeeCupGroup = document.getElementById("coffeeCupGroup");
+    const steamGroup = document.getElementById("steamGroup");
+    const codeBurstGroup = document.getElementById("codeBurstGroup");
+    const equationThoughtGroup = document.getElementById("equationThoughtGroup");
+
+    // Monitor DOM nodes
+    const crtBezel = document.getElementById("crtBezel");
+    const terminalWindowTitle = document.getElementById("terminalWindowTitle");
+    const typingProgressFill = document.getElementById("typingProgressFill");
+    const cmdCommandText = document.getElementById("cmdCommandText");
+    const topicHeaderCard = document.getElementById("topicHeaderCard");
+    const topicKicker = document.getElementById("topicKicker");
+    const topicHeading = document.getElementById("topicHeading");
+    const typedOutputText = document.getElementById("typedOutputText");
+    const structuredDetails = document.getElementById("structuredDetails");
+    const metaTagsRow = document.getElementById("metaTagsRow");
+    const buildsGrid = document.getElementById("buildsGrid");
+    const footerStateLabel = document.getElementById("footerStateLabel");
+    const replayBtn = document.getElementById("replayBtn");
+    const skipBtn = document.getElementById("skipBtn");
+
+    const state = {
+      currentTopicKey: "welcome",
+      isTyping: false,
+      typingTimer: null,
+      fullText: "",
+      charIndex: 0
+    };
+
+    /* ==========================================================================
+       1. SMOOTH CURSOR-TRACKING EYES (CLAMPED VECTOR MATH + LERP)
+       ========================================================================== */
+    const eyeState = {
+      targetClientX: window.innerWidth * 0.5,
+      targetClientY: window.innerHeight * 0.35,
+      leftCurrX: 0,
+      leftCurrY: 0,
+      rightCurrX: 0,
+      rightCurrY: 0
+    };
+
+    // Update target coordinates from mouse or touch
+    function updatePointerTarget(clientX, clientY) {
+      eyeState.targetClientX = clientX;
+      eyeState.targetClientY = clientY;
+    }
+
+    window.addEventListener("mousemove", (e) => {
+      updatePointerTarget(e.clientX, e.clientY);
+    }, { passive: true });
+
+    window.addEventListener("touchmove", (e) => {
+      if (e.touches && e.touches.length > 0) {
+        updatePointerTarget(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    window.addEventListener("touchstart", (e) => {
+      if (e.touches && e.touches.length > 0) {
+        updatePointerTarget(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    // Lock eyes onto hovered topic bubble
+    topicBubbles.forEach(bubble => {
+      bubble.addEventListener("mouseenter", () => {
+        const rect = bubble.getBoundingClientRect();
+        updatePointerTarget(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      });
+    });
+
+    function computeClampedEyeOffset(socketEl, maxRx, maxRy) {
+      const rect = socketEl.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      const dx = (droneGaze ? droneGaze.x : eyeState.targetClientX) - centerX;
+      const dy = (droneGaze ? droneGaze.y : eyeState.targetClientY) - centerY;
+      const angle = Math.atan2(dy, dx);
+      const distance = Math.hypot(dx, dy);
+
+      // Smoothly ramp travel up to max sclera bounds over 140px
+      const intensity = Math.min(distance / 140, 1);
+      return {
+        x: Math.cos(angle) * maxRx * intensity,
+        y: Math.sin(angle) * maxRy * intensity
+      };
+    }
+
+    function animateEyesLoop() {
+      const leftTarget = computeClampedEyeOffset(document.getElementById("leftEyeSocket"), 13, 7);
+      const rightTarget = computeClampedEyeOffset(document.getElementById("rightEyeSocket"), 13, 7);
+
+      // Smooth spring-like interpolation (0.16 factor)
+      eyeState.leftCurrX += (leftTarget.x - eyeState.leftCurrX) * 0.16;
+      eyeState.leftCurrY += (leftTarget.y - eyeState.leftCurrY) * 0.16;
+      eyeState.rightCurrX += (rightTarget.x - eyeState.rightCurrX) * 0.16;
+      eyeState.rightCurrY += (rightTarget.y - eyeState.rightCurrY) * 0.16;
+
+      leftPupilGroup.setAttribute(
+        "transform",
+        `translate(${eyeState.leftCurrX.toFixed(2)}, ${eyeState.leftCurrY.toFixed(2)})`
+      );
+      rightPupilGroup.setAttribute(
+        "transform",
+        `translate(${eyeState.rightCurrX.toFixed(2)}, ${eyeState.rightCurrY.toFixed(2)})`
+      );
+
+      requestAnimationFrame(animateEyesLoop);
+    }
+
+    // Natural periodic eyelid blink every ~3.5–5.5 seconds
+    function scheduleNextBlink() {
+      const delay = 3200 + Math.random() * 2600;
+      setTimeout(() => {
+        leftEyelid.classList.add("blink");
+        rightEyelid.classList.add("blink");
+        setTimeout(() => {
+          leftEyelid.classList.remove("blink");
+          rightEyelid.classList.remove("blink");
+          scheduleNextBlink();
+        }, 130);
+      }, delay);
+    }
+
+    /* ==========================================================================
+       2. AVATAR TYPING STATE & MONITOR STREAMING ENGINE
+       ========================================================================== */
+    function setAvatarTypingState(isTyping, slug = "") {
+      state.isTyping = isTyping;
+      orbitArena.classList.toggle("is-typing", isTyping);
+      globalStatusPill.classList.toggle("typing", isTyping);
+      crtBezel.classList.toggle("active-glow", isTyping);
+
+      if (isTyping) {
+        execBadge.textContent = `[EXEC: ${slug}]`;
+        globalStatusText.textContent = "TYPING SIGNAL...";
+        footerStateLabel.textContent = "STATUS: STREAMING OUTPUT";
+      } else {
+        globalStatusText.textContent = "IDLE / TRACKING CURSOR";
+        footerStateLabel.textContent = "STATUS: READY";
+      }
+    }
+
+    function renderStructuredMetadata(topic) {
+      metaTagsRow.innerHTML = "";
+      topic.tags.forEach(tag => {
+        const span = document.createElement("span");
+        span.className = "meta-tag";
+        span.textContent = tag;
+        metaTagsRow.appendChild(span);
+      });
+
+      buildsGrid.innerHTML = "";
+      topic.builds.forEach(build => {
+        const card = document.createElement("div");
+        card.className = "build-item";
+        card.innerHTML = `
+          <div class="build-title">${build.title}</div>
+          <div class="build-desc">${build.desc}</div>
+        `;
+        buildsGrid.appendChild(card);
+      });
+    }
+
+    function finishTyping() {
+      if (state.typingTimer) {
+        clearInterval(state.typingTimer);
+        state.typingTimer = null;
+      }
+      state.charIndex = state.fullText.length;
+      typedOutputText.textContent = state.fullText;
+      typingProgressFill.style.transform = "scaleX(1)";
+      structuredDetails.classList.add("revealed");
+      orbitArena.classList.remove("web-scene");
+      setAvatarTypingState(false);
+    }
+
+
+    /* Drone interaction. The hand is articulated with SVG path coordinates;
+       all dimensions are in the original 440 x 380 coordinate system. */
+    const drone = document.getElementById('droneGroup');
+    const reachSleeve = document.getElementById('reachSleeve');
+    const reachSeam = document.getElementById('reachSeam');
+    const reachHand = document.getElementById('reachHand');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let droneGaze = null, droneFrame = 0, droneActive = false;
+    const rest = {x:348,y:316};
+    const handRest = {x:262,y:309};
+    const mix = (a,b,t) => a+(b-a)*t;
+    const ease = t => { t=Math.max(0,Math.min(1,t)); return t*t*(3-2*t); };
+    const pointMix = (a,b,t) => ({x:mix(a.x,b.x,t),y:mix(a.y,b.y,t)});
+    function setDrone(p,angle=0) {
+      drone.setAttribute('transform', `translate(${p.x-rest.x} ${p.y-rest.y}) rotate(${angle} 348 316)`);
+      const matrix=drone.getScreenCTM();
+      if(matrix) droneGaze=new DOMPoint(348,316).matrixTransform(matrix);
+    }
+    function setReach(p,amount) {
+      // The character group is translated 11 units below the original pose.
+      const dx=p.x-262, dy=p.y-309;
+      const elbowX=mix(306,320,amount), elbowY=mix(294,270,amount);
+      const endX=p.x+mix(6,-5,amount), endY=p.y-1;
+      const d=`M 292 258 Q ${elbowX} ${elbowY} ${endX} ${endY}`;
+      reachSleeve.setAttribute('d',d); reachSeam.setAttribute('d',d);
+      reachHand.setAttribute('cx',p.x); reachHand.setAttribute('cy',p.y);
+      reachHand.setAttribute('rx',mix(13,9,amount));
+      reachHand.setAttribute('ry',mix(8,7,amount));
+      reachHand.setAttribute('transform',`rotate(${mix(0,-28,amount)} ${p.x} ${p.y})`);
+    }
+    function resetDroneScene() {
+      cancelAnimationFrame(droneFrame); droneActive=false; droneGaze=null;
+      orbitArena.classList.remove('drone-scene','drone-flying');
+      drone.removeAttribute('transform');
+      const original='M 292 258 Q 306 294 268 308';
+      reachSleeve.setAttribute('d',original); reachSeam.setAttribute('d',original);
+      reachHand.setAttribute('cx',262);reachHand.setAttribute('cy',309);
+      reachHand.setAttribute('rx',13);reachHand.setAttribute('ry',8);reachHand.removeAttribute('transform');
+    }
+    function startDroneScene(onFinish) {
+      resetAllScenes();
+      if(reducedMotion.matches) {onFinish();return;}
+      droneActive=true;
+      orbitArena.classList.add('drone-scene','drone-flying');
+      const lift={x:352,y:235}, catchPoint={x:342,y:226};
+      const hoverEnd={x:360,y:215};
+      // Bounded meandering hover: deliberately irregular but repeatable.
+      function wander(u) {return {x:mix(lift.x,hoverEnd.x,ease(u))+Math.sin(u*Math.PI*5)*14*Math.sin(Math.PI*u),y:mix(lift.y,hoverEnd.y,ease(u))+Math.sin(u*Math.PI*7)*9*Math.sin(Math.PI*u)};}
+      const handFor=p=>({x:p.x,y:p.y+6-11});
+      let start=null;
+      function tick(now) {
+        if(!droneActive)return;
+        if(start===null)start=now;
+        const t=(now-start)/1000; let p=rest, hand=handRest, reach=0, tilt=0;
+        if(t<.95) {p=pointMix(rest,lift,ease(t/.95));globalStatusText.textContent='DRONE // TAKEOFF';}
+        else if(t<2.65) {const u=(t-.95)/1.7;p=wander(u);tilt=Math.sin(u*Math.PI*5)*9*Math.sin(Math.PI*u);globalStatusText.textContent='DRONE // WANDERING';}
+        else if(t<3.45) {const u=ease((t-2.65)/.8);p=pointMix(hoverEnd,catchPoint,u);reach=u;hand=pointMix(handRest,handFor(catchPoint),u);globalStatusText.textContent='DRONE // INTERCEPT';}
+        else if(t<3.75) {p=catchPoint;reach=1;hand=handFor(p);orbitArena.classList.remove('drone-flying');globalStatusText.textContent='DRONE // CAUGHT';}
+        else if(t<4.95) {const u=ease((t-3.75)/1.2);p=pointMix(catchPoint,rest,u);reach=1;hand=handFor(p);globalStatusText.textContent='DRONE // RETURN TO DESK';}
+        else if(t<5.55) {p=rest;reach=1-ease((t-4.95)/.6);hand=pointMix(handRest,handFor(rest),reach);globalStatusText.textContent='DRONE // LANDED';}
+        else {resetDroneScene();onFinish();return;}
+        setDrone(p,tilt);
+        if(reach>0)setReach(hand,reach);
+        droneFrame=requestAnimationFrame(tick);
+      }
+      droneFrame=requestAnimationFrame(tick);
+    }
+
+
+    let sceneTimer = null;
+    let sceneFrame = 0;
+    let activeScene = null;
+
+    function clearSceneTimer() {
+      if (sceneTimer) {
+        clearTimeout(sceneTimer);
+        sceneTimer = null;
+      }
+    }
+
+    function clearSceneFrame() {
+      if (sceneFrame) {
+        cancelAnimationFrame(sceneFrame);
+        sceneFrame = 0;
+      }
+    }
+
+    function clearTopicSceneClasses() {
+      orbitArena.classList.remove('web-scene', 'research-scene', 'embedded-scene');
+    }
+
+    function resetAuxScenes() {
+      clearSceneTimer();
+      clearSceneFrame();
+      clearTopicSceneClasses();
+      activeScene = null;
+      if (coffeeCupGroup) coffeeCupGroup.removeAttribute('transform');
+      if (leftArmGroup) leftArmGroup.removeAttribute('transform');
+      if (leftReachSleeve) leftReachSleeve.setAttribute('d', 'M 148 258 Q 134 294 172 308');
+      if (leftReachSeam) leftReachSeam.setAttribute('d', 'M 148 258 Q 134 294 172 308');
+      if (leftReachHand) {
+        leftReachHand.setAttribute('cx', 178);
+        leftReachHand.setAttribute('cy', 309);
+        leftReachHand.setAttribute('rx', 13);
+        leftReachHand.setAttribute('ry', 8);
+        leftReachHand.removeAttribute('transform');
+      }
+      if (steamGroup) steamGroup.style.opacity = '1';
+      droneGaze = null;
+    }
+
+    function resetAllScenes() {
+      resetDroneScene();
+      resetAuxScenes();
+    }
+
+    function setSceneGazeSvgPoint(x, y) {
+      const matrix = avatarSvg.getScreenCTM();
+      if (!matrix) return;
+      droneGaze = new DOMPoint(x, y).matrixTransform(matrix);
+    }
+
+    function startResearchScene(onFinish) {
+      resetAuxScenes();
+      if (reducedMotion.matches) { onFinish(); return; }
+      activeScene = 'research';
+      orbitArena.classList.add('research-scene');
+      // All prop positions are in root SVG coordinates. The arm is nested in
+      // avatarCharacterGroup (translate(0 11)), so convert its target to local space.
+      const armRest = {x:178,y:320};
+      const gripPoint = {x:104,y:312};
+      const rim = {x:99,y:302};
+      const lip = {x:221,y:204};
+      const sipAngle = -13;
+      const radians = sipAngle * Math.PI / 180;
+      const dx = rim.x-gripPoint.x, dy = rim.y-gripPoint.y;
+      const sipPoint = {x:lip.x-(dx*Math.cos(radians)-dy*Math.sin(radians)),
+                        y:lip.y-(dx*Math.sin(radians)+dy*Math.cos(radians))};
+      const cupGripPivot = gripPoint;
+      let start = null;
+      function setLeftReach(world, amount, wristAngle=0) {
+        const p = {x:world.x,y:world.y-11};
+        const elbowX = mix(134, Math.min(145,p.x-15), amount);
+        const elbowY = mix(294, Math.min(299,p.y+43), amount);
+        const endX = p.x + mix(-6,-2,amount), endY = p.y + mix(-1,4,amount);
+        const d = `M 148 258 Q ${elbowX.toFixed(2)} ${elbowY.toFixed(2)} ${endX.toFixed(2)} ${endY.toFixed(2)}`;
+        leftReachSleeve.setAttribute('d',d); leftReachSeam.setAttribute('d',d);
+        leftReachHand.setAttribute('cx',p.x.toFixed(2)); leftReachHand.setAttribute('cy',p.y.toFixed(2));
+        leftReachHand.setAttribute('rx',mix(13,9.5,amount).toFixed(2));
+        leftReachHand.setAttribute('ry',mix(8,6.8,amount).toFixed(2));
+        leftReachHand.setAttribute('transform',`rotate(${wristAngle.toFixed(2)} ${p.x.toFixed(2)} ${p.y.toFixed(2)})`);
+      }
+      function setCupAt(point, angle, steamOpacity) {
+        coffeeCupGroup.setAttribute('transform',`translate(${(point.x-cupGripPivot.x).toFixed(3)} ${(point.y-cupGripPivot.y).toFixed(3)}) rotate(${angle.toFixed(3)} ${cupGripPivot.x} ${cupGripPivot.y})`);
+        steamGroup.style.opacity=String(steamOpacity);
+      }
+      function tick(now) {
+        if(activeScene!=='research')return;
+        if(start===null)start=now;
+        const t=(now-start)/1000;
+        let p=armRest, amount=0, angle=0;
+        if(t<.85){
+          amount=ease(t/.85); p=pointMix(armRest,gripPoint,amount);angle=-10*amount;
+          setSceneGazeSvgPoint(89,307);globalStatusText.textContent='RESEARCH // REACHING FOR COFFEE';
+        }else if(t<1.95){
+          const u=ease((t-.85)/1.1);p=pointMix(gripPoint,sipPoint,u);amount=1;angle=mix(-10,-23,u);
+          setCupAt(p,sipAngle*u,1-.94*u);setSceneGazeSvgPoint(p.x-12,p.y-10);
+          globalStatusText.textContent='RESEARCH // LIFTING CUP';
+        }else if(t<2.65){
+          p=sipPoint;amount=1;angle=-23;setCupAt(p,sipAngle,.06);
+          setSceneGazeSvgPoint(lip.x,lip.y);globalStatusText.textContent='RESEARCH // TAKING A SIP';
+        }else if(t<3.8){
+          const u=ease((t-2.65)/1.15);p=pointMix(sipPoint,gripPoint,u);amount=1;angle=mix(-23,-10,u);
+          setCupAt(p,sipAngle*(1-u),.06+.94*u);setSceneGazeSvgPoint(p.x-12,p.y-10);
+          globalStatusText.textContent='RESEARCH // RETURNING CUP';
+        }else if(t<4.4){
+          const u=ease((t-3.8)/.6);p=pointMix(gripPoint,armRest,u);amount=1-u;angle=-10*amount;
+          coffeeCupGroup.removeAttribute('transform');steamGroup.style.opacity='1';
+          setSceneGazeSvgPoint(165,311);globalStatusText.textContent='RESEARCH // RESUMING WORK';
+        }else{resetAuxScenes();onFinish();return;}
+        setLeftReach(p,amount,angle);sceneFrame=requestAnimationFrame(tick);
+      }
+      sceneFrame=requestAnimationFrame(tick);
+    }
+
+    function startEmbeddedThoughtScene(onFinish) {
+      resetAuxScenes();
+      if (reducedMotion.matches) { onFinish(); return; }
+      activeScene = 'embedded';
+      orbitArena.classList.add('embedded-scene');
+      let start = null;
+      function tick(now) {
+        if (activeScene !== 'embedded') return;
+        if (start === null) start = now;
+        const t = (now - start) / 1000;
+        if (t < 0.95) {
+          setSceneGazeSvgPoint(170, 112);
+          globalStatusText.textContent = 'ELECTRICAL // OHM\'S LAW';
+        } else if (t < 1.85) {
+          setSceneGazeSvgPoint(289, 112);
+          globalStatusText.textContent = 'ELECTRICAL // POWER DISSIPATION';
+        } else if (t < 2.55) {
+          setSceneGazeSvgPoint(175, 154);
+          globalStatusText.textContent = 'ELECTRICAL // AC WAVEFORM';
+        } else if (t < 3.2) {
+          setSceneGazeSvgPoint(290, 154);
+          globalStatusText.textContent = 'ELECTRICAL // CIRCUIT THINKING';
+        } else {
+          resetAuxScenes();
+          onFinish();
+          return;
+        }
+        sceneFrame = requestAnimationFrame(tick);
+      }
+      sceneFrame = requestAnimationFrame(tick);
+    }
+
+    function loadTopic(topicKey, instant = false, afterScene = false) {
+      const topic = TOPICS[topicKey];
+      if (!topic) return;
+      resetAllScenes();
+
+      if (state.typingTimer) {
+        clearInterval(state.typingTimer);
+        state.typingTimer = null;
+      }
+
+      state.currentTopicKey = topicKey;
+      document.body.classList.toggle('topic-selected', topicKey !== 'welcome');
+      const monitorScroll = document.querySelector('.crt-screen');
+      if (!afterScene) monitorScroll.scrollTop = 0;
+      state.fullText = topic.summary;
+      state.charIndex = 0;
+
+      // Update active bubble highlight
+      topicBubbles.forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.topic === topicKey);
+        btn.setAttribute('aria-pressed', String(btn.dataset.topic === topicKey));
+      });
+      if (!afterScene) revealTopic(Array.from(topicBubbles).find(btn => btn.dataset.topic === topicKey));
+
+      // Populate monitor headers & metadata
+      terminalWindowTitle.textContent = `luxraj@luxraj-blog:~/profile/${topic.slug}`;
+      cmdCommandText.textContent = topic.cmd;
+      topicKicker.textContent = topic.kicker;
+      topicHeading.textContent = topic.title;
+      topicHeaderCard.style.borderLeftColor = topic.accent;
+      renderStructuredMetadata(topic);
+
+      if (instant || reducedMotion.matches) {
+        finishTyping();
+        return;
+      }
+
+      if(topicKey === 'avionics' && !afterScene && !reducedMotion.matches) {
+        setAvatarTypingState(false);
+        typedOutputText.textContent = '';
+        structuredDetails.classList.remove('revealed');
+        typingProgressFill.style.transform = 'scaleX(0)';
+        footerStateLabel.textContent = 'STATUS: DRONE INTERACTION';
+        startDroneScene(() => loadTopic(topicKey, false, true));
+        return;
+      }
+
+      if(topicKey === 'research' && !afterScene && !reducedMotion.matches) {
+        setAvatarTypingState(false);
+        typedOutputText.textContent = '';
+        structuredDetails.classList.remove('revealed');
+        typingProgressFill.style.transform = 'scaleX(0)';
+        footerStateLabel.textContent = 'STATUS: COFFEE INTERACTION';
+        startResearchScene(() => loadTopic(topicKey, false, true));
+        return;
+      }
+
+      if(topicKey === 'embedded' && !afterScene && !reducedMotion.matches) {
+        setAvatarTypingState(false);
+        typedOutputText.textContent = '';
+        structuredDetails.classList.remove('revealed');
+        typingProgressFill.style.transform = 'scaleX(0)';
+        footerStateLabel.textContent = 'STATUS: ELECTRICAL THOUGHTS';
+        startEmbeddedThoughtScene(() => loadTopic(topicKey, false, true));
+        return;
+      }
+
+      if(topicKey === 'web') {
+        orbitArena.classList.add('web-scene');
+      }
+
+      // Engage avatar typing animation & stream text character-by-character
+      typedOutputText.textContent = "";
+      structuredDetails.classList.remove("revealed");
+      typingProgressFill.style.transform = "scaleX(0)";
+      setAvatarTypingState(true, topic.slug);
+
+      // Look down slightly toward the keyboard/monitor while typing
+      const arenaRect = orbitArena.getBoundingClientRect();
+      updatePointerTarget(arenaRect.left + arenaRect.width * 0.5, arenaRect.bottom - 40);
+
+      state.typingTimer = setInterval(() => {
+        // Stream 2 characters per tick at 24ms for crisp, lively mechanical cadence
+        const followOutput = monitorScroll.scrollHeight - monitorScroll.clientHeight - monitorScroll.scrollTop < 24;
+        state.charIndex = Math.min(state.charIndex + 2, state.fullText.length);
+        typedOutputText.textContent = state.fullText.slice(0, state.charIndex);
+        if (followOutput) monitorScroll.scrollTop = monitorScroll.scrollHeight;
+
+        const ratio = state.charIndex / state.fullText.length;
+        typingProgressFill.style.transform = `scaleX(${ratio.toFixed(3)})`;
+
+        if (state.charIndex >= state.fullText.length) {
+          finishTyping();
+        }
+      }, 24);
+    }
+
+    /* ==========================================================================
+       3. EVENT LISTENERS & INITIALIZATION
+       ========================================================================== */
+    topicBubbles.forEach(bubble => {
+      bubble.addEventListener("click", () => {
+        loadTopic(bubble.dataset.topic, false);
+      });
+    });
+
+    replayBtn.addEventListener("click", () => {
+      loadTopic(state.currentTopicKey, false);
+    });
+
+    skipBtn.addEventListener("click", () => {
+      if (droneActive || activeScene) {
+        resetAllScenes();
+        loadTopic(state.currentTopicKey, true);
+      } else if (state.isTyping) {
+        finishTyping();
+      }
+    });
+
+
+    /* Horizontal topic navigation; keep all interactions in the existing controller. */
+    const topicTrack = document.getElementById('topicTrack');
+    const topicPrev = document.getElementById('topicPrev');
+    const topicNext = document.getElementById('topicNext');
+    function updateTopicArrows() {
+      const max = Math.max(0, topicTrack.scrollWidth - topicTrack.clientWidth);
+      topicPrev.disabled = topicTrack.scrollLeft <= 1;
+      topicNext.disabled = topicTrack.scrollLeft >= max - 1;
+    }
+    function topicScrollBehavior() {return reducedMotion.matches ? 'instant' : 'smooth';}
+    function scrollTopics(direction) {
+      topicTrack.scrollBy({left: direction * Math.max(80, topicTrack.clientWidth * .78), behavior: topicScrollBehavior()});
+    }
+    function revealTopic(button) {
+      if (!button) return;
+      const track = topicTrack.getBoundingClientRect(), item = button.getBoundingClientRect();
+      const left = item.left - track.left - 3, right = item.right - track.right + 3;
+      if (left < 0) topicTrack.scrollBy({left,behavior:topicScrollBehavior()});
+      else if (right > 0) topicTrack.scrollBy({left:right,behavior:topicScrollBehavior()});
+    }
+    topicPrev.addEventListener('click',()=>scrollTopics(-1));
+    topicNext.addEventListener('click',()=>scrollTopics(1));
+    topicTrack.addEventListener('scroll',updateTopicArrows,{passive:true});
+    topicTrack.addEventListener('wheel', event => {
+      if(event.ctrlKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+      const max=topicTrack.scrollWidth-topicTrack.clientWidth;
+      const delta=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?topicTrack.clientWidth:1);
+      if((delta>0 && topicTrack.scrollLeft < max-1)||(delta<0 && topicTrack.scrollLeft>1)){
+        event.preventDefault();topicTrack.scrollLeft+=delta;
+      }
+    },{passive:false});
+    topicTrack.addEventListener('keydown', event => {
+      const buttons=Array.from(topicTrack.querySelectorAll('.topic-bubble'));
+      const index=buttons.indexOf(document.activeElement);
+      if(index<0)return;
+      let next=index;
+      if(event.key==='ArrowRight')next=Math.min(buttons.length-1,index+1);
+      else if(event.key==='ArrowLeft')next=Math.max(0,index-1);
+      else if(event.key==='Home')next=0;
+      else if(event.key==='End')next=buttons.length-1;
+      else return;
+      event.preventDefault();buttons[next].focus({preventScroll:true});revealTopic(buttons[next]);
+    });
+    new ResizeObserver(updateTopicArrows).observe(topicTrack);
+    new MutationObserver(updateTopicArrows).observe(topicTrack,{childList:true,subtree:true,characterData:true});
+    updateTopicArrows();
+
+    // Start eye-tracking loop, blink scheduler, and initial welcome terminal state
+    requestAnimationFrame(animateEyesLoop);
+    scheduleNextBlink();
+    loadTopic("welcome", reducedMotion.matches);
+    }
+    initializeAvatarProfile().catch(error => {
+      console.error('Author avatar initialization failed:', error);
+      const mount = document.getElementById('avatarMount');
+      if (mount) mount.textContent = 'Avatar unavailable. Reload to retry.';
+      document.getElementById('typedOutputText').textContent = TOPICS.welcome.summary;
+      document.getElementById('typingProgressFill').style.transform = 'scaleX(1)';
+      document.getElementById('footerStateLabel').textContent = 'STATUS: AVATAR UNAVAILABLE';
+      const retry = document.getElementById('replayBtn');
+      retry.textContent = 'Reload';
+      retry.title = 'Reload avatar';
+      retry.addEventListener('click', () => location.reload());
+      document.getElementById('skipBtn').disabled = true;
+    });
+  </script>
+</body>
+</html>

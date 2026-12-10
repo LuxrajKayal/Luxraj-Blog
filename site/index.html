@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="assets/css/topbar.css">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/hero.css">
+  <link rel="stylesheet" href="assets/css/carousel.css">
   <link rel="stylesheet" href="assets/css/technical-pioneer.css">
   <link rel="stylesheet" href="assets/css/header.css">
   <link rel="stylesheet" href="assets/css/dropdowns.css">
@@ -53,7 +54,34 @@
    <h2 class="technical-pioneer__title" id="technical-pioneer-title">Famous Scientists, Engineers &amp; Inventors Born Today</h2>
    <p class="technical-pioneer__description">Discover famous scientists, engineers and inventors born on this date. Explore a relevant theory, principle or passage from their original work, paired with a related Luxraj article.</p>
   </div>
-  <div class="technical-pioneer__panel" aria-hidden="true"></div>
+  <div class="technical-pioneer__panel" data-technical-pioneer>
+   <div class="technical-pioneer__information">
+    <div class="technical-pioneer__loading" data-pioneer-loading>
+     <p class="technical-pioneer__status" data-pioneer-status role="status">Loading today's pioneer… <a href="pioneers/pioneer-attributions.html">Browse pioneer records</a></p>
+     <button type="button" class="technical-pioneer__retry" data-pioneer-retry hidden aria-label="Retry loading today's pioneer" title="Retry loading today's pioneer"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.7 8a7 7 0 0 1 11.7-2L20 12M4 12l2.6 6a7 7 0 0 0 11.7-2"/></svg></button>
+    </div>
+    <template data-pioneer-article-retry><button type="button" class="technical-pioneer__retry" data-pioneer-retry-articles aria-label="Retry loading related articles" title="Retry loading related articles"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.7 8a7 7 0 0 1 11.7-2L20 12M4 12l2.6 6a7 7 0 0 0 11.7-2"/></svg></button></template>
+    <div class="technical-pioneer__content" data-pioneer-content hidden>
+     <div class="technical-pioneer__identity">
+      <div class="technical-pioneer__portrait-slot" data-pioneer-portrait-slot>
+       <img class="technical-pioneer__portrait" data-pioneer-portrait alt="" width="240" height="240" decoding="async" fetchpriority="low">
+       <span class="technical-pioneer__image-status" data-pioneer-image-status hidden>Portrait unavailable</span>
+      </div>
+      <div class="technical-pioneer__details">
+       <h3 class="technical-pioneer__name" data-pioneer-name></h3>
+       <p class="technical-pioneer__birth">Born: <a data-pioneer-birth></a></p>
+       <p class="technical-pioneer__contribution" data-pioneer-contribution></p>
+      </div>
+     </div>
+     <p class="technical-pioneer__passage"><a data-pioneer-quote></a></p>
+     <a class="technical-pioneer__attribution" data-pioneer-attribution-link href="pioneers/pioneer-attributions.html">Image attribution</a>
+    </div>
+   </div>
+   <section class="technical-pioneer__carousel hero-showcase" data-pioneer-carousel aria-label="Related articles" aria-roledescription="carousel">
+    <div class="hero-showcase__topline"><span class="hero-showcase__eyebrow">RELATED ARTICLES</span><span class="hero-showcase__count" data-hero-count>Loading…</span></div>
+    <div class="hero-showcase__slide" data-hero-slide aria-live="off"><p class="hero-showcase__status">Related articles will appear here.</p></div>
+   </section>
+  </div>
  </section>
 </main>
 

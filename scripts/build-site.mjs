@@ -33,12 +33,18 @@ const STANDALONE_NEWSLETTER_PAGES = new Set([
 const STANDALONE_UNSUBSCRIBE_PAGES = new Set([
   'pages/newsletter/unsubscribe.html'
 ]);
+// Frozen author mockup: publish unchanged until shared-shell integration is approved.
+const PREBUILT_AUTHOR_MOCKUPS = new Set([
+  'authors/@LuxrajKayal.html'
+]);
 
 // The source tree is mirrored into the public site. Keep retired public routes
 // as generated redirects so existing newsletter links continue to work.
 const LEGACY_ROUTE_REDIRECTS = [
   { from: 'unsubscribe.html', to: 'pages/newsletter/unsubscribe.html' }
 ];
+// Prebuilt pioneer records are never read or transformed by normal site assembly.
+const isPrebuiltPioneer = file => /^pioneers\/(?:pioneer-attributions|(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01]))\.html$/.test(file);
 const REQUIRED_MARKER_NAMES = ['TOPBAR', 'MAIN-HEADER', 'FOOTER'];
 const MARKER_NAMES = Object.keys(PARTIALS);
 const markerFor = name => '<!-- SHARED:' + name + ' -->';
@@ -67,6 +73,8 @@ async function collectSourceMetadataUpdates(sourceDirectory, relativeDirectory, 
     }
 
     if (!entry.isFile() || !normalizedRelativePath.toLowerCase().endsWith('.html')) continue;
+
+    if (isPrebuiltPioneer(normalizedRelativePath) || PREBUILT_AUTHOR_MOCKUPS.has(normalizedRelativePath)) continue;
 
     const sourceHtml = await readFile(sourcePath, 'utf8');
 
@@ -524,6 +532,12 @@ async function walkAndBuild(sourceDirectory, relativeDirectory, partialContents,
 
     if (!normalizedRelativePath.toLowerCase().endsWith('.html')) {
       await cp(sourcePath, outputPath);
+      continue;
+    }
+
+    if (isPrebuiltPioneer(normalizedRelativePath) || PREBUILT_AUTHOR_MOCKUPS.has(normalizedRelativePath)) {
+      await cp(sourcePath, outputPath);
+      stats.standalonePages += 1;
       continue;
     }
 
