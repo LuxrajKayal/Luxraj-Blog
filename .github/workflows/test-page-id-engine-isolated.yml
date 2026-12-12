@@ -1,0 +1,55 @@
+name: Test permanent Page ID engine in isolation
+on:
+  push:
+    branches: ['maintenance/test-page-id-engine-20261212']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - name: Test allocator and pioneer preservation
+        run: |
+          python3 scripts/test-page-ids.py
+          node --test scripts/build-pioneers.test.mjs
+      - name: Full repository assignment and repeat verification
+        run: |
+          set -euo pipefail
+          python3 scripts/assign-page-ids.py
+          python3 scripts/assign-page-ids.py --check
+          git diff --check
+          python3 - <<'PY'
+          import json,collections,subprocess
+          r=json.load(open("page-id-data/registry.json"))["pages"]
+          assert len(r)==488
+          assert all(x["status"]=="active" for x in r.values())
+          files=subprocess.check_output(["git","diff","--name-only"],text=True).splitlines()
+          assert len(files)==372, len(files)
+          assert "page-id-data/registry.json" in files
+          print("Validated 488 active IDs; 371 HTML files and registry changed.")
+          print("Types:", dict(collections.Counter(i.split("-")[1] for i in r)))
+          PY
+      - name: Verify actual pioneer regeneration and normal site assembly
+        run: |
+          set -euo pipefail
+          python3 scripts/assign-page-ids.py --check
+          node scripts/build-pioneers.mjs
+          python3 scripts/assign-page-ids.py --check
+          node scripts/build-site.mjs
+          python3 scripts/assign-page-ids.py --check
+          test ! -e _site/page-id-data
+          python3 - <<'PY'
+          import json,pathlib,sys,importlib.util
+          spec=importlib.util.spec_from_file_location("engine","scripts/assign-page-ids.py")
+          e=importlib.util.module_from_spec(spec);spec.loader.exec_module(e)
+          for value,rec in json.load(open("page-id-data/registry.json"))["pages"].items():
+              p=pathlib.Path("_site")/rec["path"].removeprefix("site/")
+              assert p.is_file(),p
+              assert e.Document(p.read_text()).inspect(str(p))[2]==value,p
+          print("All 488 deployed HTML documents retain their source IDs.")
+          PY
