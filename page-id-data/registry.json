@@ -1,6 +1,12 @@
 {
   "schemaVersion": 1,
   "pages": {
+    "LUX_AR-HOME-SITE-AR-INDEX-01": {
+      "path": "site/ar/index.html",
+      "language": "ar",
+      "status": "active",
+      "previousPaths": []
+    },
     "LUX_EN-ABOUT-SITE-PAGES-ABOUT-01": {
       "path": "site/pages/about.html",
       "language": "en",
