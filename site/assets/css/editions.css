@@ -1,6 +1,4 @@
 /* Universal edition styling. Physical artwork and code are not mirrored. */
-.edition-switch{display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap}
-.edition-switch a[aria-current="page"]{font-weight:800;text-decoration:underline}
 .edition-preview-note{font-size:var(--font-size-sm);color:var(--color-text-secondary);margin-block:1rem}
 html[lang="ar"]{--font-ui:"Noto Sans Arabic",Tahoma,Arial,sans-serif;--font-editorial:"Noto Sans Arabic",Tahoma,Arial,sans-serif;--lux-h1-letter-spacing:0;--lux-eyebrow-font-family:var(--font-ui);--lux-eyebrow-letter-spacing:0}
 html[lang="ar"] :is(h1,h2,h3,.eyebrow,.hero-showcase__headline,.site-brand__publication){letter-spacing:normal}

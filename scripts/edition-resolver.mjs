@@ -37,13 +37,22 @@ export function isEditionPartialDirectory(relative,config){
 export function renderEditionFragment(fragment,file,edition,siteDir,legacyRoot,config){
   const roots=rootsFor(file,edition);
   const relativePage=edition.directory?file.slice(edition.directory.length+1):file;
-  const switcher=()=>'<span class="edition-switch" aria-label="Language / اللغة / Idioma">'+Object.entries(config.editions).flatMap(([id,e])=>{
-    const base=e.directory?e.directory+'/':'';
-    if(!usableFile(path.join(siteDir,base,'index.html'))) return [];
-    const target=usableFile(path.join(siteDir,base,relativePage))?relativePage:'index.html';
-    const href=roots.shared+base+target;
-    return ['<a href="'+escape(href)+'" lang="'+escape(id)+'" hreflang="'+escape(id)+'"'+(id===edition.id?' aria-current="page"':'')+'>'+escape(e.label)+'</a>'];
-  }).join(' ')+'</span>';
+  const switcher=()=>{
+    const options=Object.entries(config.editions).flatMap(([id,e])=>{
+      const base=e.directory?e.directory+'/':'';
+      if(!usableFile(path.join(siteDir,base,'index.html'))) return [];
+      const target=usableFile(path.join(siteDir,base,relativePage))?relativePage:'index.html';
+      const href=roots.shared+base+target;
+      const current=id===edition.id;
+      return ['<li><a href="'+escape(href)+'" lang="'+escape(id)+'" hreflang="'+escape(id)+'" dir="'+escape(e.direction)+'"'+(current?' aria-current="page"':'')+'><span>'+escape(e.label)+'</span>'+(current?'<span class="edition-switch__check" aria-hidden="true">✓</span>':'')+'</a></li>'];
+    });
+    if(!options.length) return '';
+    const label=escape(edition.label);
+    const accessibleLabel=escape((edition.switchLabel||'Language')+': '+edition.label);
+    const globe='<svg class="edition-switch__globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>';
+    const chevron='<svg class="edition-switch__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    return '<details class="edition-switch"><summary aria-label="'+accessibleLabel+'">'+globe+'<span lang="'+escape(edition.id)+'" dir="'+escape(edition.direction)+'">'+label+'</span>'+chevron+'</summary><ul class="edition-switch__menu">'+options.join('')+'</ul></details>';
+  };
   return fragment.replaceAll('{{EDITION_SWITCH}}',switcher()).replaceAll('{{SHARED_ROOT}}',roots.shared).replaceAll('{{EDITION_ROOT}}',roots.edition)
     .replace(/\{\{PAGE:([a-zA-Z0-9_@.\/-]+)\}\}/g,(_,target)=>{
       if(target.split('/').some(x=>!x||x==='.'||x==='..') || !target.endsWith('.html')) throw Error('Invalid edition page target: '+target);

@@ -5,19 +5,22 @@
       "directory": "",
       "direction": "ltr",
       "idPrefix": "EN",
-      "label": "English"
+      "label": "English",
+      "switchLabel": "Language"
     },
     "ar": {
       "directory": "ar",
       "direction": "rtl",
       "idPrefix": "AR",
-      "label": "العربية"
+      "label": "العربية",
+      "switchLabel": "اللغة"
     },
     "es": {
       "directory": "es",
       "direction": "ltr",
       "idPrefix": "ES",
-      "label": "Español"
+      "label": "Español",
+      "switchLabel": "Idioma"
     }
   }
 }
