@@ -1,3 +1,4 @@
+import { t } from "./edition-language.js";
 // Footer behaviour only. The shared HTML owns authors, sections and links.
 export function initFooter() {
   const footer = document.querySelector(".site-footer");
@@ -21,6 +22,7 @@ export function initFooter() {
   let direction = 1;
   let resumeTimer = null;
 
+  const scrollSign = getComputedStyle(viewport).direction === 'rtl' ? -1 : 1;
   const maxScroll = () => Math.max(0, viewport.scrollWidth - viewport.clientWidth);
 
   function stop() {
@@ -57,7 +59,7 @@ export function initFooter() {
         position = 0;
         direction = 1;
       }
-      viewport.scrollLeft = position;
+      viewport.scrollLeft = scrollSign * position;
     }
 
     lastTime = time;
@@ -71,7 +73,7 @@ export function initFooter() {
     }
 
     if (frame === null) {
-      position = viewport.scrollLeft;
+      position = Math.max(0, scrollSign * viewport.scrollLeft);
       lastTime = null;
       frame = window.requestAnimationFrame(animate);
     }
@@ -100,7 +102,7 @@ export function initFooter() {
 
   control.addEventListener("click", () => {
     paused = !paused;
-    control.textContent = paused ? "Resume scrolling" : "Pause scrolling";
+    control.textContent = paused ? t("Resume scrolling") : t("Pause scrolling");
     update();
   });
 

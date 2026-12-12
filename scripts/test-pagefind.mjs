@@ -175,4 +175,20 @@ try{
     await assert.rejects(stat(path.join(root,relative)),{code:"ENOENT"},"retired output absent: "+relative);
   }
   console.log("Assistant retirement: two modes, tag routing, normal reopening, newsletter resource and clean build passed");
+  // Exercise each current edition on the same non-root project prefix.
+  for(const [lang,dir] of [["ar","rtl"],["es","ltr"]]){
+    await send("Page.navigate",{url:origin+prefix+lang+"/index.html"});
+    await until(()=>evaluate("document.readyState==='complete' && !!document.querySelector('[data-technical-pioneer]')"),lang+" homepage");
+    await until(()=>evaluate("document.querySelector('[data-technical-pioneer]').dataset.pioneerState==='ready'"),lang+" pioneer English fallback");
+    const edition=await evaluate(`(()=>({lang:document.documentElement.lang,dir:document.documentElement.dir,bodyDirection:getComputedStyle(document.body).direction,mainTitle:document.querySelector("h1").textContent,theme:document.querySelector("[data-theme-toggle]").getAttribute("aria-label"),styles:[...document.querySelectorAll('link[rel="stylesheet"]')].filter(x=>new URL(x.href).origin===location.origin).every(x=>!!x.sheet),shells:document.querySelectorAll(".site-header").length,footer:document.querySelectorAll(".site-footer").length,home:document.querySelector(".site-brand").href,nav:document.querySelector(".nav-link").href}))()`);
+    assert.equal(edition.lang,lang);assert.equal(edition.dir,dir);assert.equal(edition.bodyDirection,dir);assert.equal(edition.shells,1);assert.equal(edition.footer,1);assert(edition.styles,lang+" all local CSS loaded");assert(!edition.mainTitle.includes("Without the noise"));assert(edition.home.endsWith("/"+lang+"/index.html"));assert(edition.nav.startsWith(origin+prefix));
+    assert(!edition.theme.includes("Switch to"),lang+" localized theme runtime");
+    await evaluate('document.querySelector("[data-theme-toggle]").click()');
+    await evaluate('document.querySelector("[data-search-open=general]").click()');
+    await until(()=>evaluate('!!document.querySelector("#search-dialog[open] [data-ns-workspace]")'),lang+" search opened");
+    assert.equal(await evaluate('document.querySelector("[data-ns-workspace]").lang'),lang);
+    await assert.rejects(stat(path.join(root,lang,"partials")), {code:"ENOENT"});
+    console.log("Localized browser smoke passed:",lang,dir);
+  }
+
 }finally{ws?.close();chrome.kill();await new Promise(r=>{if(chrome.exitCode!==null||chrome.signalCode!==null)r();else{chrome.once("exit",r);setTimeout(r,3000).unref();}});await new Promise(r=>server.close(r));await rm(profile,{recursive:true,force:true}).catch(()=>{});await rm(fixtureRoot,{recursive:true,force:true});}

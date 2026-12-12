@@ -1,3 +1,4 @@
+import { t } from "./edition-language.js";
 // Main navigation behaviour only. Category content and links belong to the HTML.
 
 function closeOne(item, restoreFocus = false) {
@@ -53,8 +54,8 @@ function markCurrent(nav) {
 // Keep the mobile menu's visual and accessibility states in sync.
 function setMobileOpen(nav, mobile, open) {
   mobile.setAttribute("aria-expanded", String(open));
-  mobile.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
-  mobile.setAttribute("title", open ? "Close navigation" : "Open navigation");
+  mobile.setAttribute("aria-label", open ? t("Close navigation") : t("Open navigation"));
+  mobile.setAttribute("title", open ? t("Close navigation") : t("Open navigation"));
   nav.classList.toggle("is-open", open);
 }
 
