@@ -310,7 +310,7 @@ function validateStandaloneNewsletterPage(html, relativeFile) {
   if (!/<html\b/i.test(html) || !/<body\b/i.test(html) || !html.toLowerCase().includes('</html>')) {
     throw new Error(relativeFile + ' must be a complete standalone HTML document.');
   }
-  if (/<!-- SHARED:|{{(?:ROOT|SHARED_ROOT|EDITION_ROOT|PAGE:[^}]+)}}/.test(html)) {
+  if (/<!-- SHARED:|{{(?:ROOT|SHARED_ROOT|EDITION_ROOT|EDITION_SWITCH|PAGE:[^}]+)}}/.test(html)) {
     throw new Error(relativeFile + ' must not contain shared-component markers or root tokens.');
   }
   if (/<link\b[^>]*\brel\s*=\s*(["'])[^"']*stylesheet[^"']*\1/i.test(html)) {
@@ -427,7 +427,7 @@ function expandSharedComponents(sourceHtml, relativeFile, partialContents) {
 
   for (const name of MARKER_NAMES) {
     const marker = markerFor(name);
-    const fragment = renderEditionFragment(partialContents[name], relativeFile, edition, SITE_DIR, rootPrefix).trim();
+    const fragment = renderEditionFragment(partialContents[name], relativeFile, edition, SITE_DIR, rootPrefix, EDITIONS).trim();
     html = html.replace(marker, fragment);
   }
 
@@ -455,7 +455,7 @@ function injectSearchDialog(html, searchDialogHtml, rootPrefix, relativeFile) {
     throw new Error(relativeFile + ' has no closing </body> tag for the shared Search dialog.');
   }
 
-  const fragment = renderEditionFragment(searchDialogHtml, relativeFile, editionFor(relativeFile, EDITIONS), SITE_DIR, rootPrefix).trim();
+  const fragment = renderEditionFragment(searchDialogHtml, relativeFile, editionFor(relativeFile, EDITIONS), SITE_DIR, rootPrefix, EDITIONS).trim();
   if (!/<dialog\b[^>]*\bid\s*=\s*(["'])search-dialog\1/i.test(fragment)) {
     throw new Error('The shared Search dialog partial is missing its expected dialog element.');
   }
