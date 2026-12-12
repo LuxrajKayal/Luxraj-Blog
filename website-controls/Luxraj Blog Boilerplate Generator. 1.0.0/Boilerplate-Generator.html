@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Boilerplate Generator</title>
+<style>
+:root{--bg:#f5f6fa;--panel:#fff;--soft:#f3f5f9;--line:#e1e5ed;--ink:#17233b;--muted:#627087;--primary:#344bd1;--primary2:#273db9;--tint:#eef0ff;--green:#16834c;--blue:#2376d3;--red:#c13743;--grey:#8893a4;--amber:#a66513;--shadow:0 6px 24px #17233b08;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg)}
+:root[data-theme=dark]{--bg:#11151d;--panel:#191f2a;--soft:#212936;--line:#303a4b;--ink:#e6ecf7;--muted:#a5b0c4;--primary:#8998ff;--primary2:#a8b2ff;--tint:#293253;--green:#5dd69a;--blue:#72b3ff;--red:#ff8590;--grey:#a0aabd;--amber:#ffc36f;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;min-width:320px}button,input,select{font:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 14px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;white-space:nowrap;min-height:38px;transition:background .12s,border .12s}button:hover:not(:disabled){background:var(--soft);border-color:var(--muted)}button:disabled{opacity:.43;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}button.primary{background:var(--primary);color:#fff;border-color:var(--primary)}:root[data-theme=dark] button.primary{color:#10162c}button.primary:hover:not(:disabled){background:var(--primary2);border-color:var(--primary2)}button.danger{color:var(--red)}button.danger.solid{background:#b82f3e;color:white;border-color:#b82f3e}button.quiet{border-color:transparent;background:transparent;color:var(--muted)}button.icon{padding:8px;min-width:38px}button.small{font-size:12px;padding:5px 9px;min-height:30px}button.link{padding:0;min-height:auto;color:var(--primary);border:0;background:none;white-space:normal;justify-content:start;text-align:left}svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:-.75px;line-height:1.2}h2{font-size:18px;letter-spacing:-.35px}h3{font-size:14px}.muted{color:var(--muted)}.smalltext{font-size:12px}.eyebrow{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:750;color:var(--muted)}.mono{font-family:var(--mono)}.wrap{overflow-wrap:anywhere}.spacer{flex:1}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.stack{display:grid;gap:12px}.hidden,[hidden]{display:none!important}.top{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.top-inner{max-width:1440px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--primary);color:white}.logo svg{width:25px;height:25px}.brand{font-size:16px;font-weight:750;letter-spacing:-.3px}.top .sub{font-size:11px;color:var(--muted)}.local{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}.local:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--green)}.shell{max-width:1440px;margin:auto;padding:24px 24px 96px}.steps{display:flex;align-items:stretch;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;margin-bottom:25px;box-shadow:var(--shadow);overflow:auto}.step{flex:1;display:flex;align-items:center;gap:9px;min-width:115px;padding:10px;border-radius:8px;color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap}.step b{width:25px;height:25px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:11px;color:var(--muted);flex:none}.step.active{color:var(--primary);background:var(--tint)}.step.active b{color:white;background:var(--primary)}.step.done b{color:var(--green);background:var(--soft)}.step.done{color:var(--ink)}.heading{display:flex;align-items:flex-start;gap:18px;margin-bottom:20px}.heading p{max-width:760px;margin-top:6px;color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.pad{padding:20px}.panel-head{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}.home-grid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px}.new-card{display:flex;align-items:center;gap:16px;padding:20px;margin-bottom:16px;background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.new-card .tile-icon{background:var(--tint);color:var(--primary)}.tile-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:10px;background:var(--soft);color:var(--muted);flex:none}.tile-icon svg{width:23px;height:23px}.workflow{padding:16px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.workflow:last-child{border-bottom:0}.workflow .text{flex:1;min-width:0}.workflow .title{font-weight:700;overflow-wrap:anywhere}.empty{padding:40px 20px;text-align:center;color:var(--muted)}.empty svg{width:34px;height:34px;margin-bottom:10px}.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}.metric{padding:13px 15px;border:1px solid var(--line);background:var(--panel);border-radius:10px;min-width:0}.metric .label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}.metric strong{display:block;font-size:25px;line-height:1.3;letter-spacing:-.6px;font-variant-numeric:tabular-nums;margin-top:3px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--grey);flex:none}.dot.missing,.dot.forced{background:var(--green)}.dot.partial{background:var(--blue)}.dot.complete,.dot.skipped{background:var(--grey)}.dot.conflict,.dot.error,.dot.failed{background:var(--red)}.dot.unassigned,.dot.unavailable,.dot.stale{background:var(--amber)}.dot.success{background:var(--green)}.tag{padding:3px 8px;border-radius:6px;background:var(--soft);font-size:11px;font-weight:650;color:var(--muted);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.tag.new{color:var(--blue)}.toolbar{padding:12px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}input[type=text],input[type=search],select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:8px 10px;min-height:36px;max-width:100%}select{padding-right:23px}input[type=checkbox]{accent-color:var(--primary);width:16px;height:16px;cursor:pointer;vertical-align:middle}input[type=search]{min-width:160px;flex:1}.bulk{background:var(--tint);padding:10px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.table-wrap{overflow:auto;max-height:calc(100vh - 355px);min-height:180px;scrollbar-gutter:stable}table{width:100%;border-collapse:separate;border-spacing:0;text-align:left;font-size:13px}th{font-size:11px;text-transform:uppercase;letter-spacing:.55px;font-weight:700;color:var(--muted);background:var(--soft);position:sticky;top:0;z-index:2;white-space:nowrap}th,td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}tr:last-child td{border-bottom:0}tbody tr:hover{background:var(--soft)}td.path{font-size:12px;min-width:210px;max-width:550px;overflow-wrap:anywhere}td.path .dir{color:var(--muted);font-family:var(--mono);font-size:11px}td.path .file{font-weight:650;font-family:var(--mono)}td select{width:100%;min-width:200px;font-size:12px;padding:7px 9px;min-height:34px}.status-btn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:30px;font-size:12px;padding:4px 7px;border:1px solid transparent;background:transparent;white-space:nowrap}.status-btn:hover{border-color:var(--line)}.status-btn svg{width:13px;height:13px;color:var(--muted)}.pagination{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap;color:var(--muted);font-size:12px}.switch{width:40px;min-width:40px;height:23px;min-height:23px;padding:0;border:0;border-radius:30px;background:var(--grey);position:relative}.switch:after{content:'';position:absolute;width:17px;height:17px;border-radius:50%;background:white;left:3px;top:3px;transition:transform .12s}.switch[aria-checked=true]{background:var(--green)}.switch[aria-checked=true]:after{transform:translateX(17px)}.switch:hover:not(:disabled){background:var(--grey);border:0}.switch[aria-checked=true]:hover:not(:disabled){background:var(--green)}.skip-row td:not(:last-child){color:var(--muted)}.notice{padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;background:var(--panel);font-size:13px;display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}.notice.warn{border-left-color:var(--amber)}.notice.bad{border-left-color:var(--red)}.notice.good{border-left-color:var(--green)}.notice svg{margin-top:2px}.actions{position:fixed;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--line);z-index:9;box-shadow:0 -4px 20px #00000008}.actions-inner{max-width:1440px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.actions .summary{font-size:12px;color:var(--muted)}.directory-card{max-width:780px;margin:0 auto}.directory-zone{border:1px dashed var(--grey);border-radius:12px;padding:36px 20px;text-align:center;display:grid;justify-items:center;gap:10px;background:var(--soft)}.directory-zone svg{width:42px;height:42px;color:var(--primary)}.directory-zone button svg{width:17px;height:17px;color:inherit}.aside-list{display:grid;gap:14px;margin-top:16px}.aside-list div{display:flex;gap:10px;align-items:flex-start}.aside-list svg{color:var(--primary);margin-top:2px}.progressbar{height:7px;border-radius:20px;overflow:hidden;background:var(--line);margin:12px 0}.progressbar span{display:block;background:var(--primary);height:100%;width:0;transition:width .15s}.progressbar.indeterminate span{width:35%;animation:scan 1.5s infinite ease-in-out}@keyframes scan{from{transform:translateX(-100%)}to{transform:translateX(390%)}}.codebox{font-family:var(--mono);font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:var(--soft);border:1px solid var(--line);border-radius:8px;color:var(--ink)}.result-top{display:flex;gap:15px;align-items:center;padding:20px;margin-bottom:16px}.result-top .tile-icon{color:var(--green);width:50px;height:50px}.toast{position:fixed;right:20px;bottom:82px;background:var(--ink);color:var(--panel);padding:12px 16px;border-radius:10px;max-width:min(420px,90vw);z-index:40;box-shadow:0 4px 20px #0002;font-size:13px}.toast[hidden]{display:none}dialog{width:min(720px,calc(100vw - 32px));max-height:88vh;border:1px solid var(--line);padding:0;border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:0 20px 80px #0004}dialog::backdrop{background:#11182788;backdrop-filter:blur(2px)}.modal-head{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}.modal-body{padding:20px;max-height:65vh;overflow:auto}.modal-actions{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.hovercard{position:fixed;z-index:30;width:min(430px,calc(100vw - 24px));background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 24px #0002;border-radius:10px;padding:13px;pointer-events:none;font-size:12px;max-height:65vh;overflow:hidden}.compare{display:grid;grid-template-columns:minmax(110px,1fr) minmax(60px,.8fr) minmax(60px,.8fr);gap:6px;font-size:11px;align-items:start}.compare div{overflow-wrap:anywhere}.compare .head{color:var(--muted);font-weight:700;border-bottom:1px solid var(--line);padding-bottom:4px}.compare .match{color:var(--green)}.compare .different{color:var(--red)}.compare .absent{color:var(--muted)}.logentry{padding:12px 0;border-bottom:1px solid var(--line)}.logentry:last-child{border:0}.logentry summary{cursor:pointer;font-weight:650}.logentry p{margin-top:6px}.compact-table td,.compact-table th{padding:8px}.kbd{font-family:var(--mono);background:var(--soft);padding:2px 5px;border-radius:4px;font-size:11px}.pill{border:1px solid var(--line);padding:4px 8px;border-radius:20px;font-size:11px;color:var(--muted)}.inline-link{color:var(--primary)}.section-title{margin-bottom:10px}.danger-text{color:var(--red)}.success-text{color:var(--green)}.warning-text{color:var(--amber)}.pathlabel{font-family:var(--mono);overflow-wrap:anywhere}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:900px){.home-grid{grid-template-columns:1fr}.shell{padding:18px 15px 120px}.top-inner,.actions-inner{padding:10px 15px}.step{min-width:100px;padding:8px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.table-wrap{max-height:none}.top .local{display:none}.heading{flex-wrap:wrap}.heading h1{font-size:23px}.new-card{flex-wrap:wrap}.actions .summary{flex-basis:100%}.workflow{padding:13px}.panel-head{padding:13px}.pad{padding:16px}}@media(max-width:480px){.brand{font-size:14px}.top .sub{display:none}.logo{width:34px;height:34px}.shell{padding:14px 10px 135px}.new-card{padding:14px}.heading{gap:8px}.workflow .tile-icon{display:none}.workflow button{padding:7px 9px}.metric{padding:10px}.actions-inner{gap:6px}.actions-inner button{padding:8px 10px;font-size:12px}.toolbar{padding:10px}.toolbar select{max-width:48%}.toolbar input[type=search]{flex-basis:100%}.steps{margin-bottom:16px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner"><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6 2 12l6 6M16 6l6 6-6 6M14 3l-4 18"/></svg></div><div><div class="brand">Boilerplate Generator</div><div class="sub">Website classification workspace</div></div><div class="spacer"></div><div class="local">Local workspace</div><button class="icon quiet" id="theme" aria-label="Change color theme" title="Change color theme"></button><button class="icon quiet" id="help" aria-label="Help" title="Help"></button></div></header>
+<main class="shell"><nav class="steps" id="steps" aria-label="Workflow steps"></nav><div id="alerts" aria-live="polite"></div><div id="screen"></div></main>
+<footer class="actions" id="actions" hidden><div class="actions-inner" id="action-content"></div></footer>
+<div class="toast" id="toast" role="status" hidden></div><div class="hovercard" id="hovercard" hidden></div>
+<dialog id="dialog"><div class="modal-head"><h2 id="dialog-title"></h2><div class="spacer"></div><button class="icon quiet" id="dialog-close" aria-label="Close"></button></div><div class="modal-body" id="dialog-body"></div><div class="modal-actions" id="dialog-actions"></div></dialog>
+<script>
+'use strict';
+const CATALOG = [
+  {
+    "id": "en:homepage",
+    "group": "English",
+    "label": "EN — Home",
+    "markup": "<html lang=\"en\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"homepage\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "en:categoryLanding",
+    "group": "English",
+    "label": "EN — Category Landing Page",
+    "markup": "<html lang=\"en\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"categoryLanding\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "en:subcategoryLanding",
+    "group": "English",
+    "label": "EN — Subcategory Landing Page",
+    "markup": "<html lang=\"en\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"subcategoryLanding\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "en:BlogPosting",
+    "group": "English",
+    "label": "EN — Article - Blog",
+    "markup": "<html lang=\"en\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"BlogPosting\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "en:NewsArticle",
+    "group": "English",
+    "label": "EN — Article - News",
+    "markup": "<html lang=\"en\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"NewsArticle\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "en:opinionEditorial",
+    "group": "English",
+    "label": "EN — Editorial - Blog",
+    "markup": "<html lang=\"en\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"opinionEditorial\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "en:ProfilePage",
+    "group": "English",
+    "label": "EN — Author Profile - Blog",
+    "markup": "<html lang=\"en\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"ProfilePage\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "en:AboutPage",
+    "group": "English",
+    "label": "EN — About",
+    "markup": "<html lang=\"en\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"AboutPage\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "en:FAQPage",
+    "group": "English",
+    "label": "EN — FAQ",
+    "markup": "<html lang=\"en\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"FAQPage\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "en:QAPage",
+    "group": "English",
+    "label": "EN — Q&A",
+    "markup": "<html lang=\"en\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"QAPage\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "en:privacyPolicy",
+    "group": "English",
+    "label": "EN — Privacy Policy",
+    "markup": "<html lang=\"en\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"privacyPolicy\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "en:legalNotice",
+    "group": "English",
+    "label": "EN — Legal Notice",
+    "markup": "<html lang=\"en\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"legalNotice\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "en:ContactPage",
+    "group": "English",
+    "label": "EN — Contact",
+    "markup": "<html lang=\"en\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"ContactPage\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "en:social",
+    "group": "English",
+    "label": "EN — Social",
+    "markup": "<html lang=\"en\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"social\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "en:newsletter",
+    "group": "English",
+    "label": "EN — Newsletter",
+    "markup": "<html lang=\"en\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"newsletter\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "en:helpSupport",
+    "group": "English",
+    "label": "EN — Help & Support",
+    "markup": "<html lang=\"en\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"helpSupport\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "en:htmlSitemap",
+    "group": "English",
+    "label": "EN — HTML Sitemap",
+    "markup": "<html lang=\"en\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"htmlSitemap\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "en:disclaimer",
+    "group": "English",
+    "label": "EN — Disclaimer",
+    "markup": "<html lang=\"en\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"disclaimer\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "en:team",
+    "group": "English",
+    "label": "EN — Team",
+    "markup": "<html lang=\"en\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"team\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "en:promotionalLanding",
+    "group": "English",
+    "label": "EN — Promotional Landing Page",
+    "markup": "<html lang=\"en\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"promotionalLanding\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "en:multimedia",
+    "group": "English",
+    "label": "EN — Multimedia",
+    "markup": "<html lang=\"en\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"multimedia\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "en:careers",
+    "group": "English",
+    "label": "EN — Careers",
+    "markup": "<html lang=\"en\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"careers\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "en:termsAndConditions",
+    "group": "English",
+    "label": "EN — Terms and Conditions",
+    "markup": "<html lang=\"en\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"termsAndConditions\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "en:authorDirectory",
+    "group": "English",
+    "label": "EN — Author Directory",
+    "markup": "<html lang=\"en\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"authorDirectory\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "en:attributionPage",
+    "group": "English",
+    "label": "EN — Attribution Page",
+    "markup": "<html lang=\"en\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"attributionPage\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "en:archivePage",
+    "group": "English",
+    "label": "EN — Archive Page",
+    "markup": "<html lang=\"en\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"archivePage\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "en:errorPage",
+    "group": "English",
+    "label": "EN — Error Page",
+    "markup": "<html lang=\"en\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"errorPage\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "ar:homepage",
+    "group": "Arabic",
+    "label": "AR — Home",
+    "markup": "<html lang=\"ar\" dir=\"rtl\" data-cms-website=\"blog\" data-cms-seo-type=\"homepage\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "ar:categoryLanding",
+    "group": "Arabic",
+    "label": "AR — Category Landing Page",
+    "markup": "<html lang=\"ar\" dir=\"rtl\" data-cms-website=\"blog\" data-cms-seo-type=\"categoryLanding\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "ar:subcategoryLanding",
+    "group": "Arabic",
+    "label": "AR — Subcategory Landing Page",
+    "markup": "<html lang=\"ar\" dir=\"rtl\" data-cms-website=\"blog\" data-cms-seo-type=\"subcategoryLanding\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "ar:BlogPosting",
+    "group": "Arabic",
+    "label": "AR — Article - Blog",
+    "markup": "<html lang=\"ar\" dir=\"rtl\" data-cms-website=\"blog\" data-cms-seo-type=\"BlogPosting\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "ar:NewsArticle",
+    "group": "Arabic",
+    "label": "AR — Article - News",
+    "markup": "<html lang=\"ar\" dir=\"rtl\" data-cms-website=\"blog\" data-cms-seo-type=\"NewsArticle\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "ar:opinionEditorial",
+    "group": "Arabic",
+    "label": "AR — Editorial - Blog",
+    "markup": "<html lang=\"ar\" dir=\"rtl\" data-cms-website=\"blog\" data-cms-seo-type=\"opinionEditorial\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "ar:ProfilePage",
+    "group": "Arabic",
+    "label": "AR — Author Profile - Blog",
+    "markup": "<html lang=\"ar\" dir=\"rtl\" data-cms-website=\"blog\" data-cms-seo-type=\"ProfilePage\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "ar:AboutPage",
+    "group": "Arabic",
+    "label": "AR — About",
+    "markup": "<html lang=\"ar\" dir=\"rtl\" data-cms-website=\"blog\" data-cms-seo-type=\"AboutPage\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "ar:FAQPage",
+    "group": "Arabic",
+    "label": "AR — FAQ",
+    "markup": "<html lang=\"ar\" dir=\"rtl\" data-cms-website=\"blog\" data-cms-seo-type=\"FAQPage\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "ar:QAPage",
+    "group": "Arabic",
+    "label": "AR — Q&A",
+    "markup": "<html lang=\"ar\" dir=\"rtl\" data-cms-website=\"blog\" data-cms-seo-type=\"QAPage\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "ar:privacyPolicy",
+    "group": "Arabic",
+    "label": "AR — Privacy Policy",
+    "markup": "<html lang=\"ar\" dir=\"rtl\" data-cms-website=\"blog\" data-cms-seo-type=\"privacyPolicy\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "ar:legalNotice",
+    "group": "Arabic",
+    "label": "AR — Legal Notice",
+    "markup": "<html lang=\"ar\" dir=\"rtl\" data-cms-website=\"blog\" data-cms-seo-type=\"legalNotice\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "ar:ContactPage",
+    "group": "Arabic",
+    "label": "AR — Contact",
+    "markup": "<html lang=\"ar\" dir=\"rtl\" data-cms-website=\"blog\" data-cms-seo-type=\"ContactPage\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "ar:social",
+    "group": "Arabic",
+    "label": "AR — Social",
+    "markup": "<html lang=\"ar\" dir=\"rtl\" data-cms-website=\"blog\" data-cms-seo-type=\"social\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "ar:newsletter",
+    "group": "Arabic",
+    "label": "AR — Newsletter",
+    "markup": "<html lang=\"ar\" dir=\"rtl\" data-cms-website=\"blog\" data-cms-seo-type=\"newsletter\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "ar:helpSupport",
+    "group": "Arabic",
+    "label": "AR — Help & Support",
+    "markup": "<html lang=\"ar\" dir=\"rtl\" data-cms-website=\"blog\" data-cms-seo-type=\"helpSupport\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "ar:htmlSitemap",
+    "group": "Arabic",
+    "label": "AR — HTML Sitemap",
+    "markup": "<html lang=\"ar\" dir=\"rtl\" data-cms-website=\"blog\" data-cms-seo-type=\"htmlSitemap\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "ar:disclaimer",
+    "group": "Arabic",
+    "label": "AR — Disclaimer",
+    "markup": "<html lang=\"ar\" dir=\"rtl\" data-cms-website=\"blog\" data-cms-seo-type=\"disclaimer\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "ar:team",
+    "group": "Arabic",
+    "label": "AR — Team",
+    "markup": "<html lang=\"ar\" dir=\"rtl\" data-cms-website=\"blog\" data-cms-seo-type=\"team\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "ar:promotionalLanding",
+    "group": "Arabic",
+    "label": "AR — Promotional Landing Page",
+    "markup": "<html lang=\"ar\" dir=\"rtl\" data-cms-website=\"blog\" data-cms-seo-type=\"promotionalLanding\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "ar:multimedia",
+    "group": "Arabic",
+    "label": "AR — Multimedia",
+    "markup": "<html lang=\"ar\" dir=\"rtl\" data-cms-website=\"blog\" data-cms-seo-type=\"multimedia\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "ar:careers",
+    "group": "Arabic",
+    "label": "AR — Careers",
+    "markup": "<html lang=\"ar\" dir=\"rtl\" data-cms-website=\"blog\" data-cms-seo-type=\"careers\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "ar:termsAndConditions",
+    "group": "Arabic",
+    "label": "AR — Terms and Conditions",
+    "markup": "<html lang=\"ar\" dir=\"rtl\" data-cms-website=\"blog\" data-cms-seo-type=\"termsAndConditions\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "ar:authorDirectory",
+    "group": "Arabic",
+    "label": "AR — Author Directory",
+    "markup": "<html lang=\"ar\" dir=\"rtl\" data-cms-website=\"blog\" data-cms-seo-type=\"authorDirectory\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "ar:attributionPage",
+    "group": "Arabic",
+    "label": "AR — Attribution Page",
+    "markup": "<html lang=\"ar\" dir=\"rtl\" data-cms-website=\"blog\" data-cms-seo-type=\"attributionPage\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "ar:archivePage",
+    "group": "Arabic",
+    "label": "AR — Archive Page",
+    "markup": "<html lang=\"ar\" dir=\"rtl\" data-cms-website=\"blog\" data-cms-seo-type=\"archivePage\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "ar:errorPage",
+    "group": "Arabic",
+    "label": "AR — Error Page",
+    "markup": "<html lang=\"ar\" dir=\"rtl\" data-cms-website=\"blog\" data-cms-seo-type=\"errorPage\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "es:homepage",
+    "group": "Español",
+    "label": "ES — Home",
+    "markup": "<html lang=\"es\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"homepage\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "es:categoryLanding",
+    "group": "Español",
+    "label": "ES — Category Landing Page",
+    "markup": "<html lang=\"es\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"categoryLanding\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "es:subcategoryLanding",
+    "group": "Español",
+    "label": "ES — Subcategory Landing Page",
+    "markup": "<html lang=\"es\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"subcategoryLanding\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "es:BlogPosting",
+    "group": "Español",
+    "label": "ES — Article - Blog",
+    "markup": "<html lang=\"es\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"BlogPosting\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "es:NewsArticle",
+    "group": "Español",
+    "label": "ES — Article - News",
+    "markup": "<html lang=\"es\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"NewsArticle\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "es:opinionEditorial",
+    "group": "Español",
+    "label": "ES — Editorial - Blog",
+    "markup": "<html lang=\"es\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"opinionEditorial\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "es:ProfilePage",
+    "group": "Español",
+    "label": "ES — Author Profile - Blog",
+    "markup": "<html lang=\"es\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"ProfilePage\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "es:AboutPage",
+    "group": "Español",
+    "label": "ES — About",
+    "markup": "<html lang=\"es\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"AboutPage\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "es:FAQPage",
+    "group": "Español",
+    "label": "ES — FAQ",
+    "markup": "<html lang=\"es\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"FAQPage\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "es:QAPage",
+    "group": "Español",
+    "label": "ES — Q&A",
+    "markup": "<html lang=\"es\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"QAPage\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "es:privacyPolicy",
+    "group": "Español",
+    "label": "ES — Privacy Policy",
+    "markup": "<html lang=\"es\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"privacyPolicy\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "es:legalNotice",
+    "group": "Español",
+    "label": "ES — Legal Notice",
+    "markup": "<html lang=\"es\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"legalNotice\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "es:ContactPage",
+    "group": "Español",
+    "label": "ES — Contact",
+    "markup": "<html lang=\"es\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"ContactPage\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "es:social",
+    "group": "Español",
+    "label": "ES — Social",
+    "markup": "<html lang=\"es\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"social\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "es:newsletter",
+    "group": "Español",
+    "label": "ES — Newsletter",
+    "markup": "<html lang=\"es\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"newsletter\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "es:helpSupport",
+    "group": "Español",
+    "label": "ES — Help & Support",
+    "markup": "<html lang=\"es\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"helpSupport\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "es:htmlSitemap",
+    "group": "Español",
+    "label": "ES — HTML Sitemap",
+    "markup": "<html lang=\"es\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"htmlSitemap\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "es:disclaimer",
+    "group": "Español",
+    "label": "ES — Disclaimer",
+    "markup": "<html lang=\"es\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"disclaimer\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "es:team",
+    "group": "Español",
+    "label": "ES — Team",
+    "markup": "<html lang=\"es\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"team\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "es:promotionalLanding",
+    "group": "Español",
+    "label": "ES — Promotional Landing Page",
+    "markup": "<html lang=\"es\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"promotionalLanding\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "es:multimedia",
+    "group": "Español",
+    "label": "ES — Multimedia",
+    "markup": "<html lang=\"es\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"multimedia\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "es:careers",
+    "group": "Español",
+    "label": "ES — Careers",
+    "markup": "<html lang=\"es\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"careers\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "es:termsAndConditions",
+    "group": "Español",
+    "label": "ES — Terms and Conditions",
+    "markup": "<html lang=\"es\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"termsAndConditions\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "es:authorDirectory",
+    "group": "Español",
+    "label": "ES — Author Directory",
+    "markup": "<html lang=\"es\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"authorDirectory\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "es:attributionPage",
+    "group": "Español",
+    "label": "ES — Attribution Page",
+    "markup": "<html lang=\"es\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"attributionPage\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "es:archivePage",
+    "group": "Español",
+    "label": "ES — Archive Page",
+    "markup": "<html lang=\"es\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"archivePage\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "es:errorPage",
+    "group": "Español",
+    "label": "ES — Error Page",
+    "markup": "<html lang=\"es\" dir=\"ltr\" data-cms-website=\"blog\" data-cms-seo-type=\"errorPage\" data-cms-page-id=\"true\">"
+  },
+  {
+    "id": "feature",
+    "group": "Features",
+    "label": "Features",
+    "markup": "<html data-feature=\"true\">"
+  }
+];
+// Pure validation and targeted attribute editing.
+const WS=/[\t\n\f\r ]/;
+function entity(s){const el=document.createElement('textarea');el.innerHTML=s.replace(/</g,'&lt;');return el.value;}
+function parseOpening(s){let i=s.charCodeAt(0)===0xfeff?1:0;while(i<s.length){if(WS.test(s[i])){i++;continue;}if(s.startsWith('<!--',i)){let end=s.indexOf('-->',i+4);if(end<0)throw Error('Unterminated comment');i=end+3;continue;}if(s.startsWith('<!',i)||s.startsWith('<?',i)){let q='',j=i+2;for(;j<s.length;j++){let c=s[j];if(q){if(c===q)q='';}else if(c==='"'||c==="'")q=c;else if(c==='>')break;}if(j===s.length)throw Error('Unterminated document declaration');i=j+1;continue;}if(!/^<html(?=[\s/>])/i.test(s.slice(i,i+6)))throw Error('No explicit opening <html> tag.');let start=i,j=i+5,attrs=[];while(j<s.length){let ws=j;while(j<s.length&&WS.test(s[j]))j++;if(s[j]==='>'||s[j]==='/'&&s[j+1]==='>'){let end=j+(s[j]==='>'?1:2);return {start,end,insert:ws,attrs,raw:s.slice(start,end)};}let a=j;while(j<s.length&&!/[\t\n\f\r =<>/"']/.test(s[j]))j++;if(j===a)throw Error('Malformed HTML opening tag');let name=s.slice(a,j),nameEnd=j,value='',hasValue=false;while(j<s.length&&WS.test(s[j]))j++;if(s[j]==='='){hasValue=true;j++;while(j<s.length&&WS.test(s[j]))j++;if(s[j]==='"'||s[j]==="'"){let q=s[j++],v=j;while(j<s.length&&s[j]!==q)j++;if(j===s.length)throw Error('Unterminated attribute value');value=entity(s.slice(v,j++));}else{let v=j;while(j<s.length&&!/[\t\n\f\r >]/.test(s[j])){if(/[<"'`=]/.test(s[j]))throw Error('Malformed attribute');j++;}if(v===j)throw Error('Missing value');value=entity(s.slice(v,j));}}else j=nameEnd;attrs.push({name,key:name.toLowerCase(),value,hasValue,start:a,end:j,raw:s.slice(a,j)});if(j<s.length&&!WS.test(s[j])&&s[j]!=='>'&&!(s[j]==='/'&&s[j+1]==='>'))throw Error('Missing space between attributes');}throw Error('Unterminated HTML tag');}throw Error('No explicit opening <html> tag.');}
+const BY_ID=new Map(CATALOG.map(c=>[c.id,{...c,attrs:parseOpening(c.markup).attrs}]));
+function classify(source,id){let target=BY_ID.get(id);if(!target)throw Error('No valid classification');let parsed=parseOpening(source);let items=target.attrs.map(a=>{let found=parsed.attrs.filter(b=>b.key===a.key);return {name:a.name,expected:a.value,existing:found.map(b=>b.hasValue?b.value:'(present without value)'),state:!found.length?'missing':id==='feature'?'match':found.length===1&&found[0].hasValue&&found[0].value===a.value?'match':'conflict'};});let status=items.some(a=>a.state==='conflict')?'conflict':items.every(a=>a.state==='match')?'complete':items.every(a=>a.state==='missing')?'missing':'partial';return {status,items,parsed,expected:target.markup};}
+function inject(source,id,force=false){let v=classify(source,id);if(v.status==='conflict'&&!force)throw Error('Explicit override required');let edits=[],add=[];for(let a of BY_ID.get(id).attrs){let f=v.parsed.attrs.filter(b=>b.key===a.key);if(!f.length)add.push(a.raw);else if(force){edits.push({start:f[0].start,end:f[0].end,text:a.raw});if(id!=='feature')for(let dup of f.slice(1))edits.push({start:dup.start,end:dup.end,text:''});}}if(add.length)edits.push({start:v.parsed.insert,end:v.parsed.insert,text:' '+add.join(' ')});let out=source;for(let e of edits.sort((a,b)=>b.start-a.start||b.end-a.end))out=out.slice(0,e.start)+e.text+out.slice(e.end);return out;}
+function readEncoding(bytes){let encoding='utf-8',bom=0;if(bytes[0]===239&&bytes[1]===187&&bytes[2]===191)bom=3;else if(bytes[0]===255&&bytes[1]===254){encoding='utf-16le';bom=2;}else if(bytes[0]===254&&bytes[1]===255){encoding='utf-16be';bom=2;}let source;try{source=new TextDecoder(encoding,{fatal:true,ignoreBOM:true}).decode(bytes.subarray(bom));}catch{throw Error('Unsupported encoding; use UTF-8 or BOM-marked UTF-16.');}if(source.includes('\0'))throw Error('Unsupported encoding or binary content.');return {source,encoding,bom};}
+function encodeText(text,encoding,bom){let b;if(encoding==='utf-8')b=new TextEncoder().encode(text);else{b=new Uint8Array(text.length*2);let d=new DataView(b.buffer);for(let i=0;i<text.length;i++)d.setUint16(i*2,text.charCodeAt(i),encoding==='utf-16le');}if(!bom)return b;let p=encoding==='utf-8'?[239,187,191]:encoding==='utf-16le'?[255,254]:[254,255];let out=new Uint8Array(p.length+b.length);out.set(p);out.set(b,p.length);return out;}
+async function fingerprint(b){if(globalThis.crypto?.subtle)try{return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');}catch{}let a=2166136261,c=0x9e3779b9;for(let x of b){a=Math.imul(a^x,16777619);c=Math.imul(c+x,0x85ebca6b);}return `${b.length}:${a>>>0}:${c>>>0}`;}
+async function readFile(h){let f=await h.getFile(),bytes=new Uint8Array(await f.arrayBuffer());return {...readEncoding(bytes),hash:await fingerprint(bytes),size:f.size,modified:f.lastModified};}
+// Native persistence: preferences in localStorage, handles and logs in IndexedDB.
+const STORE='boilerplate-generator.workflows.v1',THEME='boilerplate-generator.theme.v1',DB='boilerplate-generator-v1';let dbPromise;
+function database(){if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{let req=indexedDB.open(DB,1);req.onupgradeneeded=()=>{let db=req.result;for(let n of ['handles','history'])if(!db.objectStoreNames.contains(n))db.createObjectStore(n);};req.onsuccess=()=>{let db=req.result;db.onversionchange=()=>{db.close();dbPromise=null;};resolve(db);};req.onerror=()=>reject(req.error||Error('IndexedDB unavailable'));req.onblocked=()=>reject(Error('Storage database blocked'));}).catch(e=>{dbPromise=null;throw e;});return dbPromise;}
+async function dbOp(store,method,key,value){let db=await database();return new Promise((resolve,reject)=>{try{let tx=db.transaction(store,method==='get'?'readonly':'readwrite'),req=method==='put'?tx.objectStore(store).put(value,key):tx.objectStore(store)[method](key);tx.oncomplete=()=>resolve(req.result);tx.onerror=()=>reject(tx.error||req.error||Error('Storage failed'));tx.onabort=()=>reject(tx.error||Error('Transaction aborted'));}catch(e){reject(e);}});}
+function loadWorkflows(){let raw=localStorage.getItem(STORE);if(!raw)return [];let v=JSON.parse(raw);if(!Array.isArray(v)||v.some(w=>!w||typeof w.id!=='string'||typeof w.name!=='string'||!Array.isArray(w.mapping)))throw Error('Invalid stored workflow data');return v;}
+function writeWorkflows(v){localStorage.setItem(STORE,JSON.stringify(v));}
+const uid=()=>crypto.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);const blankHistory=()=>({runs:[],latest:[],lastValidation:[]});
+async function permission(h,request=false){if(!h)return 'denied';if(typeof h.queryPermission!=='function')return 'granted';return request&&typeof h.requestPermission==='function'?h.requestPermission({mode:'readwrite'}):h.queryPermission({mode:'readwrite'});}
+async function getPath(root,path){let p=path.split('/');if(p.some(x=>!x||x==='.'||x==='..'))throw Error('Invalid path');let d=root;for(let x of p.slice(0,-1))d=await d.getDirectoryHandle(x);return d.getFileHandle(p.at(-1));}
+async function discover(root,cb){let files=new Map(),errors=[],stack=[{h:root,path:''}];while(stack.length&&!S.stop){let {h,path}=stack.pop();try{for await(let [name,e] of h.entries()){if(S.stop)break;let p=path?path+'/'+name:name;if(e.kind==='directory')stack.push({h:e,path:p});else if(e.kind==='file'&&/\.html?$/i.test(name)){files.set(p,e);cb?.(files.size,p);}}}catch(e){errors.push({path:path||'.',message:err(e)});}}return {files,errors};}
+// UI and application state.
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),err=e=>e?.message||String(e),dt=v=>v?new Date(v).toLocaleString():'—';
+const ICONS={plus:'<path d="M12 5v14M5 12h14"/>',folder:'<path d="M3 7V5a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>',arrow:'<path d="M5 12h14m-6-6 6 6-6 6"/>',back:'<path d="M19 12H5m6-6-6 6 6 6"/>',check:'<path d="m5 12 4 4L19 6"/>',history:'<path d="M3 12a9 9 0 1 1 2.6 6.4M3 5v7h7m2-5v5l3 2"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5M18 6l1.5-1.5"/>',moon:'<path d="M20 15A8 8 0 0 1 9 4a9 9 0 1 0 11 11Z"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3h.01"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',warning:'<path d="m12 3 10 17H2Zm0 6v5m0 3h.01"/>',refresh:'<path d="M20 11a8 8 0 0 0-14-5L3 9m0-6v6h6M4 13a8 8 0 0 0 14 5l3-3m0 6v-6h-6"/>',save:'<path d="M5 3h12l4 4v14H3V3Zm3 0v6h8V3M7 21v-8h10v8"/>',file:'<path d="M6 3h8l4 4v14H6Zm8 0v5h5M9 13h6m-6 4h6"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',shield:'<path d="m12 3 8 3v6c0 4-3 7-8 9-5-2-8-5-8-9V6Zm-4 9 3 3 5-6"/>'};
+const icon=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||ICONS.info}</svg>`,btn=(id,label,ico='',cls='',disabled=false)=>`<button id="${id}" class="${cls}" ${disabled?'disabled':''}>${ico?icon(ico):''}${esc(label)}</button>`,notice=(msg,type='')=>`<div class="notice ${type}">${icon(type==='bad'||type==='warn'?'warning':'info')}<div>${esc(msg)}</div></div>`,label=id=>BY_ID.get(id)?.label||'Unassigned';
+const STATES={missing:'Missing',partial:'Partial',complete:'Complete',conflict:'Conflict',error:'Cannot validate',unassigned:'Unassigned',unavailable:'Unavailable',stale:'Changed / revalidate',forced:'Forced apply',skipped:'Skipped',success:'Verified',failed:'Failed'};const dot=s=>`<span class="dot ${esc(s)}" aria-hidden="true"></span>`,defaultApply=s=>s==='missing'||s==='partial',statusOf=r=>r.validation?.status||(r.available?'unassigned':'unavailable');
+const S={stage:0,workflows:[],storageError:'',current:null,root:null,rows:[],history:blankHistory(),busy:false,stop:false,dirty:false,permission:'unknown',errors:[],search:'',filter:'all',classFilter:'all',sort:'path',page:0,pageSize:50,selected:new Set(),run:null,returnCheck:null,logWarning:'',workflowName:''};
+let toastTimer;function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,4200);}function alerts(msg='',type=''){$('alerts').innerHTML=msg?notice(msg,type):'';}function on(id,fn){if($(id))$(id).onclick=fn;}
+function modal(title,body,actions=[{label:'Close'}]){return new Promise(resolve=>{let d=$('dialog');$('dialog-title').textContent=title;$('dialog-body').innerHTML=body;$('dialog-actions').innerHTML='';let finished=false;let finish=v=>{if(finished)return;finished=true;d.close();resolve(v);};for(let a of actions){let b=document.createElement('button');b.className=a.cls||'';b.textContent=a.label;b.onclick=()=>finish(a.value??false);$('dialog-actions').append(b);}$('dialog-close').onclick=()=>finish(false);d.oncancel=e=>{e.preventDefault();finish(false);};d.showModal();});}
+const confirm=(title,msg,yes='Confirm',danger=false)=>modal(title,`<p>${esc(msg)}</p>`,[{label:'Cancel'},{label:yes,value:true,cls:danger?'danger solid':'primary'}]);
+function theme(t){document.documentElement.dataset.theme=t;$('theme').innerHTML=icon(t==='dark'?'sun':'moon');$('theme').setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme');}let storedTheme;try{storedTheme=localStorage.getItem(THEME);}catch{}theme(storedTheme==='dark'||storedTheme==='light'?storedTheme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');on('theme',()=>{let t=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(t);try{localStorage.setItem(THEME,t);}catch{toast('Theme changed for this session only.');}});$('dialog-close').innerHTML=icon('close');$('help').innerHTML=icon('help');on('help',()=>modal('Workspace guide',`<div class="stack"><p>Choose the actual site folder, not the repository root. All operations remain inside it.</p><p><b>82 boilerplates:</b> 27 classifications × EN, AR and ES, plus Features. Page ID is always true on classified pages. SEO, advertising and indexing flags are not modified.</p><p><b>Validation:</b> Green = missing, blue = partial, grey = complete, red = conflict. Green and blue are enabled by default; use Preview switches to skip or force.</p><p><b>Features:</b> Only the presence of data-feature is checked. All other attributes are untouched.</p><p><b>Persistence:</b> Five local workflows. Directory handles and detailed logs are stored in IndexedDB; mapping preferences in localStorage. Permission may need renewal.</p><p><b>Browser:</b> Use a compatible browser such as Chrome or Edge. If local-file access is unavailable, serve this file from localhost or HTTPS.</p><p><b>Safety:</b> Back up your site. Only Confirm Changes writes HTML. UTF-8 and BOM-marked UTF-16 are supported. Invalid encodings and documents lacking an explicit HTML opening tag are reported.</p></div>`));
+function setActions(html=''){$('actions').hidden=!html;$('action-content').innerHTML=html;}
+function steps(){let names=['Workflow','Directory','Fetch files','Mapping','Validation','Preview'];$('steps').innerHTML=names.map((n,i)=>`<div class="step ${S.stage===i?'active':S.stage>i?'done':''}" ${S.stage===i?'aria-current="step"':''}><b>${S.stage>i?icon('check'):i}</b><span>${esc(n)}</span></div>`).join('');}
+function heading(k,title,desc,extra=''){return `<div class="heading"><div class="spacer"><div class="eyebrow">${esc(k)}</div><h1>${esc(title)}</h1><p>${esc(desc)}</p></div>${extra}</div>`;}
+function setStage(n){S.stage=n;S.page=0;S.search='';S.filter='all';S.classFilter='all';S.sort='path';S.selected.clear();alerts();render();window.scrollTo(0,0);}
+function resetSession(){Object.assign(S,{current:null,root:null,rows:[],history:blankHistory(),busy:false,stop:false,dirty:false,permission:'unknown',errors:[],selected:new Set(),run:null,returnCheck:null,logWarning:'',workflowName:''});}
+function reload(){try{S.workflows=loadWorkflows();S.storageError='';}catch(e){S.storageError=err(e);}}
+async function goHome(){if(S.busy)return;if(S.dirty&&!await confirm('Discard unsaved mapping?','Unsaved classifications will be lost. Saved preferences and actual website files remain unchanged.','Discard',true))return;resetSession();reload();setStage(0);}
+function render(){steps();switch(S.stage){case 0:renderHome();break;case 1:renderDirectory();break;case 2:renderFetch();break;case 3:case 4:case 5:renderTableScreen();break;case 6:renderResults();break;}}
+function renderHome(){setActions();$('screen').innerHTML=heading('Step 0 · Workflow','Start or resume a workflow','Create a new site mapping or continue a saved workflow. Your website files stay on your device.')+`<div class="home-grid"><div><div class="new-card"><div class="tile-icon">${icon('plus')}</div><div class="spacer"><h2>New workflow</h2><p class="muted smalltext">Choose a site folder and classify its HTML files.</p></div>${btn('new','New workflow','arrow','primary',!!S.storageError)}</div><section class="panel"><div class="panel-head"><h2>Saved workflows</h2><div class="spacer"></div><span class="pill">${S.workflows.length} / 5 saved</span></div>${S.workflows.length?S.workflows.slice().sort((a,b)=>b.created-a.created).map(w=>`<div class="workflow"><div class="tile-icon">${icon('folder')}</div><div class="text"><div class="title">${esc(w.name)}</div><div class="muted smalltext wrap">${esc(w.directory)}/ · ${w.mapping.length} mapped · Updated ${esc(dt(w.updated))}</div></div><button class="small" data-open="${esc(w.id)}">Resume ${icon('arrow')}</button><button class="icon quiet danger" data-delete="${esc(w.id)}" title="Delete workflow" aria-label="Delete ${esc(w.name)}">${icon('trash')}</button></div>`).join(''):`<div class="empty">${icon('folder')}<p>No saved workflows yet.</p><p class="smalltext">Create your first mapping to get started.</p></div>`}</section></div><aside class="panel pad"><div class="eyebrow">Frozen catalog</div><h2 style="margin-top:5px">82 boilerplates</h2><p class="muted smalltext">27 page types in each language, plus a shared Features marker.</p><div class="aside-list">${[['file','English','27 · EN / LTR'],['file','Arabic','27 · AR / RTL'],['file','Español','27 · ES / LTR'],['list','Features','1 · Language-independent']].map(a=>`<div>${icon(a[0])}<div><b>${a[1]}</b><p class="muted smalltext">${a[2]}</p></div></div>`).join('')}</div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><div class="row">${icon('shield')}<b>Local by design</b></div><p class="smalltext muted" style="margin:8px 0 12px">Only the selected folder can be read or modified. No uploads or external services.</p>${btn('catalog','View catalog','list','small')}</aside></div>`;if(S.storageError)alerts('Could not load preferences: '+S.storageError+'. Existing data has not been overwritten.','bad');else if(typeof window.showDirectoryPicker!=='function')alerts('Directory access is unavailable. Use a supported browser in a secure context.','warn');on('new',()=>{resetSession();setStage(1);});on('catalog',showCatalog);document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>resume(b.dataset.open));document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteWorkflow(b.dataset.delete));}
+function showCatalog(){return modal('Predefined boilerplate catalog',CATALOG.reduce((h,c,i)=>h+(i===0||CATALOG[i-1].group!==c.group?`<h3 style="margin:12px 0 8px">${esc(c.group)}</h3>`:'')+`<details class="logentry"><summary>${esc(c.label)}</summary><div class="codebox" style="margin-top:8px">${esc(c.markup)}</div></details>`,'') );}
+async function deleteWorkflow(id){let w=S.workflows.find(x=>x.id===id);if(!w||S.busy)return;if(!await confirm('Delete saved workflow?',`Delete “${w.name}” and its mapping, directory reference and history? Your website files and previously injected boilerplates will remain unchanged.`,'Delete workflow',true))return;try{let next=loadWorkflows().filter(x=>x.id!==id);writeWorkflows(next);S.workflows=next;let warning='';try{await dbOp('handles','delete',id);await dbOp('history','delete',id);}catch(e){warning='Local database cleanup failed: '+err(e);}renderHome();if(warning)alerts(warning,'warn');toast('Workflow removed. Website files untouched.');}catch(e){alerts('Could not delete workflow: '+err(e),'bad');}}
+function renderDirectory(){let returning=!!S.current;$('screen').innerHTML=heading('Step 1 · Directory',returning?'Resume site directory':'Select site directory',returning?'Restore access to the original directory.':'Select the folder containing your public website, not the repository root.')+`<section class="panel pad directory-card"><div class="directory-zone">${icon('folder')}<h2>${esc(S.root?S.root.name+'/':returning?S.current.directory+'/':'Choose your site folder')}</h2><p class="muted smalltext">${esc(S.root?(S.permission==='granted'?'Directory access available.':'Permission must be renewed.'):returning?'Saved directory reference is unavailable.':'Only files inside the selected folder will be processed.')}</p>${returning?S.root?btn('permission','Grant directory access','lock','primary',S.busy||S.permission==='granted'):btn('reopen','Select original directory','folder','primary',S.busy):btn('pick',S.root?'Change directory':'Select site directory','folder','primary',S.busy||typeof showDirectoryPicker!=='function')}${returning&&S.root&&S.permission!=='granted'?btn('reopen','Locate original folder','folder','small',S.busy):''}</div>${!returning&&S.root?`<label class="stack" style="margin-top:18px"><b>Workflow name</b><input id="wf-name" type="text" maxlength="100" value="${esc(S.workflowName||S.root.name)}" placeholder="Site name"></label>`:''}<div class="notice" style="margin-top:18px;margin-bottom:0">${icon('shield')}<div><b>Directory boundaries</b><br>Choose the actual site folder, for example <span class="mono">site/</span>. No files outside it will be processed.</div></div></section>`;setActions(`${btn('home','Workflows','back','',S.busy)}<div class="spacer"></div><span class="summary">No files modified</span>${btn('next',returning?'Open saved workflow':'Continue','arrow','primary',!S.root||S.permission!=='granted'||S.busy)}`);on('home',goHome);on('pick',pickDirectory);on('permission',requestAccess);on('reopen',locateOriginal);on('next',()=>{if($('wf-name'))S.workflowName=$('wf-name').value.trim()||S.root.name;setStage(2);});if($('wf-name'))$('wf-name').oninput=e=>S.workflowName=e.target.value;}
+async function pickDirectory(){if(S.busy)return;try{let root=await showDirectoryPicker({mode:'readwrite'});S.root=root;S.permission=await permission(root);S.workflowName=root.name;renderDirectory();if(S.permission!=='granted')alerts('Read/write permission has not been granted. Select the directory again.','warn');}catch(e){if(e?.name!=='AbortError')alerts('Directory selection failed: '+err(e),'bad');}}
+async function resume(id){if(S.busy)return;let w=S.workflows.find(x=>x.id===id);if(!w)return;resetSession();S.current={...w,mapping:w.mapping.map(x=>({...x}))};S.workflowName=w.name;S.busy=true;setStage(1);try{S.root=await dbOp('handles','get',id);S.history=await dbOp('history','get',id)||blankHistory();if(S.root)S.permission=await permission(S.root);}catch(e){S.logWarning='Could not restore all saved data: '+err(e);}finally{S.busy=false;if(S.root&&S.permission==='granted')setStage(2);else renderDirectory();if(S.logWarning)alerts(S.logWarning,'warn');}}
+async function requestAccess(){if(!S.root||S.busy)return;try{S.permission=await permission(S.root,true);renderDirectory();if(S.permission==='granted')setStage(2);else alerts('Permission was not granted. Saved workflow is intact.','warn');}catch(e){alerts('Could not renew permission: '+err(e),'bad');}}
+async function locateOriginal(){if(S.busy)return;try{let candidate=await showDirectoryPicker({mode:'readwrite'});if(!S.root||typeof S.root.isSameEntry!=='function'||!await S.root.isSameEntry(candidate)){alerts('Invalid Site Directory. The selected folder cannot be verified as the original saved directory. Open a new workflow if the original is unavailable.','bad');return;}S.root=candidate;S.permission=await permission(candidate);if(S.permission==='granted'){await dbOp('handles','put',S.current.id,candidate);setStage(2);}else renderDirectory();}catch(e){if(e?.name!=='AbortError')alerts('Directory access failed: '+err(e),'bad');}}
+function progress(text,pct){let area=$('progress-area');if(area){area.hidden=false;let bar=area.querySelector('.progressbar');if(bar&&pct!=null){bar.classList.remove('indeterminate');bar.querySelector('span').style.width=pct+'%';}if($('progress-text'))$('progress-text').textContent=text;}}
+const progressHTML=()=>`<div id="progress-area" ${S.busy?'':'hidden'}><div class="progressbar indeterminate"><span></span></div><p id="progress-text" class="muted smalltext" aria-live="polite">Working…</p></div>`;
+function renderFetch(){let returning=!!S.current,hist=S.history.runs||[],last=hist.at(-1);$('screen').innerHTML=heading('Step 2 · Discovery',returning?'Continue saved workflow':'Fetch HTML files',returning?'Review previous results, then fetch current files and update your saved mapping.':'Recursively discover all .html and .htm files inside the selected site folder.')+`<section class="panel pad directory-card"><div class="row"><div class="tile-icon">${icon('folder')}</div><div class="spacer"><h2>${esc(S.workflowName||S.root?.name)}</h2><p class="muted smalltext pathlabel">${esc(S.root?.name||S.current?.directory)}/ · Access granted</p></div></div>${returning?`<div class="metric-grid" style="margin-top:18px;grid-template-columns:repeat(2,minmax(0,1fr))"><div class="metric"><div class="label">Saved mapping</div><strong>${S.current.mapping.length}</strong></div><div class="metric"><div class="label">Recorded runs</div><strong>${hist.length}</strong></div></div><p class="muted smalltext">Last modification run: ${esc(dt(last?.finished||last?.started))}</p><div class="row" style="margin-top:12px">${btn('verify-old','Verify previous changes','check','',S.busy||!hist.length)}${btn('history','View history','history','',S.busy)}</div>${S.returnCheck?`<div style="margin-top:14px">${notice(`${S.returnCheck.filter(r=>r.state==='verified').length} verified · ${S.returnCheck.filter(r=>r.state!=='verified').length} changed or unavailable.`,S.returnCheck.some(r=>r.state!=='verified')?'warn':'good')}${btn('review-old','Inspect verification','list','small')}</div>`:''}`:''}<div class="directory-zone" style="margin-top:18px">${icon('file')}<h2>Find HTML documents</h2><p class="muted smalltext">Nested folders and HTML dependencies are included.</p>${btn('fetch','Fetch HTML Files','refresh','primary',S.busy)}</div>${progressHTML()}</section>`;setActions(`${btn('home','Workflows','back','',S.busy)}<div class="spacer"></div>${S.busy?btn('stop','Stop processing','','danger'):btn('back','Directory','back')}`);on('home',goHome);on('back',()=>setStage(1));on('fetch',fetchFiles);on('verify-old',verifyPrevious);on('history',showHistory);on('review-old',showReturnCheck);on('stop',()=>{S.stop=true;toast('Stopping after the current operation.');});}
+async function fetchFiles(){if(S.busy)return;S.busy=true;S.stop=false;renderFetch();try{let result=await discover(S.root,(n,p)=>{if(n%10===0||n===1)progress(`${n} HTML files found · ${p}`);});if(S.stop){toast('Scan stopped. No mapping changed.');return;}S.errors=result.errors;let old=new Map((S.current?.mapping||[]).map(x=>[x.path,x.id])),prev=new Map((S.history.latest||[]).map(x=>[x.path,x]));S.rows=[...result.files].map(([path,handle])=>({path,handle,available:true,id:BY_ID.has(old.get(path))?old.get(path):'',new:!old.has(path),previous:prev.get(path),validation:null,apply:false}));for(let [path,id] of old)if(!result.files.has(path))S.rows.push({path,available:false,id:BY_ID.has(id)?id:'',new:false,previous:prev.get(path),validation:{status:'unavailable',message:'File was not found in this scan.'},apply:false});S.rows.sort((a,b)=>a.path.localeCompare(b.path));S.dirty=!S.current;S.busy=false;setStage(3);if(S.errors.length)alerts(`${S.errors.length} folder(s) could not be fully scanned. Missing paths may be inaccessible, not deleted.`,'warn');else if(!S.rows.length)alerts('No HTML files found.','warn');}catch(e){alerts('Could not fetch files: '+err(e),'bad');}finally{S.busy=false;if(S.stage===2)renderFetch();}}
+async function verifyPrevious(){if(S.busy)return;S.busy=true;S.stop=false;renderFetch();let rows=(S.history.lastVerified||S.history.latest||[]).filter(r=>r.result==='verified'||r.result==='unchanged'),out=[];for(let i=0;i<rows.length&&!S.stop;i++){let r=rows[i];progress(`Verifying ${i+1} / ${rows.length} · ${r.path}`,i/Math.max(1,rows.length)*100);try{let f=await readFile(await getPath(S.root,r.path)),v=classify(f.source,r.id);out.push({path:r.path,id:r.id,state:v.status==='complete'?'verified':v.status,message:v.status==='complete'?'Mapped attributes are still present.':'Current attributes differ from previous verified result.'});}catch(e){out.push({path:r.path,id:r.id,state:'unavailable',message:err(e)});}}S.returnCheck=out;S.busy=false;renderFetch();if(S.stop)alerts('Verification stopped. Results shown are partial.','warn');}
+function showReturnCheck(){modal('Previous modification verification',`<p class="muted smalltext">Checks the most recent successfully verified modification for each file against its current mapped attributes.</p>${(S.returnCheck||[]).map(r=>`<div class="logentry"><div class="row">${dot(r.state==='verified'?'success':r.state)}<b class="wrap">${esc(r.path)}</b></div><p class="smalltext muted">${esc(r.message)} · ${esc(label(r.id))}</p></div>`).join('')||'<p>No previously verified files.</p>'}`);}
+async function saveMapping(){if(S.busy)return false;let mapping=S.rows.filter(r=>r.id).map(r=>({path:r.path,id:r.id}));let current=S.current;let latest;try{latest=loadWorkflows();}catch(e){alerts(err(e),'bad');return false;}let old=null;if(!current&&latest.length>=5){old=latest.slice().sort((a,b)=>a.created-b.created)[0];if(!await confirm('Workflow limit reached',`Saving this sixth workflow will replace the oldest: “${old.name}”. Its mapping and history will be removed. Actual website files remain unchanged.`,'Replace oldest workflow',true))return false;}if(current){let live=latest.find(w=>w.id===current.id);if(!live||live.updated!==current.updated){alerts('This saved workflow was changed or deleted in another session. Return to Workflows and reopen it before saving.','bad');return false;}}let now=Date.now(),w={id:current?.id||uid(),name:(S.workflowName||S.root.name).trim(),directory:S.root.name,created:current?.created||now,updated:Math.max(now,(current?.updated||0)+1),mapping};S.busy=true;renderTableScreen();try{await dbOp('handles','put',w.id,S.root);let next=latest.filter(x=>x.id!==w.id&&x.id!==old?.id);next.push(w);try{writeWorkflows(next);}catch(e){if(!current)await dbOp('handles','delete',w.id).catch(()=>{});throw e;}S.current=w;S.workflows=next;S.dirty=false;if(old){try{await dbOp('handles','delete',old.id);await dbOp('history','delete',old.id);}catch(e){S.logWarning='Old workflow cleanup incomplete: '+err(e);}}toast('Mapping saved · '+mapping.length+' classified files.');return true;}catch(e){alerts('Could not save preferences: '+err(e),'bad');return false;}finally{S.busy=false;renderTableScreen();if(S.logWarning)alerts(S.logWarning,'warn');}}
+// Mapping, status inspection, bulk controls, and preview.
+const option=(v,t,sel=false)=>`<option value="${esc(v)}" ${sel?'selected':''}>${esc(t)}</option>`;
+function catalogOptions(current,placeholder='Unassigned'){return option('',placeholder,!current)+['English','Arabic','Español','Features'].map(g=>`<optgroup label="${g}">${CATALOG.filter(c=>c.group===g).map(c=>option(c.id,c.label,c.id===current)).join('')}</optgroup>`).join('');}
+const PATH_SORT=(a,b)=>a.path.localeCompare(b.path,undefined,{numeric:true});
+function filtered(){let q=S.search.toLowerCase().trim();return S.rows.filter(r=>(!q||r.path.toLowerCase().includes(q)||label(r.id).toLowerCase().includes(q))&&(S.classFilter==='all'||(S.classFilter==='none'?!r.id:r.id===S.classFilter))&&(S.filter==='all'||(S.filter==='new'?r.new:S.filter==='enabled'?r.apply:S.filter==='skipped'?!r.apply:S.stage===3?S.filter==='unavailable'?!r.available:S.filter==='unassigned'?!r.id:S.filter==='mapped'&&r.id&&r.available:statusOf(r)===S.filter))).sort((a,b)=>S.sort==='class'?label(a.id).localeCompare(label(b.id))||PATH_SORT(a,b):S.sort==='status'?statusOf(a).localeCompare(statusOf(b))||PATH_SORT(a,b):S.sort==='reverse'?-PATH_SORT(a,b):PATH_SORT(a,b));}
+function metrics(){let s=S.rows;if(S.stage===3)return [['Discovered',s.filter(r=>r.available).length,''],['Mapped',s.filter(r=>r.available&&r.id).length,'success'],['Unassigned',s.filter(r=>r.available&&!r.id).length,'unassigned'],['Unavailable',s.filter(r=>!r.available).length,'unavailable']];if(S.stage===5)return [['Apply changes',s.filter(r=>r.apply).length,'success'],['Force apply',s.filter(r=>r.apply&&['complete','conflict'].includes(statusOf(r))).length,'forced'],['Skip',s.filter(r=>!r.apply).length,'skipped'],['Total files',s.length,'']];return ['missing','partial','complete','conflict'].map(k=>[STATES[k],s.filter(r=>statusOf(r)===k).length,k]);}
+function metricHTML(){return metrics().map(([n,v,c])=>`<div class="metric"><div class="label">${c?dot(c):''}${esc(n)}</div><strong>${v}</strong></div>`).join('');}
+function filterOptions(){let values=S.stage===3?[['all','All files'],['mapped','Mapped'],['unassigned','Unassigned'],['new','New files'],['unavailable','Unavailable']]:[['all','All statuses'],...['missing','partial','complete','conflict','error','unassigned','unavailable'].map(k=>[k,STATES[k]]),...(S.stage===5?[['enabled','Enabled'],['skipped','Skipped']]:[])];return values.map(([k,v])=>option(k,v,S.filter===k)).join('');}
+function renderTableScreen(){let stage=S.stage,mapping=stage===3,preview=stage===5;let names={3:['Step 3 · Mapping','Classify HTML files','Assign one predefined boilerplate to each file, then save your mapping.'],4:['Step 4 · Validation','Inspect existing boilerplates','Review the attributes currently present in each mapped HTML document.'],5:['Step 5 · Preview','Review and confirm changes','Green and blue are enabled by default. Switch on grey or red to force application.']};let [k,t,d]=names[stage];$('screen').innerHTML=heading(k,t,d,`<div class="row">${btn('history','History','history','',S.busy||!S.current)}${S.errors.length?btn('scan-issues','Scan issues ('+S.errors.length+')','warning','',S.busy):''}</div>`)+`<div class="row" style="margin-bottom:12px"><span class="tag">${icon('folder')} ${esc(S.workflowName||S.root?.name)}/</span><span class="muted smalltext">${S.rows.length} entries · ${S.dirty?'Unsaved mapping':S.current?'Mapping saved':'Not saved yet'}</span><div class="spacer"></div>${mapping?'<span class="pill">82 selectable boilerplates</span>':''}</div><div id="metrics" class="metric-grid">${metricHTML()}</div>${stage===4?notice('Hover or click a status dot to compare existing and expected values. Red conflicts require a deliberate override.'):stage===5?notice('Only enabled files will be written. Any file changed since validation will be skipped for safety. Other attributes remain untouched.'):''}<section class="panel"><div class="toolbar"><input id="search" type="search" placeholder="Search file path or classification…" aria-label="Search files" value="${esc(S.search)}" ${S.busy?'disabled':''}><select id="status-filter" aria-label="Filter status" ${S.busy?'disabled':''}>${filterOptions()}</select><select id="class-filter" aria-label="Filter classification" ${S.busy?'disabled':''}>${option('all','All classifications',S.classFilter==='all')}${option('none','Unassigned',S.classFilter==='none')}${CATALOG.map(c=>option(c.id,c.label,c.id===S.classFilter)).join('')}</select><select id="sort" aria-label="Sort files" ${S.busy?'disabled':''}>${[['path','Path A–Z'],['reverse','Path Z–A'],['class','Classification'],['status','Status']].map(([a,b])=>option(a,b,S.sort===a)).join('')}</select></div>${mapping?`<div class="bulk"><span id="selected-count" class="smalltext">${S.selected.size} selected</span><select id="bulk-class" aria-label="Bulk classification" ${S.busy?'disabled':''}>${catalogOptions('','Choose classification')}</select>${btn('bulk-apply','Assign selected','','small',S.busy||!S.selected.size)}${btn('bulk-clear','Clear mapping','','small',S.busy||!S.selected.size)}${btn('select-filtered','Select all filtered','','small',S.busy)}${btn('clear-selection','Deselect','','small',S.busy||!S.selected.size)}</div>`:''}<div class="table-wrap"><table><thead><tr>${mapping?'<th style="width:42px"><input id="page-check" type="checkbox" aria-label="Select all visible files"></th>':''}<th>HTML file / relative path</th><th style="width:34%">Classification</th><th>${mapping?'Mapping state':'Validation'}</th>${preview?'<th style="width:80px">Apply</th>':''}</tr></thead><tbody id="rows"></tbody></table></div><div class="pagination" id="pager"></div></section>${progressHTML()}`;
+  $('search').oninput=e=>{S.search=e.target.value;S.page=0;renderRows();};$('status-filter').onchange=e=>{S.filter=e.target.value;S.page=0;renderRows();};$('class-filter').onchange=e=>{S.classFilter=e.target.value;S.page=0;renderRows();};$('sort').onchange=e=>{S.sort=e.target.value;S.page=0;renderRows();};on('history',showHistory);on('scan-issues',()=>modal('Scan issues',S.errors.map(e=>`<div class="logentry"><b class="wrap">${esc(e.path)}</b><p class="muted smalltext">${esc(e.message)}</p></div>`).join('')));on('bulk-apply',()=>{let id=$('bulk-class').value;if(!id){toast('Choose a classification first.');return;}bulkMap(id);});on('bulk-clear',()=>bulkMap(''));on('select-filtered',()=>{filtered().filter(r=>r.available).forEach(r=>S.selected.add(r.path));renderRows();});on('clear-selection',()=>{S.selected.clear();renderRows();});renderRows();renderTableActions();}
+function renderTableActions(){let st=S.stage,n=S.rows.filter(r=>r.apply).length;setActions(`${btn('home','Workflows','back','',S.busy)}${btn('back',st===3?'Fetch files':st===4?'Mapping':'Validation','back','',S.busy)}<div class="spacer"></div><span id="action-summary" class="summary">${st===3?S.rows.filter(r=>r.id&&r.available).length+' mapped':st===4?'Read-only inspection':`${n} enabled · ${S.rows.length-n} skipped`}</span>${S.busy?btn('stop','Stop processing','','danger'):st===3?`${btn('save','Save Mapping','save','',!S.rows.length)}${btn('validate','Validate Existing Boilerplates','arrow','primary',!S.current||S.dirty||!S.rows.some(r=>r.available&&r.id))}`:st===4?`${btn('revalidate','Revalidate','refresh')}${btn('preview','Preview Mapping','arrow','primary')}`:`${btn('reset-overrides','Reset switches','refresh')}${btn('confirm','Confirm Changes ('+n+')','check','primary',!n)}`}`);on('home',goHome);on('back',async()=>{if(st===3){if(S.dirty&&!await confirm('Discard unsaved changes?','Return to discovery without saving the current mapping?','Discard',true))return;S.dirty=false;setStage(2);}else if(st===4)setStage(3);else setStage(4);});on('save',saveMapping);on('validate',validateAll);on('revalidate',validateAll);on('preview',()=>setStage(5));on('confirm',applyChanges);on('reset-overrides',()=>{S.rows.forEach(r=>r.apply=defaultApply(statusOf(r)));renderRows();renderTableActions();});on('stop',()=>{S.stop=true;toast('Stopping after the current operation.');});}
+function setMapping(r,id){if(r.id===id)return;r.id=id;r.validation=null;r.apply=false;S.dirty=true;}
+function bulkMap(id){for(let r of S.rows)if(r.available&&S.selected.has(r.path))setMapping(r,id);renderRows();renderTableActions();}
+function effective(r){let s=statusOf(r);return r.apply&&['complete','conflict'].includes(s)?'forced':!r.apply&&defaultApply(s)?'skipped':s;}
+function canApply(r){return r.available&&r.id&&['missing','partial','complete','conflict'].includes(statusOf(r));}
+function statusButton(r,i){let original=statusOf(r),s=S.stage===5?effective(r):original,t=s==='forced'?(original==='conflict'?'Forced replacement':'Forced injection'):s==='skipped'?'Manually skipped':STATES[s]||s;return `<button class="status-btn" data-status="${i}" aria-label="${esc(t)}; inspect attributes" title="Inspect attributes">${dot(s)}${esc(t)}${icon('info')}</button>`;}
+function renderRows(){let all=filtered(),size=S.pageSize,pages=Math.max(1,Math.ceil(all.length/size));S.page=Math.min(S.page,pages-1);let list=all.slice(S.page*size,(S.page+1)*size);let mapping=S.stage===3,preview=S.stage===5;let index=new Map(S.rows.map((r,i)=>[r,i]));$('metrics').innerHTML=metricHTML();$('rows').innerHTML=list.map(r=>{let i=index.get(r),split=r.path.lastIndexOf('/'),dir=split>=0?r.path.slice(0,split+1):'',file=r.path.slice(split+1);return `<tr class="${preview&&!r.apply?'skip-row':''}">${mapping?`<td><input type="checkbox" data-select="${i}" aria-label="Select ${esc(r.path)}" ${S.selected.has(r.path)?'checked':''} ${!r.available||S.busy?'disabled':''}></td>`:''}<td class="path"><div class="dir">${esc(dir)}</div><div class="file">${esc(file)}</div>${r.previous?`<div class="smalltext muted">Last run: ${esc(r.previous.result)}</div>`:''}</td><td>${mapping?`<select data-map="${i}" aria-label="Classification for ${esc(r.path)}" ${!r.available||S.busy?'disabled':''}>${catalogOptions(r.id)}</select>`:`<span>${esc(label(r.id))}</span>`}</td><td>${mapping?(!r.available?`<div class="row">${dot('unavailable')}<span class="smalltext">Unavailable</span><button data-remove="${i}" class="small danger" ${S.busy?'disabled':''}>Remove mapping</button></div>`:`<span class="tag ${r.new?'new':''}">${dot(r.id?'success':'unassigned')}${r.new?'New · ':''}${r.id?'Mapped':'Unassigned'}</span>`):statusButton(r,i)}</td>${preview?`<td><button class="switch" role="switch" aria-checked="${!!r.apply}" aria-label="Apply ${esc(r.path)}" title="${r.apply?'Skip file':'Enable or force application'}" data-toggle="${i}" ${!canApply(r)||S.busy?'disabled':''}></button></td>`:''}</tr>`;}).join('')||`<tr><td colspan="${mapping||preview?4:3}"><div class="empty">${icon('file')}<p>No files match these filters.</p></div></td></tr>`;
+  $('pager').innerHTML=`<span>${all.length?S.page*size+1:0}–${Math.min((S.page+1)*size,all.length)} of ${all.length} entries</span><div class="row"><label>Rows <select id="page-size" aria-label="Rows per page">${[25,50,100].map(n=>option(n,n,S.pageSize===n)).join('')}</select></label>${btn('prev-page','Previous','','small',S.page===0)}<span>Page ${S.page+1} / ${pages}</span>${btn('next-page','Next','','small',S.page>=pages-1)}</div>`;$('page-size').onchange=e=>{S.pageSize=+e.target.value;S.page=0;renderRows();};on('prev-page',()=>{S.page--;renderRows();});on('next-page',()=>{S.page++;renderRows();});
+  if(mapping){let check=$('page-check'),available=list.filter(r=>r.available);check.checked=available.length>0&&available.every(r=>S.selected.has(r.path));check.indeterminate=available.some(r=>S.selected.has(r.path))&&!check.checked;check.disabled=S.busy||!available.length;check.onchange=e=>{available.forEach(r=>e.target.checked?S.selected.add(r.path):S.selected.delete(r.path));renderRows();};$('selected-count').textContent=S.selected.size+' selected';for(let id of ['bulk-apply','bulk-clear','clear-selection'])$(id).disabled=S.busy||!S.selected.size;document.querySelectorAll('[data-select]').forEach(e=>e.onchange=()=>{let r=S.rows[+e.dataset.select];e.checked?S.selected.add(r.path):S.selected.delete(r.path);renderRows();});document.querySelectorAll('[data-map]').forEach(e=>e.onchange=()=>{setMapping(S.rows[+e.dataset.map],e.value);renderRows();renderTableActions();});document.querySelectorAll('[data-remove]').forEach(e=>e.onclick=async()=>{let r=S.rows[+e.dataset.remove];if(await confirm('Remove unavailable mapping?',`Remove the saved classification for ${r.path}? No website files will be deleted.`,'Remove mapping')){S.rows=S.rows.filter(x=>x!==r);S.dirty=true;renderRows();renderTableActions();}});}
+  document.querySelectorAll('[data-toggle]').forEach(e=>e.onclick=()=>{let r=S.rows[+e.dataset.toggle];r.apply=!r.apply;renderRows();renderTableActions();});document.querySelectorAll('[data-status]').forEach(e=>{let r=S.rows[+e.dataset.status];e.onclick=()=>{hideHover();modal('Attribute comparison',detailHTML(r,true));};e.onmouseenter=()=>showHover(e,r);e.onmouseleave=hideHover;e.onblur=hideHover;});}
+function detailHTML(r,full=false){let v=r.validation,s=statusOf(r);let body=`<div class="row" style="margin-bottom:8px">${dot(s)}<b>${esc(STATES[s]||s)}</b>${r.apply&&['complete','conflict'].includes(s)?'<span class="tag">Forced in preview</span>':''}</div><p class="smalltext muted wrap" style="margin-bottom:10px">${esc(r.path)} · ${esc(label(r.id))}</p>`;if(v?.message)body+=`<p>${esc(v.message)}</p>`;if(v?.items){body+=`<div class="compare"><div class="head">Attribute</div><div class="head">Existing</div><div class="head">Expected</div>${v.items.map(a=>`<div class="mono">${esc(a.name)}</div><div class="mono ${a.state==='match'?'match':a.state==='conflict'?'different':'absent'}">${a.existing.length?esc(a.existing.join(' | ')):'Not present'}</div><div class="mono">${esc(a.expected)}</div>`).join('')}</div>`;if(r.id==='feature')body+='<p class="smalltext muted" style="margin-top:10px">Features checks presence only. Language and all other attributes are ignored.</p>';if(full)body+=`<h3 style="margin:14px 0 6px">Existing opening tag</h3><div class="codebox">${esc(v.raw)}</div><h3 style="margin:14px 0 6px">Selected predefined boilerplate</h3><div class="codebox">${esc(BY_ID.get(r.id)?.markup)}</div><h3 style="margin:14px 0 6px">Proposed opening tag</h3><div class="codebox">${esc(r.apply||S.stage!==5?v.proposed||v.raw:v.raw)}</div>`;}return body;}
+function showHover(el,r){let h=$('hovercard');h.innerHTML=detailHTML(r);h.hidden=false;let box=el.getBoundingClientRect(),rect=h.getBoundingClientRect();h.style.left=Math.max(8,Math.min(box.left,innerWidth-rect.width-8))+'px';h.style.top=Math.max(8,box.bottom+8+rect.height>innerHeight?box.top-rect.height-8:box.bottom+8)+'px';}function hideHover(){$('hovercard').hidden=true;}window.addEventListener('scroll',hideHover,true);
+async function validateAll(){if(S.busy||!S.current||S.dirty)return;S.busy=true;S.stop=false;S.rows.forEach(r=>{r.validation={status:!r.available?'unavailable':!r.id?'unassigned':'error',message:!r.available?'Unavailable in current scan':!r.id?'Select a classification first':'Not yet validated.'};r.apply=false;});setStage(4);let candidates=S.rows.filter(r=>r.available&&r.id);for(let i=0;i<candidates.length&&!S.stop;i++){let r=candidates[i];progress(`Validating ${i+1} / ${candidates.length} · ${r.path}`,i/Math.max(1,candidates.length)*100);try{let h=await getPath(S.root,r.path),f=await readFile(h),v=classify(f.source,r.id);let proposed=parseOpening(inject(f.source,r.id,['complete','conflict'].includes(v.status))).raw;r.validation={status:v.status,items:v.items,raw:v.parsed.raw,proposed,hash:f.hash,size:f.size,modified:f.modified};r.apply=defaultApply(v.status);}catch(e){r.validation={status:'error',message:err(e)};r.apply=false;}}S.history.lastValidation=S.rows.map(r=>({path:r.path,id:r.id,status:statusOf(r),at:Date.now(),message:r.validation?.message||''}));try{await dbOp('history','put',S.current.id,S.history);}catch(e){S.logWarning='Validation history could not be saved: '+err(e);}S.busy=false;renderTableScreen();if(S.stop)alerts('Validation stopped. Unchecked files are not eligible for modification.','warn');else if(S.logWarning)alerts(S.logWarning,'warn');else toast('Validation finished. Inspect status details before preview.');}
+// Confirmed writes, post-write verification, and durable modification history.
+async function persistHistory(){await dbOp('history','put',S.current.id,S.history);}
+function summarize(results){let out={verified:0,unchanged:0,skipped:0,failed:0,stale:0,stopped:0};for(let r of results)out[r.result]=(out[r.result]||0)+1;return out;}
+function resultRecord(r,result,message,extra={}){return {path:r.path,id:r.id,validation:statusOf(r),forced:r.apply&&['conflict','complete'].includes(statusOf(r)),result,message,at:Date.now(),...extra};}
+async function applyChanges(){if(S.busy||!S.current||S.dirty||!S.rows.some(r=>r.apply&&canApply(r)))return;S.busy=true;let live;try{live=loadWorkflows().find(w=>w.id===S.current.id);if(!live||live.updated!==S.current.updated)throw Error('Saved mapping changed in another session. Reopen and revalidate.');let p=await permission(S.root);if(p!=='granted'){S.busy=false;S.permission=p;alerts('Directory permission must be renewed. Return to the directory step.','warn');return;}}catch(e){S.busy=false;alerts(err(e),'bad');return;}S.busy=true;S.stop=false;hideHover();let run={id:uid(),started:Date.now(),finished:null,results:[],state:'in-progress'};S.run=run;S.history.runs.push(run);let latest=new Map((S.history.latest||[]).map(r=>[r.path,r])),verified=new Map((S.history.lastVerified||S.history.latest||[]).filter(r=>['verified','unchanged'].includes(r.result)).map(r=>[r.path,r]));let checkpoint=async()=>{S.history.latest=[...latest.values()];S.history.lastVerified=[...verified.values()];await persistHistory();};try{await checkpoint();}catch(e){S.history.runs.pop();S.busy=false;S.run=null;alerts('Could not create a durable modification log. No files modified: '+err(e),'bad');return;}renderTableScreen();let selected=S.rows.filter(r=>r.apply&&canApply(r)),done=0;for(let r of S.rows){let rec;if(!r.apply||!canApply(r)){rec=resultRecord(r,'skipped',!r.id?'No classification selected.':!r.available?'File unavailable.':!canApply(r)?'Validation unavailable.':'Not enabled in preview.');}else if(S.stop){rec=resultRecord(r,'stopped','Processing stopped before this file.');}else{progress(`Applying ${++done} / ${selected.length} · ${r.path}`,done/selected.length*100);let writer=null,wrote=false;try{let h=await getPath(S.root,r.path),f=await readFile(h),v=r.validation,force=['complete','conflict'].includes(v.status);if(f.hash!==v.hash||f.size!==v.size||f.modified!==v.modified){rec=resultRecord(r,'stale','File changed after validation. Revalidate before modifying.');}else{let out=inject(f.source,r.id,force);if(out!==f.source||force){writer=await h.createWritable();await writer.write(encodeText(out,f.encoding,f.bom));await writer.close();writer=null;wrote=true;}let check=await readFile(h),expectedHash=await fingerprint(encodeText(out,f.encoding,f.bom));if(check.hash!==expectedHash||classify(check.source,r.id).status!=='complete')throw Error('Post-write verification failed. Inspect this file before retrying.');rec=resultRecord(r,wrote?'verified':'unchanged',wrote?'Saved and verified.':'Already matches; verified without writing.',{before:v.raw,after:parseOpening(check.source).raw});}}catch(e){if(writer)try{await writer.abort();}catch{}rec=resultRecord(r,'failed',(wrote?'Write completed, but verification failed: ':'')+err(e));}}run.results.push(rec);latest.set(r.path,rec);if(['verified','unchanged'].includes(rec.result))verified.set(r.path,rec);if(run.results.length%10===0){try{await checkpoint();}catch(e){S.logWarning='History checkpoint failed. Stopped further writes: '+err(e);S.stop=true;}}}run.finished=Date.now();run.state=S.stop?'stopped':'completed';try{await checkpoint();}catch(e){S.logWarning='Final history could not be saved. Current results are displayed, but may not persist: '+err(e);}S.busy=false;S.rows.forEach(r=>r.apply=false);setStage(6);if(S.logWarning)alerts(S.logWarning,'warn');}
+function resultRows(results){return results.map(r=>`<tr><td class="path"><div class="file">${esc(r.path)}</div><div class="muted smalltext">${esc(label(r.id))}</div></td><td><span class="tag">${dot(r.result==='verified'||r.result==='unchanged'?'success':r.result==='stale'?'stale':r.result==='failed'?'failed':'skipped')}${esc(r.result)}</span>${r.forced?'<div class="smalltext muted">Forced</div>':''}</td><td class="smalltext wrap">${esc(r.message)}${r.before||r.after?`<details style="margin-top:6px"><summary>Opening tag details</summary><div class="codebox">${esc(r.before||'')}\n→\n${esc(r.after||'')}</div></details>`:''}</td></tr>`).join('');}
+function showHistory(){let runs=S.history.runs||[];modal('Modification history',`<p class="muted smalltext">Saved for this workflow. Historical records are not a substitute for fresh validation.</p>${runs.length?runs.slice().reverse().map(r=>{let c=summarize(r.results);return `<details class="logentry"><summary>${esc(dt(r.started))} · ${esc(r.state)} · ${r.results.length} records</summary><p class="smalltext muted">${c.verified} saved · ${c.unchanged} unchanged · ${c.skipped} skipped · ${c.failed} failed · ${c.stale} stale · ${c.stopped} stopped</p><div style="overflow:auto;margin-top:10px"><table class="compact-table"><thead><tr><th>File</th><th>Result</th><th>Details</th></tr></thead><tbody>${resultRows(r.results)}</tbody></table></div></details>`;}).join(''):'<p style="margin-top:15px">No modification runs recorded yet.</p>'}${S.history.lastValidation?.length?`<details class="logentry"><summary>Last validation · ${S.history.lastValidation.length} files</summary><div style="overflow:auto"><table class="compact-table"><thead><tr><th>File</th><th>Classification</th><th>Validation</th></tr></thead><tbody>${S.history.lastValidation.map(r=>`<tr><td class="path">${esc(r.path)}</td><td>${esc(label(r.id))}</td><td>${dot(r.status)} ${esc(STATES[r.status]||r.status)}<div class="smalltext muted">${esc(r.message)}</div></td></tr>`).join('')}</tbody></table></div></details>`:''}`);}
+function renderResults(){let run=S.run;if(!run){setStage(2);return;}let c=summarize(run.results),issues=c.failed+c.stale+c.stopped;$('screen').innerHTML=heading('Run complete','Modification results',S.logWarning?'Review what was written, skipped and verified. Check the storage warning below.':'Review what was written, skipped and verified. The mapping and run history are saved locally.')+`<div class="panel result-top"><div class="tile-icon">${icon(issues?'warning':'check')}</div><div class="spacer"><h2>${issues?'Processing finished with items to review':'Processing finished'}</h2><p class="muted smalltext">${esc(S.workflowName)} · ${esc(dt(run.finished))} · ${esc(run.state)}</p></div>${btn('history','History','history')}</div><div class="metric-grid">${[['Saved & verified',c.verified,'success'],['Verified unchanged',c.unchanged,'complete'],['Skipped',c.skipped,'skipped'],['Needs attention',issues,'conflict']].map(([n,v,k])=>`<div class="metric"><div class="label">${dot(k)}${n}</div><strong>${v}</strong></div>`).join('')}</div>${issues?notice(`${c.failed} failed · ${c.stale} changed since validation · ${c.stopped} stopped. Fetch and validate again before retrying.`,'warn'):notice('All enabled writes were checked against the expected attributes and output bytes.','good')}<section class="panel"><div class="toolbar"><input id="result-search" type="search" placeholder="Search result paths…" aria-label="Search results"><select id="result-filter" aria-label="Filter results">${option('all','All results')}${Object.keys(c).map(k=>option(k,k[0].toUpperCase()+k.slice(1))).join('')}</select></div><div class="table-wrap"><table><thead><tr><th>HTML file</th><th>Result</th><th>Details</th></tr></thead><tbody id="result-rows"></tbody></table></div><div id="result-count" class="pagination"></div></section>`;let page=0;function update(reset=false){if(reset)page=0;let q=$('result-search').value.toLowerCase(),f=$('result-filter').value,rs=run.results.filter(r=>r.path.toLowerCase().includes(q)&&(f==='all'||r.result===f)),pages=Math.max(1,Math.ceil(rs.length/50));page=Math.min(page,pages-1);$('result-rows').innerHTML=resultRows(rs.slice(page*50,(page+1)*50))||'<tr><td colspan="3" class="empty">No matching results.</td></tr>';$('result-count').innerHTML=`<span>${rs.length} results</span><div class="row">${btn('res-prev','Previous','','small',page===0)}<span>Page ${page+1} / ${pages}</span>${btn('res-next','Next','','small',page===pages-1)}</div>`;on('res-prev',()=>{page--;update();});on('res-next',()=>{page++;update();});}$('result-search').oninput=()=>update(true);$('result-filter').onchange=()=>update(true);update();setActions(`${btn('home','Workflows','back')}<div class="spacer"></div><span class="summary">${S.logWarning?'Check history warning':'Run recorded'}</span>${btn('again','Fetch Again','refresh','primary')}`);on('home',goHome);on('history',showHistory);on('again',()=>{S.run=null;setStage(2);});}
+window.addEventListener('beforeunload',e=>{if(S.busy||S.dirty){e.preventDefault();e.returnValue='';}});
+reload();render();
+</script>
+</body>
+</html>
