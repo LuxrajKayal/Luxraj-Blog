@@ -1,0 +1,30 @@
+<dialog class="search-dialog" id="search-dialog" aria-labelledby="search-dialog-title" data-search-ui-mode="user" data-feature="true">
+  <div class="search-dialog__utility-row">
+    <fieldset class="search-mode-switch" data-search-mode-switch data-mode="general">
+      <legend class="search-mode-switch__legend">وضع البحث</legend>
+      <input class="search-mode-switch__radio" type="radio" name="search-mode" id="search-mode-general" value="general" checked>
+      <label class="search-mode-switch__label" for="search-mode-general">البحث العام</label>
+      <input class="search-mode-switch__radio" type="radio" name="search-mode" id="search-mode-tag" value="tag">
+      <label class="search-mode-switch__label" for="search-mode-tag">البحث بالوسوم</label>
+      <span class="search-mode-switch__thumb" aria-hidden="true"></span>
+    </fieldset>
+    <button class="search-dialog__close" type="button" data-search-close aria-label="إغلاق البحث" title="إغلاق البحث">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <div class="search-dialog__header">
+    <div>
+      <p class="eyebrow" id="search-dialog-eyebrow">مكتبة لوكسراج</p>
+      <h2 id="search-dialog-title">البحث عن المقالات</h2>
+    </div>
+  </div>
+
+  <section class="search-dialog__view" id="general-search-view" aria-label="البحث العام"></section>
+
+  <section class="search-dialog__view" id="tag-search-view" aria-label="نتائج البحث بالوسوم" hidden>
+    <div class="search-results-heading"><p id="tag-search-result-count" aria-live="polite">المقالات المرتبطة بهذا الوسم</p><span>نتائج الوسوم</span></div>
+    <div class="search-results" id="tag-search-results" tabindex="0" aria-label="المقالات المرتبطة بالوسم المحدد"></div>
+    <div class="tag-search__actions"><button class="tag-search__load-more" id="tag-search-load-more" type="button" hidden>تحميل 10 أخرى</button></div>
+  </section>
+</dialog>
