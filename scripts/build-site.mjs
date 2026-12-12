@@ -10,12 +10,14 @@
  */
 import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { loadEditions, editionFor, rootsFor, isEditionPartialDirectory, renderEditionFragment } from './edition-resolver.mjs';
 import { fileURLToPath } from 'node:url';
 import { ensureSeoEligibilityMarker } from './injectors/permanent-element-injector.mjs';
 
 const REPOSITORY_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE_DIR = path.join(REPOSITORY_ROOT, 'site');
 const PARTIAL_DIR = path.join(SITE_DIR, 'partials');
+const EDITIONS = await loadEditions(path.join(REPOSITORY_ROOT, 'scripts/config/site-editions.json'));
 const OUTPUT_DIR = path.join(REPOSITORY_ROOT, '_site');
 
 const PARTIALS = {
@@ -308,7 +310,7 @@ function validateStandaloneNewsletterPage(html, relativeFile) {
   if (!/<html\b/i.test(html) || !/<body\b/i.test(html) || !html.toLowerCase().includes('</html>')) {
     throw new Error(relativeFile + ' must be a complete standalone HTML document.');
   }
-  if (/<!-- SHARED:|{{ROOT}}/.test(html)) {
+  if (/<!-- SHARED:|{{(?:ROOT|SHARED_ROOT|EDITION_ROOT|PAGE:[^}]+)}}/.test(html)) {
     throw new Error(relativeFile + ' must not contain shared-component markers or root tokens.');
   }
   if (/<link\b[^>]*\brel\s*=\s*(["'])[^"']*stylesheet[^"']*\1/i.test(html)) {
@@ -414,17 +416,18 @@ function validateStandalone404(html, relativeFile) {
 }
 
 function expandSharedComponents(sourceHtml, relativeFile, partialContents) {
+  const edition = editionFor(relativeFile, EDITIONS);
   const usesArticleLayout = sourceHtml.includes(markerFor('ARTICLE-LAYOUT'));
   let html = expandArticleLayout(sourceHtml, relativeFile, partialContents);
 
   assertMarkerCounts(html, relativeFile);
   assertNoLegacyShell(html, relativeFile);
 
-  const rootPrefix = pageRootPrefix(sourceHtml, relativeFile);
+  const rootPrefix = edition.directory ? rootsFor(relativeFile, edition).shared : pageRootPrefix(sourceHtml, relativeFile);
 
   for (const name of MARKER_NAMES) {
     const marker = markerFor(name);
-    const fragment = partialContents[name].replaceAll('{{ROOT}}', rootPrefix).trim();
+    const fragment = renderEditionFragment(partialContents[name], relativeFile, edition, SITE_DIR, rootPrefix).trim();
     html = html.replace(marker, fragment);
   }
 
@@ -452,7 +455,7 @@ function injectSearchDialog(html, searchDialogHtml, rootPrefix, relativeFile) {
     throw new Error(relativeFile + ' has no closing </body> tag for the shared Search dialog.');
   }
 
-  const fragment = searchDialogHtml.replaceAll('{{ROOT}}', rootPrefix).trim();
+  const fragment = renderEditionFragment(searchDialogHtml, relativeFile, editionFor(relativeFile, EDITIONS), SITE_DIR, rootPrefix).trim();
   if (!/<dialog\b[^>]*\bid\s*=\s*(["'])search-dialog\1/i.test(fragment)) {
     throw new Error('The shared Search dialog partial is missing its expected dialog element.');
   }
@@ -516,7 +519,7 @@ async function walkAndBuild(sourceDirectory, relativeDirectory, partialContents,
     const normalizedRelativePath = relativePath.split(path.sep).join('/');
 
     // Shared HTML fragments are inputs to assembly, not public pages.
-    if (!relativeDirectory && entry.isDirectory() && entry.name === 'partials') continue;
+    if (entry.isDirectory() && isEditionPartialDirectory(normalizedRelativePath, EDITIONS)) continue;
 
     const sourcePath = path.join(sourceDirectory, entry.name);
     const outputPath = path.join(OUTPUT_DIR, relativePath);
@@ -557,7 +560,8 @@ async function walkAndBuild(sourceDirectory, relativeDirectory, partialContents,
     // Inject one consistent icon set into every populated page, including standalone pages.
     // pageRootPrefix keeps URLs correct from nested article/category routes.
     // Resolve icon URLs relative to the mirrored public output location.
-    const faviconRootPrefix = pageRootPrefix(sourceHtml, normalizedRelativePath);
+    const edition = editionFor(normalizedRelativePath, EDITIONS);
+    const faviconRootPrefix = edition.directory ? rootsFor(normalizedRelativePath, edition).shared : pageRootPrefix(sourceHtml, normalizedRelativePath);
     sourceHtml = injectFaviconLinks(sourceHtml, faviconRootPrefix, normalizedRelativePath);
 
     // Newsletter callback pages are intentionally standalone: no site shell or popup injection.
@@ -584,7 +588,7 @@ async function walkAndBuild(sourceDirectory, relativeDirectory, partialContents,
       continue;
     }
 
-    const builtHtml = expandSharedComponents(sourceHtml, normalizedRelativePath, partialContents);
+    const builtHtml = expandSharedComponents(sourceHtml, normalizedRelativePath, partialContents[edition.id] || partialContents[EDITIONS.defaultEdition]);
     await writeFile(outputPath, builtHtml, 'utf8');
     stats.builtPages += 1;
   }
@@ -664,7 +668,19 @@ async function main() {
   await mkdir(path.dirname(newsletterAssetPath), { recursive: true });
   await writeFile(newsletterAssetPath, newsletterPopupHtml, 'utf8');
 
-  await walkAndBuild(SITE_DIR, '', partialContents, stats);
+  const editionPartials = { [EDITIONS.defaultEdition]: partialContents };
+  for (const [id, edition] of Object.entries(EDITIONS.editions)) {
+    if (!edition.directory) continue;
+    const selected = {...partialContents};
+    for (const [name, sourcePath] of Object.entries({...PARTIALS, SEARCH_DIALOG: SEARCH_DIALOG_PARTIAL, THEME_INIT: THEME_INIT_PARTIAL})) {
+      const local = path.join(SITE_DIR, edition.directory, 'partials', path.basename(sourcePath));
+      try { selected[name] = await readFile(local, 'utf8'); }
+      catch (error) { if (error.code !== 'ENOENT') throw error; continue; }
+      if (!selected[name].trim()) throw Error('Empty partial: '+local);
+    }
+    editionPartials[id] = selected;
+  }
+  await walkAndBuild(SITE_DIR, '', editionPartials, stats);
   await writeLegacyRouteRedirects();
   await writeFile(path.join(OUTPUT_DIR, '.nojekyll'), '', 'utf8');
 

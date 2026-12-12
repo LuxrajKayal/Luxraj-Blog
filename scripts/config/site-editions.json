@@ -1,0 +1,23 @@
+{
+  "defaultEdition": "en",
+  "editions": {
+    "en": {
+      "directory": "",
+      "direction": "ltr",
+      "idPrefix": "EN",
+      "label": "English"
+    },
+    "ar": {
+      "directory": "ar",
+      "direction": "rtl",
+      "idPrefix": "AR",
+      "label": "العربية"
+    },
+    "es": {
+      "directory": "es",
+      "direction": "ltr",
+      "idPrefix": "ES",
+      "label": "Español"
+    }
+  }
+}
