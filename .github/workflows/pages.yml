@@ -8,6 +8,7 @@ on:
     paths:
       - "site/**"
       - "scripts/**"
+      - "page-id-data/**"
       - "search-dependencies/pagefind/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -17,7 +18,7 @@ permissions:
 
 concurrency:
   group: github-pages-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -46,6 +47,28 @@ jobs:
 
       - name: Test deployment artifact validation
         run: node --test scripts/verify-pages-artifact.test.mjs
+
+      - name: Test permanent Page ID allocator
+        run: python3 scripts/test-page-ids.py
+
+      # Only main allocates permanent identities. Preview branches must not fork
+      # the authoritative numbering history.
+      - name: Assign and persist permanent Page IDs
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+          python3 scripts/assign-page-ids.py
+          python3 scripts/assign-page-ids.py --check
+          git add -- site page-id-data/registry.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: assign permanent Page IDs and update registry"
+            git push origin HEAD:main
+          fi
 
       - name: Build public site
         shell: bash
@@ -79,6 +102,16 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore: persist SEO markers and pinned Pagefind distribution"
           git push origin "HEAD:${GITHUB_REF}"
+
+      - name: Verify source Page IDs after build
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/assign-page-ids.py --check
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+          test ! -e _site/page-id-data
 
       - name: Name Pages artifact
         if: github.ref == 'refs/heads/main'

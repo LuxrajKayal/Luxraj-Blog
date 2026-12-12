@@ -37,7 +37,7 @@ function validate(d){
 }
 
 function doc(title,content,kind){return `<!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" dir="ltr" data-cms-website="blog" data-cms-seo-type="attributionPage" data-cms-page-id="true">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -162,6 +162,17 @@ export async function buildPioneers(siteDir) {
   for(const name of pages.keys()){
     try{existing.set(name,await readFile(path.join(out,name),"utf8"));}
     catch(error){if(error.code!=="ENOENT")throw error;}
+  }
+  // These are regenerated documents. Retain the owner's opening attributes
+  // and permanent identity rather than overwriting them with the template.
+  for(const [name,previous] of existing){
+    const opening=previous.match(/<html\b(?:[^>"']|"[^"]*"|'[^']*')*>/i);
+    const tags=previous.match(/<meta\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi)||[];
+    const ids=tags.filter(tag=>/\sname\s*=\s*(["'])luxraj:page-id\1/i.test(tag));
+    need(opening&&ids.length<=1,name+" ambiguous permanent metadata");
+    let generated=pages.get(name).replace(/<html\b[^>]*>/i,()=>opening[0]);
+    if(ids.length) generated=generated.replace(/<head>/i,()=>"<head>\n  "+ids[0]);
+    pages.set(name,generated);
   }
   const plan=diffPages(pages,existing);
   await mkdir(out,{recursive:true});

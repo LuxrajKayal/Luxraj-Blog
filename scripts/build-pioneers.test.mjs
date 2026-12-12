@@ -47,9 +47,14 @@ test("first build, no-op rerun, one record edit, invalid input",async()=>{
     await writeFile(file,JSON.stringify(master));
     assert.deepEqual(await buildPioneers(dir),{created:367,updated:0,unchanged:0});
     assert.deepEqual(await buildPioneers(dir),{created:0,updated:0,unchanged:367});
+    const generated=path.join(dir,"pioneers","01-01.html");
+    const assigned=(await readFile(generated,"utf8")).replace("<head>",'<head>\n  <meta name="luxraj:page-id" content="LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_01-01">');
+    await writeFile(generated,assigned);
+    assert.deepEqual(await buildPioneers(dir),{created:0,updated:0,unchanged:367});
     const d=structuredClone(master);d.pioneers["01-01"].quote+=" test";
     await writeFile(file,JSON.stringify(d));
     assert.deepEqual(await buildPioneers(dir),{created:0,updated:1,unchanged:366});
+    assert.match(await readFile(generated,"utf8"),/LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_01-01/);
     delete d.pioneers["02-29"];await writeFile(file,JSON.stringify(d));
     await assert.rejects(()=>buildPioneers(dir));
   }finally{await rm(dir,{recursive:true,force:true})}
