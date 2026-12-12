@@ -202,9 +202,10 @@ try{
       const closed=await evaluate(`(()=>{const d=document.querySelector('.edition-switch');return {tag:d.tagName,open:d.open,visible:d.querySelector('summary').textContent.trim(),links:[...d.querySelectorAll('a')].map(a=>a.hreflang),current:d.querySelector('a[aria-current=page]').hreflang,hidden:d.querySelector('ul').getBoundingClientRect().height===0}})()`);
       assert.equal(closed.tag,"DETAILS");assert.equal(closed.open,false);assert.equal(closed.current,lang);assert.deepEqual(closed.links,["en","ar","es"]);assert(closed.hidden);
       assert.equal(closed.visible,({en:"English",ar:"العربية",es:"Español"})[lang]);
-      await evaluate("document.querySelector('.edition-switch summary').focus()");
-      await send("Input.dispatchKeyEvent",{type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
-      await send("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
+      await send("Page.bringToFront");
+      assert(await evaluate("(()=>{const s=document.querySelector('.edition-switch summary');s.focus();return document.activeElement===s})()"),lang+" summary focusable");
+      await send("Input.dispatchKeyEvent",{type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13,text:"\r",unmodifiedText:"\r"});
+      await send("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
       await until(()=>evaluate("document.querySelector('.edition-switch').open"),lang+" keyboard disclosure");
       const panel=await evaluate(`(()=>{const d=document.querySelector('.edition-switch'),m=d.querySelector('ul');m.scrollIntoView({block:'nearest',inline:'nearest'});const r=m.getBoundingClientRect(),b=document.querySelector('.topbar').getBoundingClientRect();return {height:r.height,width:r.width,top:r.top,bottom:r.bottom,barBottom:b.bottom,position:getComputedStyle(m).position}})()`);
       assert(panel.height>0&&panel.width>0);if(mobile){assert.equal(panel.position,"static");assert(panel.bottom<=panel.barBottom+2,"phone menu not vertically clipped");}else assert.equal(panel.position,"absolute");
