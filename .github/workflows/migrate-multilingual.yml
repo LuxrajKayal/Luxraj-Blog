@@ -1,0 +1,36 @@
+name: Migrate verified multilingual development
+on:
+  push:
+    branches: [migration-multilingual-20261212]
+permissions:
+  contents: write
+  actions: write
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Verify and fast-forward exact development commit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          base=2d6dc1df9d68a134197edc6fdf37b6fe8d85b0ac
+          target=8ec82d400b1897a4c433b3f61d1f972cd498b75d
+          git fetch --no-tags origin refs/heads/main refs/heads/snapshot-before-multilingual-migration-20261212
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$base"
+          test "$(git ls-remote origin refs/heads/snapshot-before-multilingual-migration-20261212 | cut -f1)" = "$base"
+          git fetch --no-tags https://github.com/LuxrajKayal/Luxraj-Blog-Multilingual-test.git refs/heads/main
+          test "$(git rev-parse FETCH_HEAD)" = "$target"
+          test "$(git rev-parse "$target^{tree}")" = "9efc5a5472ccfa6070d3d1650ad07213a81ce2db"
+          git merge-base --is-ancestor "$base" "$target"
+          test "$(git diff --name-only "$base" "$target" | wc -l)" -eq 133
+          test -z "$(git diff --name-only --diff-filter=D "$base" "$target")"
+          test -z "$(git diff --name-only "$base" "$target" -- .github/workflows)"
+          git push origin "$target:refs/heads/main"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$target"
+          echo "Verified production main fast-forward to $target"
+          gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
