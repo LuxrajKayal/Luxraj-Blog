@@ -1,0 +1,32 @@
+name: One-time Page ID language migration
+on:
+  push:
+    branches: ['maintenance/page-id-language-migration-20261212']
+permissions:
+  contents: write
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Audit and prepare isolated migration candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          script="$RUNNER_TEMP/migrate-page-ids.py"
+          cp .github/maintenance/migrate-page-ids.py "$script"
+          git checkout --detach 64fe2c18f92bce019501d91abd660a1e619b32fb
+          test "$(git rev-parse HEAD)" = "64fe2c18f92bce019501d91abd660a1e619b32fb"
+          python3 "$script"
+          git add -- site
+          git diff --cached --quiet && { echo "Nothing to migrate"; exit 1; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Migrate existing Page IDs to language-specific prefixes"
+          git diff --stat 64fe2c18f92bce019501d91abd660a1e619b32fb HEAD
+          git push origin HEAD:refs/heads/maintenance/page-id-language-result-20261212
+          git rev-parse HEAD >> "$GITHUB_STEP_SUMMARY"
