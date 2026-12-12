@@ -2934,6 +2934,12 @@
       "language": "en",
       "status": "active",
       "previousPaths": []
+    },
+    "LUX_ES-HOME-SITE-ES-INDEX-01": {
+      "path": "site/es/index.html",
+      "language": "es",
+      "status": "active",
+      "previousPaths": []
     }
   }
 }
