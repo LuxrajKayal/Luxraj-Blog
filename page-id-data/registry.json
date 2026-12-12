@@ -1,1 +1,2933 @@
-{"schemaVersion":1,"pages":{}}
+{
+  "schemaVersion": 1,
+  "pages": {
+    "LUX_EN-ABOUT-SITE-PAGES-ABOUT-01": {
+      "path": "site/pages/about.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-BUYING_ADVICE-CAMERAS-BUYING_A-01": {
+      "path": "site/categories/buying-advice/cameras/articles/buying-a-camera-matching-sensor-lens-and-workflow.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-BUYING_ADVICE-HOME_NETWORKING-CHOOSING_HOME-01": {
+      "path": "site/categories/buying-advice/home-networking/articles/choosing-home-networking-equipment-for-your-layout.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-BUYING_ADVICE-LAPTOPS-BUYING_A-01": {
+      "path": "site/categories/buying-advice/laptops/articles/buying-a-laptop-a-practical-checklist-before-checkout.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-BUYING_ADVICE-PC_COMPONENTS-CHOOSING_PC-01": {
+      "path": "site/categories/buying-advice/pc-components/articles/choosing-pc-components-without-wasting-the-budget.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-BUYING_ADVICE-PHONES-BUYING_A-01": {
+      "path": "site/categories/buying-advice/phones/articles/buying-a-phone-which-features-are-worth-paying-for.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-BUYING_ADVICE-SMART_HOME-BUYING_SMART-01": {
+      "path": "site/categories/buying-advice/smart-home/articles/buying-smart-home-devices-that-work-together.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-ENGINEERING-DRONE_TECHNOLOGY-A_PRE-01": {
+      "path": "site/categories/engineering/drone-technology/articles/a-pre-flight-inspection-checklist-for-small-drones.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-ENGINEERING-DRONE_TECHNOLOGY-CHOOSING_A-02": {
+      "path": "site/categories/engineering/drone-technology/articles/choosing-a-power-distribution-board-for-a-multirotor.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-ENGINEERING-DRONE_TECHNOLOGY-DIAGNOSING_A-03": {
+      "path": "site/categories/engineering/drone-technology/articles/diagnosing-a-drone-that-will-not-arm.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-ENGINEERING-DRONE_TECHNOLOGY-DRONE_BATTERIES-04": {
+      "path": "site/categories/engineering/drone-technology/articles/drone-batteries-current-connectors-and-voltage-sag.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-ENGINEERING-DRONE_TECHNOLOGY-HOW_A-05": {
+      "path": "site/categories/engineering/drone-technology/articles/how-a-drone-flight-controller-connects-aircraft-systems.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-ENGINEERING-ELECTRICAL-A_SAFEGUIDE-01": {
+      "path": "site/categories/engineering/electrical/articles/a-safe-checklist-for-low-voltage-bench-testing.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-ENGINEERING-ELECTRICAL-CHOOSING_A-02": {
+      "path": "site/categories/engineering/electrical/articles/choosing-a-multimeter-for-electrical-measurements.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-ENGINEERING-ELECTRICAL-READING_A-03": {
+      "path": "site/categories/engineering/electrical/articles/reading-a-basic-circuit-diagram-before-wiring.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-ENGINEERING-ELECTRICAL-VOLTAGE_CURRENT-04": {
+      "path": "site/categories/engineering/electrical/articles/voltage-current-and-resistance-in-practical-troubleshooting.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-ENGINEERING-ELECTRICAL-WHAT_MCBS-05": {
+      "path": "site/categories/engineering/electrical/articles/what-mcbs-and-rcds-protect-against.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-ENGINEERING-LABS-A_FIRST-01": {
+      "path": "site/categories/engineering/labs/articles/a-first-approach-to-oscilloscope-measurements.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-ENGINEERING-LABS-HOW_TO-02": {
+      "path": "site/categories/engineering/labs/articles/how-to-document-a-test-so-it-can-be-repeated.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-ENGINEERING-LABS-ORGANIZING_PROTOTYPES-03": {
+      "path": "site/categories/engineering/labs/articles/organizing-prototypes-measurements-and-revisions.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-ENGINEERING-LABS-SETTING_UP-04": {
+      "path": "site/categories/engineering/labs/articles/setting-up-a-repeatable-electronics-bench.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-ENGINEERING-LABS-USING_A-05": {
+      "path": "site/categories/engineering/labs/articles/using-a-bench-power-supply-safely.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-ENGINEERING-MECHANICAL-A_MAINTENANCE-01": {
+      "path": "site/categories/engineering/mechanical/articles/a-maintenance-checklist-for-small-mechanisms.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-ENGINEERING-MECHANICAL-BEARINGS_SHAFTS-02": {
+      "path": "site/categories/engineering/mechanical/articles/bearings-shafts-and-alignment-a-workshop-checklist.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-ENGINEERING-MECHANICAL-CHOOSING_FASTENERS-03": {
+      "path": "site/categories/engineering/mechanical/articles/choosing-fasteners-for-a-mechanical-assembly.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-ENGINEERING-MECHANICAL-TORQUE_PRELOAD-04": {
+      "path": "site/categories/engineering/mechanical/articles/torque-preload-and-thread-engagement-explained.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-ENGINEERING-MECHANICAL-WHY_VIBRATION-05": {
+      "path": "site/categories/engineering/mechanical/articles/why-vibration-appears-in-rotating-machinery.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-HARDWARE-BENCH_TOOLS-BENCH_TOOLS-01": {
+      "path": "site/categories/hardware/bench-tools/articles/bench-tools-sample-choosing-a-multimeter-and-soldering-station.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-HARDWARE-DRONES-DRONE_HARDWARE-01": {
+      "path": "site/categories/hardware/drones/articles/drone-hardware-sample-flight-controllers-and-power-distribution.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-HARDWARE-NETWORKING-NETWORK_HARDWARE-01": {
+      "path": "site/categories/hardware/networking/articles/network-hardware-sample-router-switch-and-access-point.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-HARDWARE-PC_COMPONENTS-PC_COMPONENT-01": {
+      "path": "site/categories/hardware/pc-components/articles/pc-component-sample-checking-compatibility-before-a-build.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-HARDWARE-PERIPHERALS-PERIPHERAL_SAMPLE-01": {
+      "path": "site/categories/hardware/peripherals/articles/peripheral-sample-choosing-tools-for-a-workstation.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-HARDWARE-STORAGE-STORAGE_SAMPLE-01": {
+      "path": "site/categories/hardware/storage/articles/storage-sample-ssd-interfaces-and-real-world-workloads.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-HOW_TO-ANDROID-HOW_TO-01": {
+      "path": "site/categories/how-to/android/articles/how-to-improve-android-battery-life-without-guesswork.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-HOW_TO-DIY_REPAIR-HOW_TO-01": {
+      "path": "site/categories/how-to/diy-repair/articles/how-to-plan-a-safe-electronics-repair.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-HOW_TO-LINUX-HOW_TO-01": {
+      "path": "site/categories/how-to/linux/articles/how-to-choose-a-linux-desktop-for-an-older-computer.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-HOW_TO-NETWORKING-HOW_TO-01": {
+      "path": "site/categories/how-to/networking/articles/how-to-troubleshoot-a-home-wi-fi-dead-zone.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-HOW_TO-TROUBLESHOOTING-A_REPEATABLE-01": {
+      "path": "site/categories/how-to/troubleshooting/articles/a-repeatable-workflow-for-technical-troubleshooting.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-HOW_TO-WINDOWS-HOW_TO-01": {
+      "path": "site/categories/how-to/windows/articles/how-to-diagnose-a-slow-windows-pc.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-PIONEERS-TRIBUTE-00": {
+      "path": "site/pages/pioneer-tribute.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-REVIEWS-AUDIO-AUDIO_REVIEW-01": {
+      "path": "site/categories/reviews/audio/articles/audio-review-sample-comfort-tuning-and-connection-quality.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-REVIEWS-CAMERAS-CAMERA_REVIEW-01": {
+      "path": "site/categories/reviews/cameras/articles/camera-review-sample-autofocus-and-low-light-behavior.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-REVIEWS-DRONES-DRONE_REVIEW-01": {
+      "path": "site/categories/reviews/drones/articles/drone-review-sample-flight-payload-and-serviceability.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-REVIEWS-LAPTOPS_PCS-LAPTOP_REVIEW-01": {
+      "path": "site/categories/reviews/laptops-pcs/articles/laptop-review-sample-performance-under-sustained-load.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-REVIEWS-PHONES-PHONE_REVIEW-01": {
+      "path": "site/categories/reviews/phones/articles/phone-review-sample-beyond-the-specification-sheet.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-REVIEWS-SMART_HOME-SMART_HOME-01": {
+      "path": "site/categories/reviews/smart-home/articles/smart-home-review-sample-reliability-and-privacy.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-SOFTWARE-AI_TOOLS-AI_SOFTWARE-01": {
+      "path": "site/categories/software/ai-tools/articles/ai-software-sample-useful-features-and-limitations.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-SOFTWARE-DEVELOPER_TOOLS-DEVELOPER_TOOLS-01": {
+      "path": "site/categories/software/developer-tools/articles/developer-tools-sample-editor-terminal-and-version-control.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-SOFTWARE-OPEN_SOURCE-OPEN_SOURCE-01": {
+      "path": "site/categories/software/open-source/articles/open-source-utilities-sample-assessing-a-small-project.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-SOFTWARE-OPERATING_SYSTEMS-OPERATING_SYSTEM-01": {
+      "path": "site/categories/software/operating-systems/articles/operating-system-sample-choosing-the-right-environment.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-SOFTWARE-PRIVACY_SECURITY-PRIVACY_SOFTWARE-01": {
+      "path": "site/categories/software/privacy-security/articles/privacy-software-sample-what-a-permission-means.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-SOFTWARE-PRODUCTIVITY-PRODUCTIVITY_SOFTWARE-01": {
+      "path": "site/categories/software/productivity/articles/productivity-software-sample-a-maintainable-workflow.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_01-01": {
+      "path": "site/pioneers/01-01.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_02-02": {
+      "path": "site/pioneers/01-02.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_03-03": {
+      "path": "site/pioneers/01-03.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_04-04": {
+      "path": "site/pioneers/01-04.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_05-05": {
+      "path": "site/pioneers/01-05.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_06-06": {
+      "path": "site/pioneers/01-06.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_07-07": {
+      "path": "site/pioneers/01-07.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_08-08": {
+      "path": "site/pioneers/01-08.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_09-09": {
+      "path": "site/pioneers/01-09.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_10-10": {
+      "path": "site/pioneers/01-10.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_11-11": {
+      "path": "site/pioneers/01-11.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_12-12": {
+      "path": "site/pioneers/01-12.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_13-13": {
+      "path": "site/pioneers/01-13.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_14-14": {
+      "path": "site/pioneers/01-14.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_15-15": {
+      "path": "site/pioneers/01-15.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_16-16": {
+      "path": "site/pioneers/01-16.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_17-17": {
+      "path": "site/pioneers/01-17.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_18-18": {
+      "path": "site/pioneers/01-18.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_19-19": {
+      "path": "site/pioneers/01-19.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_20-20": {
+      "path": "site/pioneers/01-20.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_21-21": {
+      "path": "site/pioneers/01-21.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_22-22": {
+      "path": "site/pioneers/01-22.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_23-23": {
+      "path": "site/pioneers/01-23.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_24-24": {
+      "path": "site/pioneers/01-24.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_25-25": {
+      "path": "site/pioneers/01-25.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_26-26": {
+      "path": "site/pioneers/01-26.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_27-27": {
+      "path": "site/pioneers/01-27.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_28-28": {
+      "path": "site/pioneers/01-28.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_29-29": {
+      "path": "site/pioneers/01-29.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_30-30": {
+      "path": "site/pioneers/01-30.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-01_31-31": {
+      "path": "site/pioneers/01-31.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_01-32": {
+      "path": "site/pioneers/02-01.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_02-33": {
+      "path": "site/pioneers/02-02.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_03-34": {
+      "path": "site/pioneers/02-03.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_04-35": {
+      "path": "site/pioneers/02-04.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_05-36": {
+      "path": "site/pioneers/02-05.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_06-37": {
+      "path": "site/pioneers/02-06.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_07-38": {
+      "path": "site/pioneers/02-07.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_08-39": {
+      "path": "site/pioneers/02-08.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_09-40": {
+      "path": "site/pioneers/02-09.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_10-41": {
+      "path": "site/pioneers/02-10.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_11-42": {
+      "path": "site/pioneers/02-11.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_12-43": {
+      "path": "site/pioneers/02-12.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_13-44": {
+      "path": "site/pioneers/02-13.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_14-45": {
+      "path": "site/pioneers/02-14.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_15-46": {
+      "path": "site/pioneers/02-15.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_16-47": {
+      "path": "site/pioneers/02-16.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_17-48": {
+      "path": "site/pioneers/02-17.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_18-49": {
+      "path": "site/pioneers/02-18.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_19-50": {
+      "path": "site/pioneers/02-19.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_20-51": {
+      "path": "site/pioneers/02-20.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_21-52": {
+      "path": "site/pioneers/02-21.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_22-53": {
+      "path": "site/pioneers/02-22.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_23-54": {
+      "path": "site/pioneers/02-23.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_24-55": {
+      "path": "site/pioneers/02-24.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_25-56": {
+      "path": "site/pioneers/02-25.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_26-57": {
+      "path": "site/pioneers/02-26.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_27-58": {
+      "path": "site/pioneers/02-27.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_28-59": {
+      "path": "site/pioneers/02-28.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-02_29-60": {
+      "path": "site/pioneers/02-29.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_01-61": {
+      "path": "site/pioneers/03-01.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_02-62": {
+      "path": "site/pioneers/03-02.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_03-63": {
+      "path": "site/pioneers/03-03.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_04-64": {
+      "path": "site/pioneers/03-04.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_05-65": {
+      "path": "site/pioneers/03-05.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_06-66": {
+      "path": "site/pioneers/03-06.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_07-67": {
+      "path": "site/pioneers/03-07.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_08-68": {
+      "path": "site/pioneers/03-08.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_09-69": {
+      "path": "site/pioneers/03-09.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_10-70": {
+      "path": "site/pioneers/03-10.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_11-71": {
+      "path": "site/pioneers/03-11.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_12-72": {
+      "path": "site/pioneers/03-12.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_13-73": {
+      "path": "site/pioneers/03-13.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_14-74": {
+      "path": "site/pioneers/03-14.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_15-75": {
+      "path": "site/pioneers/03-15.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_16-76": {
+      "path": "site/pioneers/03-16.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_17-77": {
+      "path": "site/pioneers/03-17.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_18-78": {
+      "path": "site/pioneers/03-18.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_19-79": {
+      "path": "site/pioneers/03-19.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_20-80": {
+      "path": "site/pioneers/03-20.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_21-81": {
+      "path": "site/pioneers/03-21.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_22-82": {
+      "path": "site/pioneers/03-22.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_23-83": {
+      "path": "site/pioneers/03-23.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_24-84": {
+      "path": "site/pioneers/03-24.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_25-85": {
+      "path": "site/pioneers/03-25.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_26-86": {
+      "path": "site/pioneers/03-26.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_27-87": {
+      "path": "site/pioneers/03-27.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_28-88": {
+      "path": "site/pioneers/03-28.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_29-89": {
+      "path": "site/pioneers/03-29.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_30-90": {
+      "path": "site/pioneers/03-30.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-03_31-91": {
+      "path": "site/pioneers/03-31.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_01-92": {
+      "path": "site/pioneers/04-01.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_02-93": {
+      "path": "site/pioneers/04-02.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_03-94": {
+      "path": "site/pioneers/04-03.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_04-95": {
+      "path": "site/pioneers/04-04.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_05-96": {
+      "path": "site/pioneers/04-05.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_06-97": {
+      "path": "site/pioneers/04-06.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_07-98": {
+      "path": "site/pioneers/04-07.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_08-99": {
+      "path": "site/pioneers/04-08.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_09-100": {
+      "path": "site/pioneers/04-09.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_10-101": {
+      "path": "site/pioneers/04-10.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_11-102": {
+      "path": "site/pioneers/04-11.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_12-103": {
+      "path": "site/pioneers/04-12.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_13-104": {
+      "path": "site/pioneers/04-13.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_14-105": {
+      "path": "site/pioneers/04-14.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_15-106": {
+      "path": "site/pioneers/04-15.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_16-107": {
+      "path": "site/pioneers/04-16.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_17-108": {
+      "path": "site/pioneers/04-17.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_18-109": {
+      "path": "site/pioneers/04-18.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_19-110": {
+      "path": "site/pioneers/04-19.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_20-111": {
+      "path": "site/pioneers/04-20.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_21-112": {
+      "path": "site/pioneers/04-21.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_22-113": {
+      "path": "site/pioneers/04-22.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_23-114": {
+      "path": "site/pioneers/04-23.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_24-115": {
+      "path": "site/pioneers/04-24.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_25-116": {
+      "path": "site/pioneers/04-25.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_26-117": {
+      "path": "site/pioneers/04-26.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_27-118": {
+      "path": "site/pioneers/04-27.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_28-119": {
+      "path": "site/pioneers/04-28.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_29-120": {
+      "path": "site/pioneers/04-29.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-04_30-121": {
+      "path": "site/pioneers/04-30.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_01-122": {
+      "path": "site/pioneers/05-01.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_02-123": {
+      "path": "site/pioneers/05-02.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_03-124": {
+      "path": "site/pioneers/05-03.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_04-125": {
+      "path": "site/pioneers/05-04.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_05-126": {
+      "path": "site/pioneers/05-05.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_06-127": {
+      "path": "site/pioneers/05-06.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_07-128": {
+      "path": "site/pioneers/05-07.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_08-129": {
+      "path": "site/pioneers/05-08.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_09-130": {
+      "path": "site/pioneers/05-09.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_10-131": {
+      "path": "site/pioneers/05-10.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_11-132": {
+      "path": "site/pioneers/05-11.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_12-133": {
+      "path": "site/pioneers/05-12.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_13-134": {
+      "path": "site/pioneers/05-13.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_14-135": {
+      "path": "site/pioneers/05-14.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_15-136": {
+      "path": "site/pioneers/05-15.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_16-137": {
+      "path": "site/pioneers/05-16.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_17-138": {
+      "path": "site/pioneers/05-17.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_18-139": {
+      "path": "site/pioneers/05-18.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_19-140": {
+      "path": "site/pioneers/05-19.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_20-141": {
+      "path": "site/pioneers/05-20.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_21-142": {
+      "path": "site/pioneers/05-21.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_22-143": {
+      "path": "site/pioneers/05-22.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_23-144": {
+      "path": "site/pioneers/05-23.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_24-145": {
+      "path": "site/pioneers/05-24.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_25-146": {
+      "path": "site/pioneers/05-25.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_26-147": {
+      "path": "site/pioneers/05-26.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_27-148": {
+      "path": "site/pioneers/05-27.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_28-149": {
+      "path": "site/pioneers/05-28.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_29-150": {
+      "path": "site/pioneers/05-29.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_30-151": {
+      "path": "site/pioneers/05-30.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-05_31-152": {
+      "path": "site/pioneers/05-31.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_01-153": {
+      "path": "site/pioneers/06-01.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_02-154": {
+      "path": "site/pioneers/06-02.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_03-155": {
+      "path": "site/pioneers/06-03.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_04-156": {
+      "path": "site/pioneers/06-04.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_05-157": {
+      "path": "site/pioneers/06-05.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_06-158": {
+      "path": "site/pioneers/06-06.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_07-159": {
+      "path": "site/pioneers/06-07.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_08-160": {
+      "path": "site/pioneers/06-08.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_09-161": {
+      "path": "site/pioneers/06-09.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_10-162": {
+      "path": "site/pioneers/06-10.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_11-163": {
+      "path": "site/pioneers/06-11.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_12-164": {
+      "path": "site/pioneers/06-12.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_13-165": {
+      "path": "site/pioneers/06-13.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_14-166": {
+      "path": "site/pioneers/06-14.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_15-167": {
+      "path": "site/pioneers/06-15.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_16-168": {
+      "path": "site/pioneers/06-16.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_17-169": {
+      "path": "site/pioneers/06-17.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_18-170": {
+      "path": "site/pioneers/06-18.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_19-171": {
+      "path": "site/pioneers/06-19.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_20-172": {
+      "path": "site/pioneers/06-20.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_21-173": {
+      "path": "site/pioneers/06-21.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_22-174": {
+      "path": "site/pioneers/06-22.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_23-175": {
+      "path": "site/pioneers/06-23.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_24-176": {
+      "path": "site/pioneers/06-24.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_25-177": {
+      "path": "site/pioneers/06-25.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_26-178": {
+      "path": "site/pioneers/06-26.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_27-179": {
+      "path": "site/pioneers/06-27.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_28-180": {
+      "path": "site/pioneers/06-28.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_29-181": {
+      "path": "site/pioneers/06-29.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-06_30-182": {
+      "path": "site/pioneers/06-30.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_01-183": {
+      "path": "site/pioneers/07-01.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_02-184": {
+      "path": "site/pioneers/07-02.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_03-185": {
+      "path": "site/pioneers/07-03.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_04-186": {
+      "path": "site/pioneers/07-04.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_05-187": {
+      "path": "site/pioneers/07-05.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_06-188": {
+      "path": "site/pioneers/07-06.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_07-189": {
+      "path": "site/pioneers/07-07.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_08-190": {
+      "path": "site/pioneers/07-08.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_09-191": {
+      "path": "site/pioneers/07-09.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_10-192": {
+      "path": "site/pioneers/07-10.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_11-193": {
+      "path": "site/pioneers/07-11.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_12-194": {
+      "path": "site/pioneers/07-12.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_13-195": {
+      "path": "site/pioneers/07-13.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_14-196": {
+      "path": "site/pioneers/07-14.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_15-197": {
+      "path": "site/pioneers/07-15.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_16-198": {
+      "path": "site/pioneers/07-16.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_17-199": {
+      "path": "site/pioneers/07-17.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_18-200": {
+      "path": "site/pioneers/07-18.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_19-201": {
+      "path": "site/pioneers/07-19.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_20-202": {
+      "path": "site/pioneers/07-20.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_21-203": {
+      "path": "site/pioneers/07-21.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_22-204": {
+      "path": "site/pioneers/07-22.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_23-205": {
+      "path": "site/pioneers/07-23.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_24-206": {
+      "path": "site/pioneers/07-24.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_25-207": {
+      "path": "site/pioneers/07-25.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_26-208": {
+      "path": "site/pioneers/07-26.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_27-209": {
+      "path": "site/pioneers/07-27.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_28-210": {
+      "path": "site/pioneers/07-28.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_29-211": {
+      "path": "site/pioneers/07-29.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_30-212": {
+      "path": "site/pioneers/07-30.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-07_31-213": {
+      "path": "site/pioneers/07-31.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_01-214": {
+      "path": "site/pioneers/08-01.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_02-215": {
+      "path": "site/pioneers/08-02.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_03-216": {
+      "path": "site/pioneers/08-03.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_04-217": {
+      "path": "site/pioneers/08-04.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_05-218": {
+      "path": "site/pioneers/08-05.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_06-219": {
+      "path": "site/pioneers/08-06.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_07-220": {
+      "path": "site/pioneers/08-07.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_08-221": {
+      "path": "site/pioneers/08-08.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_09-222": {
+      "path": "site/pioneers/08-09.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_10-223": {
+      "path": "site/pioneers/08-10.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_11-224": {
+      "path": "site/pioneers/08-11.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_12-225": {
+      "path": "site/pioneers/08-12.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_13-226": {
+      "path": "site/pioneers/08-13.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_14-227": {
+      "path": "site/pioneers/08-14.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_15-228": {
+      "path": "site/pioneers/08-15.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_16-229": {
+      "path": "site/pioneers/08-16.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_17-230": {
+      "path": "site/pioneers/08-17.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_18-231": {
+      "path": "site/pioneers/08-18.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_19-232": {
+      "path": "site/pioneers/08-19.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_20-233": {
+      "path": "site/pioneers/08-20.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_21-234": {
+      "path": "site/pioneers/08-21.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_22-235": {
+      "path": "site/pioneers/08-22.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_23-236": {
+      "path": "site/pioneers/08-23.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_24-237": {
+      "path": "site/pioneers/08-24.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_25-238": {
+      "path": "site/pioneers/08-25.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_26-239": {
+      "path": "site/pioneers/08-26.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_27-240": {
+      "path": "site/pioneers/08-27.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_28-241": {
+      "path": "site/pioneers/08-28.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_29-242": {
+      "path": "site/pioneers/08-29.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_30-243": {
+      "path": "site/pioneers/08-30.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-08_31-244": {
+      "path": "site/pioneers/08-31.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_01-245": {
+      "path": "site/pioneers/09-01.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_02-246": {
+      "path": "site/pioneers/09-02.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_03-247": {
+      "path": "site/pioneers/09-03.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_04-248": {
+      "path": "site/pioneers/09-04.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_05-249": {
+      "path": "site/pioneers/09-05.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_06-250": {
+      "path": "site/pioneers/09-06.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_07-251": {
+      "path": "site/pioneers/09-07.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_08-252": {
+      "path": "site/pioneers/09-08.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_09-253": {
+      "path": "site/pioneers/09-09.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_10-254": {
+      "path": "site/pioneers/09-10.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_11-255": {
+      "path": "site/pioneers/09-11.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_12-256": {
+      "path": "site/pioneers/09-12.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_13-257": {
+      "path": "site/pioneers/09-13.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_14-258": {
+      "path": "site/pioneers/09-14.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_15-259": {
+      "path": "site/pioneers/09-15.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_16-260": {
+      "path": "site/pioneers/09-16.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_17-261": {
+      "path": "site/pioneers/09-17.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_18-262": {
+      "path": "site/pioneers/09-18.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_19-263": {
+      "path": "site/pioneers/09-19.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_20-264": {
+      "path": "site/pioneers/09-20.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_21-265": {
+      "path": "site/pioneers/09-21.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_22-266": {
+      "path": "site/pioneers/09-22.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_23-267": {
+      "path": "site/pioneers/09-23.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_24-268": {
+      "path": "site/pioneers/09-24.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_25-269": {
+      "path": "site/pioneers/09-25.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_26-270": {
+      "path": "site/pioneers/09-26.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_27-271": {
+      "path": "site/pioneers/09-27.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_28-272": {
+      "path": "site/pioneers/09-28.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_29-273": {
+      "path": "site/pioneers/09-29.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-09_30-274": {
+      "path": "site/pioneers/09-30.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_01-275": {
+      "path": "site/pioneers/10-01.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_02-276": {
+      "path": "site/pioneers/10-02.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_03-277": {
+      "path": "site/pioneers/10-03.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_04-278": {
+      "path": "site/pioneers/10-04.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_05-279": {
+      "path": "site/pioneers/10-05.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_06-280": {
+      "path": "site/pioneers/10-06.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_07-281": {
+      "path": "site/pioneers/10-07.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_08-282": {
+      "path": "site/pioneers/10-08.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_09-283": {
+      "path": "site/pioneers/10-09.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_10-284": {
+      "path": "site/pioneers/10-10.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_11-285": {
+      "path": "site/pioneers/10-11.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_12-286": {
+      "path": "site/pioneers/10-12.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_13-287": {
+      "path": "site/pioneers/10-13.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_14-288": {
+      "path": "site/pioneers/10-14.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_15-289": {
+      "path": "site/pioneers/10-15.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_16-290": {
+      "path": "site/pioneers/10-16.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_17-291": {
+      "path": "site/pioneers/10-17.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_18-292": {
+      "path": "site/pioneers/10-18.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_19-293": {
+      "path": "site/pioneers/10-19.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_20-294": {
+      "path": "site/pioneers/10-20.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_21-295": {
+      "path": "site/pioneers/10-21.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_22-296": {
+      "path": "site/pioneers/10-22.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_23-297": {
+      "path": "site/pioneers/10-23.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_24-298": {
+      "path": "site/pioneers/10-24.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_25-299": {
+      "path": "site/pioneers/10-25.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_26-300": {
+      "path": "site/pioneers/10-26.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_27-301": {
+      "path": "site/pioneers/10-27.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_28-302": {
+      "path": "site/pioneers/10-28.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_29-303": {
+      "path": "site/pioneers/10-29.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_30-304": {
+      "path": "site/pioneers/10-30.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-10_31-305": {
+      "path": "site/pioneers/10-31.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_01-306": {
+      "path": "site/pioneers/11-01.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_02-307": {
+      "path": "site/pioneers/11-02.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_03-308": {
+      "path": "site/pioneers/11-03.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_04-309": {
+      "path": "site/pioneers/11-04.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_05-310": {
+      "path": "site/pioneers/11-05.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_06-311": {
+      "path": "site/pioneers/11-06.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_07-312": {
+      "path": "site/pioneers/11-07.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_08-313": {
+      "path": "site/pioneers/11-08.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_09-314": {
+      "path": "site/pioneers/11-09.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_10-315": {
+      "path": "site/pioneers/11-10.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_11-316": {
+      "path": "site/pioneers/11-11.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_12-317": {
+      "path": "site/pioneers/11-12.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_13-318": {
+      "path": "site/pioneers/11-13.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_14-319": {
+      "path": "site/pioneers/11-14.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_15-320": {
+      "path": "site/pioneers/11-15.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_16-321": {
+      "path": "site/pioneers/11-16.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_17-322": {
+      "path": "site/pioneers/11-17.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_18-323": {
+      "path": "site/pioneers/11-18.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_19-324": {
+      "path": "site/pioneers/11-19.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_20-325": {
+      "path": "site/pioneers/11-20.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_21-326": {
+      "path": "site/pioneers/11-21.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_22-327": {
+      "path": "site/pioneers/11-22.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_23-328": {
+      "path": "site/pioneers/11-23.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_24-329": {
+      "path": "site/pioneers/11-24.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_25-330": {
+      "path": "site/pioneers/11-25.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_26-331": {
+      "path": "site/pioneers/11-26.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_27-332": {
+      "path": "site/pioneers/11-27.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_28-333": {
+      "path": "site/pioneers/11-28.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_29-334": {
+      "path": "site/pioneers/11-29.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-11_30-335": {
+      "path": "site/pioneers/11-30.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_01-336": {
+      "path": "site/pioneers/12-01.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_02-337": {
+      "path": "site/pioneers/12-02.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_03-338": {
+      "path": "site/pioneers/12-03.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_04-339": {
+      "path": "site/pioneers/12-04.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_05-340": {
+      "path": "site/pioneers/12-05.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_06-341": {
+      "path": "site/pioneers/12-06.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_07-342": {
+      "path": "site/pioneers/12-07.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_08-343": {
+      "path": "site/pioneers/12-08.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_09-344": {
+      "path": "site/pioneers/12-09.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_10-345": {
+      "path": "site/pioneers/12-10.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_11-346": {
+      "path": "site/pioneers/12-11.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_12-347": {
+      "path": "site/pioneers/12-12.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_13-348": {
+      "path": "site/pioneers/12-13.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_14-349": {
+      "path": "site/pioneers/12-14.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_15-350": {
+      "path": "site/pioneers/12-15.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_16-351": {
+      "path": "site/pioneers/12-16.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_17-352": {
+      "path": "site/pioneers/12-17.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_18-353": {
+      "path": "site/pioneers/12-18.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_19-354": {
+      "path": "site/pioneers/12-19.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_20-355": {
+      "path": "site/pioneers/12-20.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_21-356": {
+      "path": "site/pioneers/12-21.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_22-357": {
+      "path": "site/pioneers/12-22.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_23-358": {
+      "path": "site/pioneers/12-23.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_24-359": {
+      "path": "site/pioneers/12-24.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_25-360": {
+      "path": "site/pioneers/12-25.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_26-361": {
+      "path": "site/pioneers/12-26.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_27-362": {
+      "path": "site/pioneers/12-27.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_28-363": {
+      "path": "site/pioneers/12-28.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_29-364": {
+      "path": "site/pioneers/12-29.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_30-365": {
+      "path": "site/pioneers/12-30.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-12_31-366": {
+      "path": "site/pioneers/12-31.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ATTRIBUTION-SITE-PIONEERS-PIONEER_ATTRIBUTIONS-367": {
+      "path": "site/pioneers/pioneer-attributions.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-AUTHOR-SITE-AUTHORS-LUXRAJKAYAL-01": {
+      "path": "site/authors/@LuxrajKayal.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-CATEGORY-CATEGORIES-BUYING_ADVICE-BUYING_ADVICE-01": {
+      "path": "site/categories/buying-advice/buying-advice-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-CATEGORY-CATEGORIES-ENGINEERING-ENGINEERING_INDEX-01": {
+      "path": "site/categories/engineering/engineering-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-CATEGORY-CATEGORIES-HARDWARE-HARDWARE_INDEX-01": {
+      "path": "site/categories/hardware/hardware-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-CATEGORY-CATEGORIES-HOW_TO-HOW_TO-01": {
+      "path": "site/categories/how-to/how-to-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-CATEGORY-CATEGORIES-REVIEWS-REVIEWS_INDEX-01": {
+      "path": "site/categories/reviews/reviews-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-CATEGORY-CATEGORIES-SOFTWARE-SOFTWARE_INDEX-01": {
+      "path": "site/categories/software/software-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-CATEGORY-CATEGORIES-TECH_NEWS-TECH_NEWS-01": {
+      "path": "site/categories/tech-news/tech-news-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-CONTACT-SITE-PAGES-CONTACT-01": {
+      "path": "site/pages/contact.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-EDITORIAL-SITE-PAGES-EDITORIAL-01": {
+      "path": "site/pages/editorial.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ERROR-LUXRAJ_BLOG-SITE-404-01": {
+      "path": "site/404.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-HOME-LUXRAJ_BLOG-SITE-INDEX-01": {
+      "path": "site/index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-NEWS-TECH_NEWS-AI-AI_ON-01": {
+      "path": "site/categories/tech-news/ai/articles/ai-on-the-edge-what-local-inference-changes.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-NEWS-TECH_NEWS-CARS-HOW_DRIVER-01": {
+      "path": "site/categories/tech-news/cars/articles/how-driver-assistance-sensors-collect-information.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-NEWS-TECH_NEWS-COMPUTING-A_PRACTICAL-01": {
+      "path": "site/categories/tech-news/computing/articles/a-practical-guide-to-choosing-a-computer-processor.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-NEWS-TECH_NEWS-GAMING-WHAT_TO-01": {
+      "path": "site/categories/tech-news/gaming/articles/what-to-check-before-upgrading-a-gaming-pc.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-NEWS-TECH_NEWS-INTERNET-WI_FI-01": {
+      "path": "site/categories/tech-news/internet/articles/wi-fi-range-speed-and-signal-strength.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-NEWS-TECH_NEWS-PHONES-PHONE_HARDWARE-01": {
+      "path": "site/categories/tech-news/phones/articles/phone-hardware-explained-chips-cameras-and-radios.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-NEWS-TECH_NEWS-SCIENCE-THE_SENSORS-01": {
+      "path": "site/categories/tech-news/science/articles/the-sensors-behind-everyday-technology.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-NEWS-TECH_NEWS-SECURITY-PASSKEYS_PASSWORDS-01": {
+      "path": "site/categories/tech-news/security/articles/passkeys-passwords-and-multi-factor-authentication.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-NEWS-TECH_NEWS-SMART_HOME-MAKING_SMART-01": {
+      "path": "site/categories/tech-news/smart-home/articles/making-smart-home-devices-work-together.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-NEWS-TECH_NEWS-TV_AUDIO-DISPLAY_REFRESH-01": {
+      "path": "site/categories/tech-news/tv-audio/articles/display-refresh-rates-and-hdr-explained.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-NEWSLETTER-LUXRAJ_BLOG-SITE-NEWSLETTER_THANK-01": {
+      "path": "site/newsletter-thank-you.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-NEWSLETTER-PAGES-NEWSLETTER-UNSUBSCRIBE-01": {
+      "path": "site/pages/newsletter/unsubscribe.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-PRIVACY-SITE-PAGES-PRIVACY-01": {
+      "path": "site/pages/privacy.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-BUYING_ADVICE-CAMERAS-BUYING_ADVICE-01": {
+      "path": "site/categories/buying-advice/cameras/buying-advice-cameras-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-BUYING_ADVICE-HOME_NETWORKING-BUYING_ADVICE-01": {
+      "path": "site/categories/buying-advice/home-networking/buying-advice-home-networking-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-BUYING_ADVICE-LAPTOPS-BUYING_ADVICE-01": {
+      "path": "site/categories/buying-advice/laptops/buying-advice-laptops-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-BUYING_ADVICE-PC_COMPONENTS-BUYING_ADVICE-01": {
+      "path": "site/categories/buying-advice/pc-components/buying-advice-pc-components-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-BUYING_ADVICE-PHONES-BUYING_ADVICE-01": {
+      "path": "site/categories/buying-advice/phones/buying-advice-phones-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-BUYING_ADVICE-SMART_HOME-BUYING_ADVICE-01": {
+      "path": "site/categories/buying-advice/smart-home/buying-advice-smart-home-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-ENGINEERING-DRONE_TECHNOLOGY-DRONE_TECHNOLOGY-01": {
+      "path": "site/categories/engineering/drone-technology/drone-technology-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-ENGINEERING-ELECTRICAL-ELECTRICAL_ENGINEERING-01": {
+      "path": "site/categories/engineering/electrical/electrical-engineering-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-ENGINEERING-LABS-ENGINEERING_LABS-01": {
+      "path": "site/categories/engineering/labs/engineering-labs-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-ENGINEERING-MECHANICAL-MECHANICAL_ENGINEERING-01": {
+      "path": "site/categories/engineering/mechanical/mechanical-engineering-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-HARDWARE-BENCH_TOOLS-HARDWARE_BENCH-01": {
+      "path": "site/categories/hardware/bench-tools/hardware-bench-tools-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-HARDWARE-DRONES-HARDWARE_DRONES-01": {
+      "path": "site/categories/hardware/drones/hardware-drones-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-HARDWARE-NETWORKING-HARDWARE_NETWORKING-01": {
+      "path": "site/categories/hardware/networking/hardware-networking-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-HARDWARE-PC_COMPONENTS-HARDWARE_PC-01": {
+      "path": "site/categories/hardware/pc-components/hardware-pc-components-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-HARDWARE-PERIPHERALS-HARDWARE_PERIPHERALS-01": {
+      "path": "site/categories/hardware/peripherals/hardware-peripherals-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-HARDWARE-STORAGE-HARDWARE_STORAGE-01": {
+      "path": "site/categories/hardware/storage/hardware-storage-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-HOW_TO-ANDROID-HOW_TO-01": {
+      "path": "site/categories/how-to/android/how-to-android-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-HOW_TO-DIY_REPAIR-HOW_TO-01": {
+      "path": "site/categories/how-to/diy-repair/how-to-diy-repair-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-HOW_TO-LINUX-HOW_TO-01": {
+      "path": "site/categories/how-to/linux/how-to-linux-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-HOW_TO-NETWORKING-HOW_TO-01": {
+      "path": "site/categories/how-to/networking/how-to-networking-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-HOW_TO-TROUBLESHOOTING-HOW_TO-01": {
+      "path": "site/categories/how-to/troubleshooting/how-to-troubleshooting-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-HOW_TO-WINDOWS-HOW_TO-01": {
+      "path": "site/categories/how-to/windows/how-to-windows-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-REVIEWS-AUDIO-REVIEWS_AUDIO-01": {
+      "path": "site/categories/reviews/audio/reviews-audio-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-REVIEWS-CAMERAS-REVIEWS_CAMERAS-01": {
+      "path": "site/categories/reviews/cameras/reviews-cameras-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-REVIEWS-DRONES-REVIEWS_DRONES-01": {
+      "path": "site/categories/reviews/drones/reviews-drones-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-REVIEWS-LAPTOPS_PCS-REVIEWS_LAPTOPS-01": {
+      "path": "site/categories/reviews/laptops-pcs/reviews-laptops-pcs-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-REVIEWS-PHONES-REVIEWS_PHONES-01": {
+      "path": "site/categories/reviews/phones/reviews-phones-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-REVIEWS-SMART_HOME-REVIEWS_SMART-01": {
+      "path": "site/categories/reviews/smart-home/reviews-smart-home-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-SOFTWARE-AI_TOOLS-SOFTWARE_AI-01": {
+      "path": "site/categories/software/ai-tools/software-ai-tools-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-SOFTWARE-DEVELOPER_TOOLS-SOFTWARE_DEVELOPER-01": {
+      "path": "site/categories/software/developer-tools/software-developer-tools-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-SOFTWARE-OPEN_SOURCE-SOFTWARE_OPEN-01": {
+      "path": "site/categories/software/open-source/software-open-source-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-SOFTWARE-OPERATING_SYSTEMS-SOFTWARE_OPERATING-01": {
+      "path": "site/categories/software/operating-systems/software-operating-systems-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-SOFTWARE-PRIVACY_SECURITY-SOFTWARE_PRIVACY-01": {
+      "path": "site/categories/software/privacy-security/software-privacy-security-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-SOFTWARE-PRODUCTIVITY-SOFTWARE_PRODUCTIVITY-01": {
+      "path": "site/categories/software/productivity/software-productivity-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-TECH_NEWS-AI-TECH_ARTIFICIAL-01": {
+      "path": "site/categories/tech-news/ai/tech-ai-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-TECH_NEWS-CARS-TECH_CARS-01": {
+      "path": "site/categories/tech-news/cars/tech-cars-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-TECH_NEWS-COMPUTING-TECH_COMPUTING-01": {
+      "path": "site/categories/tech-news/computing/tech-computing-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-TECH_NEWS-GAMING-TECH_GAMING-01": {
+      "path": "site/categories/tech-news/gaming/tech-gaming-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-TECH_NEWS-INTERNET-TECH_INTERNET-01": {
+      "path": "site/categories/tech-news/internet/tech-internet-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-TECH_NEWS-PHONES-TECH_PHONES-01": {
+      "path": "site/categories/tech-news/phones/tech-phones-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-TECH_NEWS-SCIENCE-TECH_SCIENCE-01": {
+      "path": "site/categories/tech-news/science/tech-science-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-TECH_NEWS-SECURITY-TECH_SECURITY-01": {
+      "path": "site/categories/tech-news/security/tech-security-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-TECH_NEWS-SMART_HOME-TECH_SMART-01": {
+      "path": "site/categories/tech-news/smart-home/tech-smart-home-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-SUBCATEGORY-TECH_NEWS-TV_AUDIO-TECH_TV-01": {
+      "path": "site/categories/tech-news/tv-audio/tech-tv-audio-index.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    }
+  }
+}
