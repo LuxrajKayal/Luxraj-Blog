@@ -1,4 +1,3 @@
-import { t } from "./edition-language.js";
 import { initTheme } from "./theme.js";
 import { initNavigation } from "./navigation.js";
 import { initSearch } from "./search.js";
@@ -21,7 +20,7 @@ if (document.querySelector("[data-technical-pioneer]")) {
     .catch(error => {
       console.warn("[Luxraj pioneer] initialization failed", error);
       const status = document.querySelector("[data-pioneer-status]");
-      if (status) status.textContent = t("Today's pioneer is temporarily unavailable.");
+      if (status) status.textContent = "Today's pioneer is temporarily unavailable.";
     });
 }
 

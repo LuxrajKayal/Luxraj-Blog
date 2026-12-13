@@ -1,4 +1,3 @@
-import { t } from "./edition-language.js";
 const STORAGE_KEY = "luxraj-blog-theme";
 
 function readSavedTheme() {
@@ -24,7 +23,7 @@ function applyTheme(value, persist) {
 
   const dark = theme === "dark";
   document.querySelectorAll("[data-theme-toggle]").forEach(button => {
-    const label = dark ? t("Switch to light theme") : t("Switch to dark theme");
+    const label = dark ? "Switch to light theme" : "Switch to dark theme";
     button.setAttribute("aria-label", label);
     button.setAttribute("title", label);
     button.setAttribute("aria-pressed", String(dark));

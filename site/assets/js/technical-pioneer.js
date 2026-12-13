@@ -1,4 +1,3 @@
-import { t } from "./edition-language.js";
 // Daily homepage data is the generated record, never the master JSON.
 import { createCarousel, loadArticlePaths } from "./carousel.js";
 
@@ -70,7 +69,7 @@ export async function initTechnicalPioneer() {
   let recordPending = false;
   let articlesPending = false;
 
-  function carouselStatus(message, label = t("Loading…")) {
+  function carouselStatus(message, label = "Loading…") {
     count.textContent = label;
     const placeholder = document.createElement("p");
     placeholder.className = "hero-showcase__status";
@@ -81,7 +80,7 @@ export async function initTechnicalPioneer() {
   async function loadRelated(paths) {
     if (!carousel || articlesPending) return;
     articlesPending = true;
-    carouselStatus(t("Loading related articles…"));
+    carouselStatus("Loading related articles…");
     try {
       const articles = await loadArticlePaths(paths, siteRoot, validArticle);
       if (articles.length) {
@@ -112,7 +111,7 @@ export async function initTechnicalPioneer() {
     retry.disabled = true;
     status.hidden = false;
     loading.hidden = false;
-    carouselStatus(t("Related articles will appear here."));
+    carouselStatus("Related articles will appear here.");
     try {
       const response = await fetch(recordURL, { headers: { Accept: "text/html" }, signal: AbortSignal.timeout(12000) });
       if (!response.ok) throw new Error("Pioneer request failed: " + response.status);
@@ -120,7 +119,6 @@ export async function initTechnicalPioneer() {
       if (finalURL.origin !== recordURL.origin || finalURL.pathname !== recordURL.pathname) throw new Error("Unexpected pioneer record URL");
       const record = parsePioneerRecord(await response.text(), recordURL);
       root.querySelector("[data-pioneer-name]").textContent = record.name;
-      for (const selector of ["[data-pioneer-name]","[data-pioneer-birth]","[data-pioneer-contribution]","[data-pioneer-quote]"]) { const node = root.querySelector(selector); node.lang = "en"; node.dir = "auto"; }
       fillLink(root.querySelector("[data-pioneer-birth]"), record.birthDate, record.birthSource);
       root.querySelector("[data-pioneer-contribution]").textContent = record.contribution;
       fillLink(root.querySelector("[data-pioneer-quote]"), record.quote, record.quoteSource);

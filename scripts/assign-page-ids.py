@@ -19,9 +19,7 @@ TYPES = {
     "termsAndConditions": "TERMS", "authorDirectory": "AUTHOR_DIRECTORY",
     "attributionPage": "ATTRIBUTION", "archivePage": "ARCHIVE", "errorPage": "ERROR",
 }
-# The same edition registry is used by the HTML assembler.
-_EDITION_CONFIG = json.loads((Path(__file__).resolve().parent / "config/site-editions.json").read_text(encoding="utf-8"))
-LANGUAGES = {lang: entry["idPrefix"] for lang, entry in _EDITION_CONFIG["editions"].items()}
+LANGUAGES = {"en": "EN", "ar": "AR", "es": "ES"}
 LEGACY_ZERO = "LUX_EN-ARTICLE-PIONEERS-TRIBUTE-00"
 META = "luxraj:page-id"
 LIMIT = 10000

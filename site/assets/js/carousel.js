@@ -1,4 +1,3 @@
-import { t } from "./edition-language.js";
 // Shared article carousel: source selection and policy belong to controllers.
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -12,7 +11,7 @@ function makeArrow(direction, onClick, disabled) {
   const button = el("button", "hero-showcase__arrow hero-showcase__arrow--" + (previous ? "prev" : "next"));
   button.type = "button";
   button.disabled = disabled;
-  button.setAttribute("aria-label", previous ? t("Previous featured article") : t("Next featured article"));
+  button.setAttribute("aria-label", previous ? "Previous featured article" : "Next featured article");
   button.innerHTML = previous
     ? '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>'
     : '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
@@ -40,7 +39,7 @@ export async function readArticle(path, siteRoot, acceptsPath) {
   if (!["http:", "https:"].includes(imageUrl.protocol)) throw new Error("Invalid image URL");
   const date = article.querySelector("[data-published-date]")?.getAttribute("data-published-date") || "";
   const published = /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date ? date : "";
-  return { url: url.href, language: doc.querySelector("html")?.lang || "en", title, imageUrl: imageUrl.href, alt: (image.getAttribute("alt") || title).trim(), published };
+  return { url: url.href, title, imageUrl: imageUrl.href, alt: (image.getAttribute("alt") || title).trim(), published };
 }
 
 export async function loadArticlePaths(paths, siteRoot, acceptsPath) {
@@ -61,7 +60,7 @@ function buildSlide(article, onPrevious, onNext, canNavigate) {
   const item = el("article", "hero-showcase__item");
   const imageLink = el("a", "hero-showcase__image-link");
   imageLink.href = article.url;
-  imageLink.setAttribute("aria-label", t("Read article: ") + article.title);
+  imageLink.setAttribute("aria-label", "Read article: " + article.title);
   const image = el("img", "hero-showcase__image");
   image.src = article.imageUrl;
   image.alt = article.alt;
@@ -74,7 +73,6 @@ function buildSlide(article, onPrevious, onNext, canNavigate) {
   const caption = el("div", "hero-showcase__caption");
   const titleLink = el("a", "hero-showcase__headline");
   titleLink.href = article.url;
-  if (article.language) { titleLink.lang = article.language; titleLink.hreflang = article.language; titleLink.dir = "auto"; }
   titleLink.setAttribute("aria-label", article.title);
   const titleText = el("span", "hero-showcase__headline-text", article.title);
   const openIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -91,7 +89,7 @@ function buildSlide(article, onPrevious, onNext, canNavigate) {
   return item;
 }
 
-export function createCarousel(root, { unavailableMessage = t("Featured articles are temporarily unavailable."), unavailableHref, unavailableLabel = t("Browse Tech News") } = {}) {
+export function createCarousel(root, { unavailableMessage = "Featured articles are temporarily unavailable.", unavailableHref, unavailableLabel = "Browse Tech News" } = {}) {
   if (!root) return null;
   const slide = root.querySelector("[data-hero-slide]");
   const count = root.querySelector("[data-hero-count]");

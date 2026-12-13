@@ -1,4 +1,3 @@
-import { t } from "./edition-language.js";
 import { ARTICLES } from "./article-index.js";
 import { getArticleIdsByBoxId } from "./tag-indexer.js";
 import { initNormalSearch } from "./normal-search-ui.js";
@@ -63,8 +62,8 @@ export function initSearch() {
     });
 
     if (tagMode) {
-      eyebrow.textContent = t("TAG SEARCH");
-      title.textContent = tagState.tagName || t("Tag Search");
+      eyebrow.textContent = "TAG SEARCH";
+      title.textContent = tagState.tagName || "Tag Search";
     } else {
       const lang = (document.documentElement.lang || "en").toLowerCase().split("-")[0];
       eyebrow.textContent = ({ ar: "مكتبة لوكسراج", es: "BIBLIOTECA LUXRAJ" })[lang] || "LUXRAJ LIBRARY";
@@ -86,7 +85,7 @@ export function initSearch() {
     tagCount.textContent = "Showing " + visible.length + " of " + total + " " + noun;
 
     if (!total) {
-      tagResults.innerHTML = '<p class="search-empty">' + escapeHTML(t("No articles are currently connected to this tag.")) + '</p>';
+      tagResults.innerHTML = '<p class="search-empty">No articles are currently connected to this tag.</p>';
     } else {
       const root = document.body.dataset.siteRoot || "";
       tagResults.innerHTML = visible.map(article => renderArticleCard(article, root)).join("");
@@ -133,7 +132,7 @@ export function initSearch() {
 
     lastTrigger = document.activeElement;
     tagState.boxId = detail.tagId;
-    tagState.tagName = detail.tagName || t("Selected tag");
+    tagState.tagName = detail.tagName || "Selected tag";
 
     const articleIds = new Set(getArticleIdsByBoxId(tagState.boxId));
     tagState.articles = ARTICLES

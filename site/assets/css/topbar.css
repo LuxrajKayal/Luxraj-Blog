@@ -280,29 +280,3 @@
     overflow-wrap: normal;
   }
 }
-
-/* Native language disclosure: one trigger, generated links, no runtime script. */
-.edition-switch{position:relative;flex:0 0 auto;min-width:0;white-space:nowrap;font-size:var(--font-size-sm)}
-.edition-switch summary{display:flex;align-items:center;gap:.35rem;min-height:30px;padding:.2rem .25rem;cursor:pointer;list-style:none;color:var(--topbar-link);background:var(--topbar-background);border-radius:var(--radius-sm)}
-.edition-switch summary::-webkit-details-marker{display:none}
-.edition-switch summary::marker{content:""}
-.edition-switch summary:hover{color:var(--topbar-link-hover)}
-.edition-switch summary:focus-visible{outline:var(--focus-ring-width) solid var(--topbar-focus);outline-offset:var(--focus-ring-offset)}
-.edition-switch__globe{width:17px;height:17px;flex:none}
-.edition-switch__chevron{width:13px;height:13px;flex:none;transition:transform .15s ease}
-.edition-switch[open] .edition-switch__chevron{transform:rotate(180deg)}
-.edition-switch__menu{position:absolute;inset-block-start:calc(100% + .3rem);inset-inline-start:0;z-index:var(--layer-dropdown);min-width:9rem;width:max-content;max-width:calc(100vw - 2rem);max-height:min(45vh,20rem);overflow:auto;list-style:none;margin:0;padding:.3rem;background:var(--topbar-background);border:1px solid var(--topbar-section-border);border-radius:var(--radius-md);box-shadow:var(--shadow-md)}
-.edition-switch:not([open]) .edition-switch__menu{display:none}
-.edition-switch__menu li{margin:0;padding:0;list-style:none}
-.edition-switch__menu a{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:34px;padding:.4rem .65rem;border-radius:var(--radius-sm);box-shadow:none;white-space:normal;overflow-wrap:anywhere}
-.edition-switch__menu a[aria-current="page"]{font-weight:800;background:var(--color-surface-raised)}
-.edition-switch__check{color:var(--topbar-link-hover)}
-.topbar:has(.edition-switch[open]){z-index:calc(var(--layer-header) + 1)}
-/* The existing phone topbar scrolls horizontally. Keep the open list in flow
-   on phones so it cannot be clipped by the scrolling container. */
-@media(max-width:760px){
-  .edition-switch{font-size:inherit;align-self:center}
-  .edition-switch__menu{position:static;min-width:0;width:max-content;max-width:calc(100vw - 2rem);margin-block:.2rem .35rem;box-shadow:none}
-  .edition-switch__menu a{min-height:40px}
-}
-@media(prefers-reduced-motion:reduce){.edition-switch__chevron{transition:none}}
