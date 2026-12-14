@@ -73,3 +73,22 @@ The connector returned UNKNOWN / Action failed during the next batch (category l
 - Do not publish or merge to main until full verification and resolution of any roadblock.
 
 Main remains at the original snapshot commit 6d5d174f1248d0e5c6c6462bfc602e347727d5b3; work is isolated in development/article-structure-20261214. Resume only with owner authorization.
+
+
+## Resume checkpoint — category links complete; executable verification blocked
+
+### Completed since cf153cfa71e5acfc5b168f1605eed18b3c150337
+- Smaller sequential connector batches (3–5 pages) succeeded. All remaining 38 category landing pages updated, with all 67 changed link targets verified against the Git tree using relative path resolution. Total audited: 51/51 landing pages; 50 pages updated; 100 direct article links migrated across both sessions.
+- Latest landing commit: 69d7d7014f8206693175342bf9de93bc0301339d.
+- Static checks: all five hero settings paths, all 60 article index paths and all 60 sitemap paths exist in the current tree. Homepage, Arabic homepage, archive, author profile and editorial page scanned for old article HTML links; none found.
+- No changes to the deferred CMS mapping or tag system; no compatibility code or deployment configuration added.
+
+### Verification blocker
+An isolated execution-environment Git read attempt (git ls-remote) failed with "Could not resolve host: github.com"; repository access remains available through the connector. The connector does not expose workflow dispatch. Existing Pages workflow supports manual workflow_dispatch on the development branch; build job runs Page ID unit tests, site build, Pagefind build and browser tests. It may persist source SEO metadata on that branch. It does not deploy from this branch. Actual source Page ID allocator and --check steps are main-only; the manual development workflow alone cannot establish registry synchronization through the allocator. Pioneers unit tests are separate from the Pages workflow. Do not modify workflow or move to main merely to bypass the verification requirement.
+
+### Pending
+- Full remaining repository reference audit (targeted static checks performed, not exhaustive).
+- Execute Page ID allocator --check against the actual complete development checkout; run allocator and Pioneers tests, build, Pagefind and browser regression tests, including hero manual/automatic and standard/custom eligibility.
+- Resolve any failed test or architectural issue with owner before publication.
+- Manual workflow can be started at https://github.com/LuxrajKayal/Luxraj-Blog/actions/workflows/pages.yml with branch development/article-structure-20261214; no main deployment from this branch.
+- Main remains unchanged; no tests or deployment claimed. Owner decision requested on verification execution route.
