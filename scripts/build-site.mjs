@@ -12,6 +12,7 @@ import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ensureSeoEligibilityMarker } from './injectors/permanent-element-injector.mjs';
+import { injectArticleAuthor } from './injectors/article-author-injector.mjs';
 
 const REPOSITORY_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE_DIR = path.join(REPOSITORY_ROOT, 'site');
@@ -420,6 +421,7 @@ function expandSharedComponents(sourceHtml, relativeFile, partialContents) {
   assertNoLegacyShell(html, relativeFile);
 
   const rootPrefix = pageRootPrefix(sourceHtml, relativeFile);
+  if (usesArticleLayout) html = injectArticleAuthor(html, relativeFile, rootPrefix);
 
   for (const name of MARKER_NAMES) {
     const marker = markerFor(name);

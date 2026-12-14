@@ -21,6 +21,25 @@ export function getArticleShareData() {
     };
 }
 
+// Static author bars already have complete identity and dates. Only share links
+// follow the visitor's actual URL (including the development deployment).
+for (const bar of document.querySelectorAll('[data-author-bar-built]')) {
+    const {title, url} = getArticleShareData();
+    const x = bar.querySelector('.author-bar__social--x');
+    const facebook = bar.querySelector('.author-bar__social--facebook');
+    if (x) {
+        const target = new URL('https://twitter.com/intent/tweet');
+        target.searchParams.set('text', title);
+        target.searchParams.set('url', url);
+        x.href = target.href;
+    }
+    if (facebook) {
+        const target = new URL('https://www.facebook.com/sharer/sharer.php');
+        target.searchParams.set('u', url);
+        facebook.href = target.href;
+    }
+}
+
 function getStatusElement(trigger) {
     return trigger?.closest("[data-author-bar]")?.querySelector("[data-author-bar-status]")
         || document.querySelector("[data-article-share-status]");
