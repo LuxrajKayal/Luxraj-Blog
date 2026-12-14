@@ -22,7 +22,8 @@ const PARTIALS = {
   TOPBAR: path.join(PARTIAL_DIR, 'topbar.html'),
   'MAIN-HEADER': path.join(PARTIAL_DIR, 'main-header.html'),
   FOOTER: path.join(PARTIAL_DIR, 'footer.html'),
-  'ARTICLE-LAYOUT': path.join(PARTIAL_DIR, 'article-layout.html')
+  'ARTICLE-LAYOUT': path.join(PARTIAL_DIR, 'article-layout.html'),
+  'CUSTOM-ARTICLE-LAYOUT': path.join(PARTIAL_DIR, 'custom-article-layout.html')
 };
 const NEWSLETTER_POPUP_PARTIAL = path.join(PARTIAL_DIR, 'newsletter-popup.html');
 const SEARCH_DIALOG_PARTIAL = path.join(PARTIAL_DIR, 'search-dialog.html');
@@ -135,54 +136,47 @@ function extractArticleSlot(html, name, relativeFile) {
   };
 }
 
-function expandArticleLayout(sourceHtml, relativeFile, partialContents) {
-  const marker = markerFor('ARTICLE-LAYOUT');
-  const markerCount = sourceHtml.split(marker).length - 1;
+function articleLayoutKind(sourceHtml, relativeFile) {
+  const standard = sourceHtml.includes(markerFor('ARTICLE-LAYOUT'));
+  const custom = sourceHtml.includes(markerFor('CUSTOM-ARTICLE-LAYOUT'));
   const hasArticleSlots = /<!-- ARTICLE:(?:HEADER|CONTENT):(?:START|END) -->/.test(sourceHtml);
+  const standardPath = /^categories\/[^/]+\/[^/]+\/standard-article\/[^/]+\.html$/i.test(relativeFile);
+  const customPath = /^categories\/[^/]+\/[^/]+\/custom-article\/[^/]+\.html$/i.test(relativeFile);
+  if (standard && custom) throw new Error(relativeFile + ' uses both article layout markers.');
+  if (standard && !standardPath) throw new Error(relativeFile + ' uses standard article layout outside a standard-article directory.');
+  if (custom && !customPath) throw new Error(relativeFile + ' uses custom article layout outside a custom-article directory.');
+  if (!standard && !custom && hasArticleSlots) throw new Error(relativeFile + ' has article content slots but no article layout marker.');
+  return standard ? 'standard' : custom ? 'custom' : null;
+}
 
-  const isStandardArticle = /^categories\/[^/]+\/[^/]+\/standard-article\/[^/]+\.html$/i.test(relativeFile);
-  if (!isStandardArticle && (markerCount || hasArticleSlots)) {
-    throw new Error(relativeFile + ' uses standard article layout outside a standard-article directory.');
-  }
-
-  if (markerCount === 0) {
-    if (hasArticleSlots) {
-      throw new Error(relativeFile + ' has article content slots but no ' + marker + '.');
-    }
-    return sourceHtml;
-  }
-
-  if (markerCount !== 1) {
-    throw new Error(relativeFile + ' must contain at most one ' + marker + '; found ' + markerCount + '.');
-  }
+function expandArticleLayout(sourceHtml, relativeFile, partialContents) {
+  const kind = articleLayoutKind(sourceHtml, relativeFile);
+  if (!kind) return sourceHtml;
+  const key = kind === 'standard' ? 'ARTICLE-LAYOUT' : 'CUSTOM-ARTICLE-LAYOUT';
+  const marker = markerFor(key);
+  const markerCount = sourceHtml.split(marker).length - 1;
+  if (markerCount !== 1) throw new Error(relativeFile + ' must contain exactly one ' + marker + '; found ' + markerCount + '.');
 
   let html = sourceHtml;
   const slotContent = {};
-
   for (const name of ARTICLE_SLOT_NAMES) {
     const extracted = extractArticleSlot(html, name, relativeFile);
     html = extracted.html;
     slotContent[name] = extracted.content;
   }
 
-  let layout = partialContents['ARTICLE-LAYOUT'];
-  for (const [token, value] of [
-    ['{{ARTICLE_HEADER}}', slotContent.HEADER],
-    ['{{ARTICLE_CONTENT}}', slotContent.CONTENT]
-  ]) {
-    const tokenCount = layout.split(token).length - 1;
-    if (tokenCount !== 1) {
-      throw new Error('article-layout.html must contain exactly one ' + token + '; found ' + tokenCount + '.');
-    }
-    layout = layout.replace(token, value);
+  const template = partialContents[key];
+  for (const name of ARTICLE_SLOT_NAMES) {
+    const token = '{{ARTICLE_' + name + '}}';
+    const count = template.split(token).length - 1;
+    if (count !== 1) throw new Error(key + ' must contain exactly one ' + token + '; found ' + count + '.');
   }
-
-  html = html.replace(marker, layout);
-
-  if (/<!-- ARTICLE:(?:HEADER|CONTENT):(?:START|END) -->|{{ARTICLE_(?:HEADER|CONTENT)}}/.test(html)) {
+  // One pass with callback replacement: article HTML/JS is literal data, including $ sequences.
+  const layout = template.replace(/\{\{ARTICLE_(HEADER|CONTENT)\}\}/g, (_, name) => slotContent[name]);
+  html = html.replace(marker, () => layout);
+  if (/<!-- ARTICLE:(?:HEADER|CONTENT):(?:START|END) -->/.test(html)) {
     throw new Error(relativeFile + ' contains an unresolved article layout slot.');
   }
-
   return html;
 }
 
@@ -419,7 +413,7 @@ function validateStandalone404(html, relativeFile) {
 }
 
 function expandSharedComponents(sourceHtml, relativeFile, partialContents) {
-  const usesArticleLayout = sourceHtml.includes(markerFor('ARTICLE-LAYOUT'));
+  const usesArticleLayout = articleLayoutKind(sourceHtml, relativeFile);
   let html = expandArticleLayout(sourceHtml, relativeFile, partialContents);
 
   assertMarkerCounts(html, relativeFile);
@@ -430,7 +424,7 @@ function expandSharedComponents(sourceHtml, relativeFile, partialContents) {
   for (const name of MARKER_NAMES) {
     const marker = markerFor(name);
     const fragment = partialContents[name].replaceAll('{{ROOT}}', rootPrefix).trim();
-    html = html.replace(marker, fragment);
+    html = html.replace(marker, () => fragment);
   }
 
   if (/<!-- SHARED:|{{ROOT}}/.test(html)) {
@@ -465,7 +459,7 @@ function injectSearchDialog(html, searchDialogHtml, rootPrefix, relativeFile) {
   return html.slice(0, bodyEnd) + '\n' + fragment + '\n' + html.slice(bodyEnd);
 }
 
-function validateBuiltPage(html, relativeFile, usesArticleLayout = false) {
+function validateBuiltPage(html, relativeFile, usesArticleLayout = null) {
   const initializer = html.match(/<script\b[^>]*\bid="luxraj-theme-init"[^>]*>[\s\S]*?<\/script>/gi) || [];
   const head = html.match(/<head\b[^>]*>[\s\S]*?<\/head\s*>/i)?.[0] || '';
   const at = head.indexOf(initializer[0] || '\0');
@@ -497,16 +491,14 @@ function validateBuiltPage(html, relativeFile, usesArticleLayout = false) {
 
   if (usesArticleLayout) {
     const articleElements = [
-      ['article entry header', /<header\b[^>]*class\s*=\s*(["'])[^"']*\barticle-entry-header\b[^"']*\1/gi],
-      ['article layout grid', /<div\b[^>]*class\s*=\s*(["'])[^"']*\barticle-layout-grid\b[^"']*\1/gi],
-      ['article sidebar rail', /<aside\b[^>]*class\s*=\s*(["'])[^"']*\barticle-sidebar-rail\b[^"']*\1/gi]
+      ['article entry header', /<header\b[^>]*class\s*=\s*(["'])[^"']*\barticle-entry-header\b[^"']*\1/gi, 1],
+      ['article layout grid', /<div\b[^>]*class\s*=\s*(["'])[^"']*\barticle-layout-grid\b[^"']*\1/gi, usesArticleLayout === 'standard' ? 1 : 0],
+      ['article sidebar rail', /<aside\b[^>]*class\s*=\s*(["'])[^"']*\barticle-sidebar-rail\b[^"']*\1/gi, usesArticleLayout === 'standard' ? 1 : 0],
+      ['custom article viewport', /<div\b[^>]*class\s*=\s*(["'])[^"']*\barticle-custom-viewport\b[^"']*\1/gi, usesArticleLayout === 'custom' ? 1 : 0]
     ];
-
-    for (const [name, expression] of articleElements) {
+    for (const [name, expression, expected] of articleElements) {
       const count = countMatches(html, expression);
-      if (count !== 1) {
-        throw new Error(relativeFile + ' must contain exactly one assembled ' + name + '; found ' + count + '.');
-      }
+      if (count !== expected) throw new Error(relativeFile + ' must contain ' + expected + ' assembled ' + name + '; found ' + count + '.');
     }
   }
 }
