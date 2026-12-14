@@ -1,0 +1,324 @@
+{
+  "categories": [
+    {
+      "id": "tech",
+      "name": "Tech News",
+      "enabled": true,
+      "landingPage": "categories/tech-news/tech-news-index.html",
+      "subcategories": [
+        {
+          "id": "tech-ai",
+          "name": "AI",
+          "enabled": true,
+          "landingPage": "categories/tech-news/ai/tech-ai-index.html"
+        },
+        {
+          "id": "tech-phones",
+          "name": "Phones",
+          "enabled": true,
+          "landingPage": "categories/tech-news/phones/tech-phones-index.html"
+        },
+        {
+          "id": "tech-computing",
+          "name": "Computing",
+          "enabled": true,
+          "landingPage": "categories/tech-news/computing/tech-computing-index.html"
+        },
+        {
+          "id": "tech-tv-audio",
+          "name": "TV & Audio",
+          "enabled": true,
+          "landingPage": "categories/tech-news/tv-audio/tech-tv-audio-index.html"
+        },
+        {
+          "id": "tech-gaming",
+          "name": "Gaming",
+          "enabled": true,
+          "landingPage": "categories/tech-news/gaming/tech-gaming-index.html"
+        },
+        {
+          "id": "tech-smart-home",
+          "name": "Smart Home",
+          "enabled": true,
+          "landingPage": "categories/tech-news/smart-home/tech-smart-home-index.html"
+        },
+        {
+          "id": "tech-internet",
+          "name": "Internet",
+          "enabled": true,
+          "landingPage": "categories/tech-news/internet/tech-internet-index.html"
+        },
+        {
+          "id": "tech-cars",
+          "name": "Cars",
+          "enabled": true,
+          "landingPage": "categories/tech-news/cars/tech-cars-index.html"
+        },
+        {
+          "id": "tech-security",
+          "name": "Security",
+          "enabled": true,
+          "landingPage": "categories/tech-news/security/tech-security-index.html"
+        },
+        {
+          "id": "tech-science",
+          "name": "Science",
+          "enabled": true,
+          "landingPage": "categories/tech-news/science/tech-science-index.html"
+        }
+      ]
+    },
+    {
+      "id": "engineering",
+      "name": "Engineering",
+      "enabled": true,
+      "landingPage": "categories/engineering/engineering-index.html",
+      "subcategories": [
+        {
+          "id": "engineering-electrical",
+          "name": "Electrical Engineering",
+          "enabled": true,
+          "landingPage": "categories/engineering/electrical/electrical-engineering-index.html"
+        },
+        {
+          "id": "engineering-mechanical",
+          "name": "Mechanical Engineering",
+          "enabled": true,
+          "landingPage": "categories/engineering/mechanical/mechanical-engineering-index.html"
+        },
+        {
+          "id": "engineering-labs",
+          "name": "Labs",
+          "enabled": true,
+          "landingPage": "categories/engineering/labs/engineering-labs-index.html"
+        },
+        {
+          "id": "engineering-drone-technology",
+          "name": "Drone Technology",
+          "enabled": true,
+          "landingPage": "categories/engineering/drone-technology/drone-technology-index.html"
+        }
+      ]
+    },
+    {
+      "id": "reviews",
+      "name": "Reviews",
+      "enabled": true,
+      "landingPage": "categories/reviews/reviews-index.html",
+      "subcategories": [
+        {
+          "id": "reviews-phones",
+          "name": "Phones",
+          "enabled": true,
+          "landingPage": "categories/reviews/phones/reviews-phones-index.html"
+        },
+        {
+          "id": "reviews-laptops-pcs",
+          "name": "Laptops & PCs",
+          "enabled": true,
+          "landingPage": "categories/reviews/laptops-pcs/reviews-laptops-pcs-index.html"
+        },
+        {
+          "id": "reviews-drones",
+          "name": "Drones",
+          "enabled": true,
+          "landingPage": "categories/reviews/drones/reviews-drones-index.html"
+        },
+        {
+          "id": "reviews-cameras",
+          "name": "Cameras",
+          "enabled": true,
+          "landingPage": "categories/reviews/cameras/reviews-cameras-index.html"
+        },
+        {
+          "id": "reviews-audio",
+          "name": "Audio",
+          "enabled": true,
+          "landingPage": "categories/reviews/audio/reviews-audio-index.html"
+        },
+        {
+          "id": "reviews-smart-home",
+          "name": "Smart Home",
+          "enabled": true,
+          "landingPage": "categories/reviews/smart-home/reviews-smart-home-index.html"
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "name": "How To",
+      "enabled": true,
+      "landingPage": "categories/how-to/how-to-index.html",
+      "subcategories": [
+        {
+          "id": "how-to-windows",
+          "name": "Windows",
+          "enabled": true,
+          "landingPage": "categories/how-to/windows/how-to-windows-index.html"
+        },
+        {
+          "id": "how-to-linux",
+          "name": "Linux",
+          "enabled": true,
+          "landingPage": "categories/how-to/linux/how-to-linux-index.html"
+        },
+        {
+          "id": "how-to-android",
+          "name": "Android",
+          "enabled": true,
+          "landingPage": "categories/how-to/android/how-to-android-index.html"
+        },
+        {
+          "id": "how-to-networking",
+          "name": "Networking",
+          "enabled": true,
+          "landingPage": "categories/how-to/networking/how-to-networking-index.html"
+        },
+        {
+          "id": "how-to-diy-repair",
+          "name": "DIY & Repair",
+          "enabled": true,
+          "landingPage": "categories/how-to/diy-repair/how-to-diy-repair-index.html"
+        },
+        {
+          "id": "how-to-troubleshooting",
+          "name": "Troubleshooting",
+          "enabled": true,
+          "landingPage": "categories/how-to/troubleshooting/how-to-troubleshooting-index.html"
+        }
+      ]
+    },
+    {
+      "id": "hardware",
+      "name": "Hardware",
+      "enabled": true,
+      "landingPage": "categories/hardware/hardware-index.html",
+      "subcategories": [
+        {
+          "id": "hardware-pc-components",
+          "name": "PC Components",
+          "enabled": true,
+          "landingPage": "categories/hardware/pc-components/hardware-pc-components-index.html"
+        },
+        {
+          "id": "hardware-storage",
+          "name": "Storage",
+          "enabled": true,
+          "landingPage": "categories/hardware/storage/hardware-storage-index.html"
+        },
+        {
+          "id": "hardware-peripherals",
+          "name": "Peripherals",
+          "enabled": true,
+          "landingPage": "categories/hardware/peripherals/hardware-peripherals-index.html"
+        },
+        {
+          "id": "hardware-drones",
+          "name": "Drones",
+          "enabled": true,
+          "landingPage": "categories/hardware/drones/hardware-drones-index.html"
+        },
+        {
+          "id": "hardware-networking",
+          "name": "Networking",
+          "enabled": true,
+          "landingPage": "categories/hardware/networking/hardware-networking-index.html"
+        },
+        {
+          "id": "hardware-bench-tools",
+          "name": "Bench Tools",
+          "enabled": true,
+          "landingPage": "categories/hardware/bench-tools/hardware-bench-tools-index.html"
+        }
+      ]
+    },
+    {
+      "id": "software",
+      "name": "Software",
+      "enabled": true,
+      "landingPage": "categories/software/software-index.html",
+      "subcategories": [
+        {
+          "id": "software-operating-systems",
+          "name": "Operating Systems",
+          "enabled": true,
+          "landingPage": "categories/software/operating-systems/software-operating-systems-index.html"
+        },
+        {
+          "id": "software-productivity",
+          "name": "Productivity",
+          "enabled": true,
+          "landingPage": "categories/software/productivity/software-productivity-index.html"
+        },
+        {
+          "id": "software-developer-tools",
+          "name": "Developer Tools",
+          "enabled": true,
+          "landingPage": "categories/software/developer-tools/software-developer-tools-index.html"
+        },
+        {
+          "id": "software-ai-tools",
+          "name": "AI Tools",
+          "enabled": true,
+          "landingPage": "categories/software/ai-tools/software-ai-tools-index.html"
+        },
+        {
+          "id": "software-privacy-security",
+          "name": "Privacy & Security",
+          "enabled": true,
+          "landingPage": "categories/software/privacy-security/software-privacy-security-index.html"
+        },
+        {
+          "id": "software-open-source",
+          "name": "Open-source Utilities",
+          "enabled": true,
+          "landingPage": "categories/software/open-source/software-open-source-index.html"
+        }
+      ]
+    },
+    {
+      "id": "buying-advice",
+      "name": "Buying Advice",
+      "enabled": true,
+      "landingPage": "categories/buying-advice/buying-advice-index.html",
+      "subcategories": [
+        {
+          "id": "buying-advice-phones",
+          "name": "Phones",
+          "enabled": true,
+          "landingPage": "categories/buying-advice/phones/buying-advice-phones-index.html"
+        },
+        {
+          "id": "buying-advice-laptops",
+          "name": "Laptops",
+          "enabled": true,
+          "landingPage": "categories/buying-advice/laptops/buying-advice-laptops-index.html"
+        },
+        {
+          "id": "buying-advice-pc-components",
+          "name": "PC Components",
+          "enabled": true,
+          "landingPage": "categories/buying-advice/pc-components/buying-advice-pc-components-index.html"
+        },
+        {
+          "id": "buying-advice-home-networking",
+          "name": "Home Networking",
+          "enabled": true,
+          "landingPage": "categories/buying-advice/home-networking/buying-advice-home-networking-index.html"
+        },
+        {
+          "id": "buying-advice-smart-home",
+          "name": "Smart Home",
+          "enabled": true,
+          "landingPage": "categories/buying-advice/smart-home/buying-advice-smart-home-index.html"
+        },
+        {
+          "id": "buying-advice-cameras",
+          "name": "Cameras",
+          "enabled": true,
+          "landingPage": "categories/buying-advice/cameras/buying-advice-cameras-index.html"
+        }
+      ]
+    }
+  ]
+}

@@ -8,11 +8,12 @@
  * fails the build so duplicated markup cannot silently reach the public site.
  * Source partials are excluded from the public output.
  */
-import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ensureSeoEligibilityMarker } from './injectors/permanent-element-injector.mjs';
 import { injectArticleAuthor } from './injectors/article-author-injector.mjs';
+import { assertCategoryLandingPages, injectCategoryNavigation } from './injectors/category-navigation-injector.mjs';
 
 const REPOSITORY_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE_DIR = path.join(REPOSITORY_ROOT, 'site');
@@ -633,6 +634,18 @@ async function main() {
   for (const [name, partialPath] of Object.entries(PARTIALS)) {
     partialContents[name] = await readFile(partialPath, 'utf8');
   }
+
+  const categoryConfig = JSON.parse(await readFile(path.join(SITE_DIR, 'settings', 'category-settings.json'), 'utf8'));
+  await assertCategoryLandingPages(categoryConfig, async target => {
+    try {
+      const source = path.join(SITE_DIR, target);
+      return (await stat(source)).isFile() && (await readFile(source, 'utf8')).trim().length > 0;
+    } catch (error) {
+      if (error.code === 'ENOENT' || error.code === 'ENOTDIR') return false;
+      throw error;
+    }
+  });
+  partialContents['MAIN-HEADER'] = injectCategoryNavigation(partialContents['MAIN-HEADER'], categoryConfig);
 
   const newsletterPopupHtml = await readFile(NEWSLETTER_POPUP_PARTIAL, 'utf8');
   partialContents.SEARCH_DIALOG = await readFile(SEARCH_DIALOG_PARTIAL, 'utf8');
