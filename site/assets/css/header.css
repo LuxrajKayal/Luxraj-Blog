@@ -39,6 +39,9 @@
   .site-header__nav-scrollport::-webkit-scrollbar{display:none}
   .site-header__nav-list{width:max-content;min-width:100%}
   .nav-scroll-button:not([hidden]){display:inline-flex;align-items:center;justify-content:center;flex:0 0 18px;width:18px;height:26px;padding:0;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--color-text-secondary);cursor:pointer}
+  /* Arrow positions stay physical even if a page has RTL direction. */
+  .site-header__nav:dir(rtl) .nav-scroll-button--left{order:2}
+  .site-header__nav:dir(rtl) .nav-scroll-button--right{order:-1}
   .nav-scroll-button svg{width:12px;height:12px}
   .nav-scroll-button:not(:disabled):hover{background:var(--color-surface);color:var(--brand-crimson)}
   .nav-scroll-button:focus-visible{outline:2px solid var(--brand-crimson);outline-offset:-2px}

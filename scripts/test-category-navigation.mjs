@@ -80,3 +80,64 @@ test('reject malformed IDs, unsafe paths, invalid schema and duplicate IDs', () 
 test('reject missing destinations before assembly', async () => {
   await assert.rejects(assertCategoryLandingPages({categories:[group('a')]}, async()=>false),/landing page does not exist/);
 });
+
+
+// Test the existing browser module against controlled geometry. These are
+// logic checks, not substitutes for rendering or actual browser interaction.
+const navigationSource = await readFile(new URL('assets/js/navigation.js', root), 'utf8');
+
+test('desktop scroll controls are conditional and never present on mobile', () => {
+  let desktop=true,fullWidth=700,listWidth=650,scroll=0,frames=[],listeners={};
+  const left={hidden:true,disabled:true,addEventListener:(n,cb)=>listeners['left'+n]=cb};
+  const right={hidden:true,disabled:true,addEventListener:(n,cb)=>listeners['right'+n]=cb};
+  const port={
+    get clientWidth(){return fullWidth-(left.hidden?0:36)},
+    get scrollLeft(){return scroll},set scrollLeft(v){scroll=v},
+    getBoundingClientRect(){return {left:100,right:100+this.clientWidth}},
+    querySelector:()=>list,addEventListener:(n,cb)=>listeners[n]=cb,
+    scrollBy:({left:x})=>{scroll=Math.max(0,Math.min(listWidth-port.clientWidth,scroll+x))}
+  };
+  const list={
+    get scrollWidth(){return Math.max(listWidth,port.clientWidth)},
+    getBoundingClientRect(){return {left:100-scroll,right:100-scroll+this.scrollWidth}}
+  };
+  const nav={
+    get clientWidth(){return fullWidth},
+    querySelector:s=>s.includes('scrollport')?port:s.includes('"left"')?left:s.includes('"right"')?right:null,
+    querySelectorAll:()=>[],classList:{contains:()=>false},style:{setProperty:()=>{}}
+  };
+  const win={
+    matchMedia:q=>({get matches(){return q.includes('width')?desktop:false},addEventListener:()=>{}}),
+    addEventListener:()=>{},innerHeight:800
+  };
+  const doc={documentElement:{clientWidth:1200}};
+  const runtime=Function('window','document','requestAnimationFrame','ResizeObserver','getComputedStyle',
+    navigationSource.replace('export function initNavigation','function initNavigation')+
+    '\nreturn {initNavigationOverflow,positionDesktopMenu};'
+  )(win,doc,cb=>{frames.push(cb);return frames.length},undefined,()=>({direction:'ltr'}));
+  const refresh=runtime.initNavigationOverflow(nav);
+  function flush(){while(frames.length){const f=frames;frames=[];for(const cb of f)cb()}}
+  assert.ok(left.hidden&&right.hidden&&left.disabled&&right.disabled);
+  listWidth=1200;refresh();flush();
+  assert.ok(!left.hidden&&!right.hidden&&left.disabled&&!right.disabled);
+  listeners.rightclick();flush();
+  assert.ok(scroll>0&&!left.disabled);
+  listeners.rightclick();flush();
+  assert.ok(right.disabled&&scroll===listWidth-port.clientWidth);
+  listeners.leftclick();flush();
+  assert.ok(!right.disabled&&scroll<listWidth-port.clientWidth);
+  fullWidth=1400;refresh();flush();
+  assert.ok(left.hidden&&right.hidden&&scroll===0);
+  fullWidth=700;desktop=false;refresh();flush();
+  assert.ok(left.hidden&&right.hidden&&left.disabled&&right.disabled);
+
+  desktop=true;const css={};
+  const menu={hidden:false,style:{setProperty:(k,v)=>css[k]=v},getBoundingClientRect:()=>({width:250,height:300})};
+  const item={querySelector:()=>menu,getBoundingClientRect:()=>({left:660,right:760,top:5,bottom:72})};
+  runtime.positionDesktopMenu(item,port);
+  assert.equal(css['--nav-menu-left'],'660px');
+  assert.equal(css['--nav-menu-top'],'71px');
+  runtime.positionDesktopMenu({...item,getBoundingClientRect:()=>({left:1040,right:1170,top:0,bottom:72})},
+    {getBoundingClientRect:()=>({left:0,right:1200})});
+  assert.ok(parseFloat(css['--nav-menu-left'])+250<=1192);
+});
