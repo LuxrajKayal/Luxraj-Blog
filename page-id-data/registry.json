@@ -16,35 +16,65 @@
     "LUX_EN-ARTICLE-BUYING_ADVICE-CAMERAS-BUYING_A-01": {
       "path": "site/categories/buying-advice/cameras/articles/buying-a-camera-matching-sensor-lens-and-workflow.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-BUYING_ADVICE-HOME_NETWORKING-CHOOSING_HOME-01": {
       "path": "site/categories/buying-advice/home-networking/articles/choosing-home-networking-equipment-for-your-layout.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-BUYING_ADVICE-LAPTOPS-BUYING_A-01": {
       "path": "site/categories/buying-advice/laptops/articles/buying-a-laptop-a-practical-checklist-before-checkout.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-BUYING_ADVICE-PC_COMPONENTS-CHOOSING_PC-01": {
       "path": "site/categories/buying-advice/pc-components/articles/choosing-pc-components-without-wasting-the-budget.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-BUYING_ADVICE-PHONES-BUYING_A-01": {
       "path": "site/categories/buying-advice/phones/articles/buying-a-phone-which-features-are-worth-paying-for.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-BUYING_ADVICE-SMART_HOME-BUYING_SMART-01": {
       "path": "site/categories/buying-advice/smart-home/articles/buying-smart-home-devices-that-work-together.html",
+      "language": "en",
+      "status": "retired",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-CAMERAS-STANDARD_ARTICLE-BUYING_A-01": {
+      "path": "site/categories/buying-advice/cameras/standard-article/buying-a-camera-matching-sensor-lens-and-workflow.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-DRONE_TECHNOLOGY-STANDARD_ARTICLE-A_PRE-01": {
+      "path": "site/categories/engineering/drone-technology/standard-article/a-pre-flight-inspection-checklist-for-small-drones.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-DRONE_TECHNOLOGY-STANDARD_ARTICLE-CHOOSING_A-02": {
+      "path": "site/categories/engineering/drone-technology/standard-article/choosing-a-power-distribution-board-for-a-multirotor.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-DRONE_TECHNOLOGY-STANDARD_ARTICLE-DIAGNOSING_A-03": {
+      "path": "site/categories/engineering/drone-technology/standard-article/diagnosing-a-drone-that-will-not-arm.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-DRONE_TECHNOLOGY-STANDARD_ARTICLE-DRONE_BATTERIES-04": {
+      "path": "site/categories/engineering/drone-technology/standard-article/drone-batteries-current-connectors-and-voltage-sag.html",
       "language": "en",
       "status": "active",
       "previousPaths": []
@@ -52,25 +82,25 @@
     "LUX_EN-ARTICLE-ENGINEERING-DRONE_TECHNOLOGY-A_PRE-01": {
       "path": "site/categories/engineering/drone-technology/articles/a-pre-flight-inspection-checklist-for-small-drones.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-ENGINEERING-DRONE_TECHNOLOGY-CHOOSING_A-02": {
       "path": "site/categories/engineering/drone-technology/articles/choosing-a-power-distribution-board-for-a-multirotor.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-ENGINEERING-DRONE_TECHNOLOGY-DIAGNOSING_A-03": {
       "path": "site/categories/engineering/drone-technology/articles/diagnosing-a-drone-that-will-not-arm.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-ENGINEERING-DRONE_TECHNOLOGY-DRONE_BATTERIES-04": {
       "path": "site/categories/engineering/drone-technology/articles/drone-batteries-current-connectors-and-voltage-sag.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-ENGINEERING-DRONE_TECHNOLOGY-HOW_A-05": {
@@ -205,6 +235,12 @@
       "status": "active",
       "previousPaths": []
     },
+    "LUX_EN-ARTICLE-HOME_NETWORKING-STANDARD_ARTICLE-CHOOSING_HOME-01": {
+      "path": "site/categories/buying-advice/home-networking/standard-article/choosing-home-networking-equipment-for-your-layout.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
     "LUX_EN-ARTICLE-HOW_TO-ANDROID-HOW_TO-01": {
       "path": "site/categories/how-to/android/articles/how-to-improve-android-battery-life-without-guesswork.html",
       "language": "en",
@@ -237,6 +273,24 @@
     },
     "LUX_EN-ARTICLE-HOW_TO-WINDOWS-HOW_TO-01": {
       "path": "site/categories/how-to/windows/articles/how-to-diagnose-a-slow-windows-pc.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-LAPTOPS-STANDARD_ARTICLE-BUYING_A-01": {
+      "path": "site/categories/buying-advice/laptops/standard-article/buying-a-laptop-a-practical-checklist-before-checkout.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-PC_COMPONENTS-STANDARD_ARTICLE-CHOOSING_PC-01": {
+      "path": "site/categories/buying-advice/pc-components/standard-article/choosing-pc-components-without-wasting-the-budget.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-PHONES-STANDARD_ARTICLE-BUYING_A-01": {
+      "path": "site/categories/buying-advice/phones/standard-article/buying-a-phone-which-features-are-worth-paying-for.html",
       "language": "en",
       "status": "active",
       "previousPaths": []
@@ -279,6 +333,12 @@
     },
     "LUX_EN-ARTICLE-REVIEWS-SMART_HOME-SMART_HOME-01": {
       "path": "site/categories/reviews/smart-home/articles/smart-home-review-sample-reliability-and-privacy.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-SMART_HOME-STANDARD_ARTICLE-BUYING_SMART-01": {
+      "path": "site/categories/buying-advice/smart-home/standard-article/buying-smart-home-devices-that-work-together.html",
       "language": "en",
       "status": "active",
       "previousPaths": []
