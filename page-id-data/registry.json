@@ -13,6 +13,18 @@
       "status": "active",
       "previousPaths": []
     },
+    "LUX_EN-ARTICLE-ANDROID-STANDARD_ARTICLE-HOW_TO-01": {
+      "path": "site/categories/how-to/android/standard-article/how-to-improve-android-battery-life-without-guesswork.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-AUDIO-STANDARD_ARTICLE-AUDIO_REVIEW-01": {
+      "path": "site/categories/reviews/audio/standard-article/audio-review-sample-comfort-tuning-and-connection-quality.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
     "LUX_EN-ARTICLE-BENCH_TOOLS-STANDARD_ARTICLE-BENCH_TOOLS-01": {
       "path": "site/categories/hardware/bench-tools/standard-article/bench-tools-sample-choosing-a-multimeter-and-soldering-station.html",
       "language": "en",
@@ -57,6 +69,18 @@
     },
     "LUX_EN-ARTICLE-CAMERAS-STANDARD_ARTICLE-BUYING_A-01": {
       "path": "site/categories/buying-advice/cameras/standard-article/buying-a-camera-matching-sensor-lens-and-workflow.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-CAMERAS-STANDARD_ARTICLE-CAMERA_REVIEW-02": {
+      "path": "site/categories/reviews/cameras/standard-article/camera-review-sample-autofocus-and-low-light-behavior.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-DIY_REPAIR-STANDARD_ARTICLE-HOW_TO-01": {
+      "path": "site/categories/how-to/diy-repair/standard-article/how-to-plan-a-safe-electronics-repair.html",
       "language": "en",
       "status": "active",
       "previousPaths": []
@@ -274,13 +298,13 @@
     "LUX_EN-ARTICLE-HARDWARE-PERIPHERALS-PERIPHERAL_SAMPLE-01": {
       "path": "site/categories/hardware/peripherals/articles/peripheral-sample-choosing-tools-for-a-workstation.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-HARDWARE-STORAGE-STORAGE_SAMPLE-01": {
       "path": "site/categories/hardware/storage/articles/storage-sample-ssd-interfaces-and-real-world-workloads.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-HOME_NETWORKING-STANDARD_ARTICLE-CHOOSING_HOME-01": {
@@ -292,37 +316,37 @@
     "LUX_EN-ARTICLE-HOW_TO-ANDROID-HOW_TO-01": {
       "path": "site/categories/how-to/android/articles/how-to-improve-android-battery-life-without-guesswork.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-HOW_TO-DIY_REPAIR-HOW_TO-01": {
       "path": "site/categories/how-to/diy-repair/articles/how-to-plan-a-safe-electronics-repair.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-HOW_TO-LINUX-HOW_TO-01": {
       "path": "site/categories/how-to/linux/articles/how-to-choose-a-linux-desktop-for-an-older-computer.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-HOW_TO-NETWORKING-HOW_TO-01": {
       "path": "site/categories/how-to/networking/articles/how-to-troubleshoot-a-home-wi-fi-dead-zone.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-HOW_TO-TROUBLESHOOTING-A_REPEATABLE-01": {
       "path": "site/categories/how-to/troubleshooting/articles/a-repeatable-workflow-for-technical-troubleshooting.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-HOW_TO-WINDOWS-HOW_TO-01": {
       "path": "site/categories/how-to/windows/articles/how-to-diagnose-a-slow-windows-pc.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-LABS-STANDARD_ARTICLE-A_FIRST-01": {
@@ -361,6 +385,12 @@
       "status": "active",
       "previousPaths": []
     },
+    "LUX_EN-ARTICLE-LINUX-STANDARD_ARTICLE-HOW_TO-01": {
+      "path": "site/categories/how-to/linux/standard-article/how-to-choose-a-linux-desktop-for-an-older-computer.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
     "LUX_EN-ARTICLE-MECHANICAL-STANDARD_ARTICLE-A_MAINTENANCE-01": {
       "path": "site/categories/engineering/mechanical/standard-article/a-maintenance-checklist-for-small-mechanisms.html",
       "language": "en",
@@ -391,6 +421,12 @@
       "status": "active",
       "previousPaths": []
     },
+    "LUX_EN-ARTICLE-NETWORKING-STANDARD_ARTICLE-HOW_TO-02": {
+      "path": "site/categories/how-to/networking/standard-article/how-to-troubleshoot-a-home-wi-fi-dead-zone.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
     "LUX_EN-ARTICLE-NETWORKING-STANDARD_ARTICLE-NETWORK_HARDWARE-01": {
       "path": "site/categories/hardware/networking/standard-article/network-hardware-sample-router-switch-and-access-point.html",
       "language": "en",
@@ -405,6 +441,12 @@
     },
     "LUX_EN-ARTICLE-PC_COMPONENTS-STANDARD_ARTICLE-PC_COMPONENT-02": {
       "path": "site/categories/hardware/pc-components/standard-article/pc-component-sample-checking-compatibility-before-a-build.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-PERIPHERALS-STANDARD_ARTICLE-PERIPHERAL_SAMPLE-01": {
+      "path": "site/categories/hardware/peripherals/standard-article/peripheral-sample-choosing-tools-for-a-workstation.html",
       "language": "en",
       "status": "active",
       "previousPaths": []
@@ -424,13 +466,13 @@
     "LUX_EN-ARTICLE-REVIEWS-AUDIO-AUDIO_REVIEW-01": {
       "path": "site/categories/reviews/audio/articles/audio-review-sample-comfort-tuning-and-connection-quality.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-REVIEWS-CAMERAS-CAMERA_REVIEW-01": {
       "path": "site/categories/reviews/cameras/articles/camera-review-sample-autofocus-and-low-light-behavior.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-REVIEWS-DRONES-DRONE_REVIEW-01": {
@@ -495,6 +537,24 @@
     },
     "LUX_EN-ARTICLE-SOFTWARE-PRODUCTIVITY-PRODUCTIVITY_SOFTWARE-01": {
       "path": "site/categories/software/productivity/articles/productivity-software-sample-a-maintainable-workflow.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-STORAGE-STANDARD_ARTICLE-STORAGE_SAMPLE-01": {
+      "path": "site/categories/hardware/storage/standard-article/storage-sample-ssd-interfaces-and-real-world-workloads.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-TROUBLESHOOTING-STANDARD_ARTICLE-A_REPEATABLE-01": {
+      "path": "site/categories/how-to/troubleshooting/standard-article/a-repeatable-workflow-for-technical-troubleshooting.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-WINDOWS-STANDARD_ARTICLE-HOW_TO-01": {
+      "path": "site/categories/how-to/windows/standard-article/how-to-diagnose-a-slow-windows-pc.html",
       "language": "en",
       "status": "active",
       "previousPaths": []
