@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luxraj Category Controller</title>
+<style>
+:root{color-scheme:light dark;font-family:system-ui,sans-serif;line-height:1.5;--accent:#a81d39;--line:color-mix(in srgb,CanvasText 20%,Canvas);--panel:color-mix(in srgb,CanvasText 4%,Canvas)}
+*{box-sizing:border-box}body{margin:0;padding:clamp(12px,3vw,28px);background:Canvas;color:CanvasText}main{max-width:1080px;margin:auto}h1{font-size:1.65rem;margin:0}h2{font-size:1.15rem;margin:0}h3{font-size:1rem;margin:0}p{margin:.5rem 0}button,input,select{font:inherit;color:FieldText;background:Field;border:1px solid var(--line);border-radius:6px;padding:.5rem .65rem}button{cursor:pointer;font-weight:600;white-space:nowrap}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}input[type=text],select{width:100%;min-width:0}input[type=checkbox]{accent-color:var(--accent)}input[type=file]{width:100%}.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.secondary{background:Field;color:FieldText}.danger{color:#d34c55;background:transparent}.group-title{border:0;background:transparent;text-align:left;flex:1;min-width:120px;white-space:normal;padding-left:0}.hint{font-size:.84rem;color:GrayText;overflow-wrap:anywhere}.panel,.group,.child{border:1px solid var(--line);border-radius:10px;padding:12px}.panel{margin:16px 0}.group{padding:10px 12px;margin:9px 0}.group-panel{border-top:1px solid var(--line);margin-top:8px;padding-top:12px}.child{background:var(--panel);margin:8px 0}.entry-row,.section-row,.actions,.path-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.section-row{justify-content:space-between;margin:12px 0}.entry-name{flex:1;min-width:100px;overflow-wrap:anywhere}.order{display:inline-flex;gap:3px}.order button{padding:.3rem .55rem}.grip{cursor:grab;font-size:1.4rem;color:GrayText;user-select:none;padding:0 .25rem}.grip:active{cursor:grabbing}.enabled{display:inline-flex;align-items:center;gap:4px;font-size:.85rem}.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.field{display:grid;gap:4px;align-content:start}.field:last-child{grid-column:1/-1}.field-label{font-size:.85rem;font-weight:600}.move{display:grid;gap:4px;margin-top:8px;max-width:360px}.path-row input{flex:1 1 200px}.drop-zone{border:1px dashed var(--line);border-radius:6px;padding:8px;margin:8px 0;font-size:.8rem;color:GrayText}.drop-target{outline:2px solid var(--accent);outline-offset:2px}.preview{display:flex;gap:8px;overflow-x:auto;align-items:flex-start;padding:8px 0}.preview-group{flex:0 0 auto;border:1px solid var(--line);border-radius:6px;padding:8px;max-width:280px}.preview-group summary{font-weight:600;cursor:pointer}.preview-children{margin-top:8px}.preview-link{padding:5px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.path{font-size:.75rem;color:GrayText;overflow-wrap:anywhere}.validation{font-size:.9rem;overflow-wrap:anywhere}.error{color:#d34c55}.ok{color:CanvasText}.confirm{border:1px solid var(--accent);border-radius:8px;padding:12px;margin:10px 0}.confirm[hidden]{display:none}fieldset{padding:0;border:0;min-width:0}fieldset:disabled{opacity:.55}pre{max-height:280px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.78rem;background:var(--panel);padding:12px;border-radius:6px}#status{min-height:1.5em;overflow-wrap:anywhere}summary{cursor:pointer}.actions{justify-content:flex-end;margin:12px 0}@media(max-width:620px){.fields{grid-template-columns:1fr}.field:last-child{grid-column:auto}.entry-row{gap:5px}.group-title{flex-basis:45%}.group,.child{padding:8px}.actions{justify-content:stretch}.actions button{flex:1}}
+</style>
+</head>
+<body>
+<main>
+<h1>Luxraj Category Controller</h1>
+<p class="hint">Manage the main header navigation. No files or folders are created, moved or deleted by this app.</p>
+<section class="panel">
+<details><summary>Source file and workflow</summary><p>Import the existing JSON, edit the navigation, export the updated file, and save it to the same repository path using the CMS. Review and commit through Source Control. The website build applies the changes.</p></details>
+<label for="sourcePath" class="field-label">Source file location</label>
+<div class="path-row"><input id="sourcePath" type="text" value="site/settings/category-settings.json" readonly><button type="button" id="copyPath">Copy path</button></div>
+<label for="source" class="field-label">Import category-settings.json</label>
+<input id="source" type="file" accept=".json,application/json">
+<p id="status" role="status" aria-live="polite">Import the existing configuration to begin.</p>
+</section>
+<div id="confirm" class="confirm" hidden role="group" aria-label="Confirm change"><p id="confirmText"></p><div class="actions"><button type="button" id="confirmNo">Cancel</button><button type="button" id="confirmYes" class="primary">Confirm</button></div></div>
+<fieldset id="editor" disabled>
+<section class="panel">
+<div class="section-row"><h2>Main categories</h2><div class="actions"><button type="button" id="expandAll">Expand all</button><button type="button" id="collapseAll">Collapse all</button><button type="button" id="addGroup" class="primary">+ Add category</button></div></div>
+<p id="counts" class="hint">No configuration imported.</p>
+<div id="groups"></div>
+</section>
+<section class="panel"><h2>Navigation preview</h2><p class="hint">Enabled entries in their configured order. Expand a category to inspect its links. This is a configuration preview, not a website rendering.</p><div id="preview" class="preview"></div>
+<p id="validation" class="validation" role="status" aria-live="polite">Import a file to validate its configuration.</p>
+<details><summary>Generated JSON</summary><pre id="json"></pre></details>
+<div class="actions"><button type="button" id="reset" disabled>Discard changes</button><button type="button" id="save" class="primary" disabled>Export category-settings.json</button></div></section>
+</fieldset>
+</main>
+<script>
+"use strict";
+// Same schema rules as scripts/injectors/category-navigation-injector.mjs.
+const fail = message => { throw new Error('category-settings.json: ' + message); };
+
+function validateCategoryNavigation(config) {
+  if (!config || !Array.isArray(config.categories)) fail('categories must be an array');
+  const ids = new Set(), destinations = new Set();
+  function entry(item, label, parent) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) fail(label + ' must be an object');
+    if (typeof item.id !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(item.id)) fail(label + ' has an invalid ID');
+    if (ids.has(item.id)) fail('duplicate navigation ID ' + item.id);
+    ids.add(item.id);
+    if (typeof item.name !== 'string' || !item.name.trim() || /[\u0000-\u001f\u007f]/.test(item.name)) fail(item.id + ' has an invalid name');
+    if (typeof item.enabled !== 'boolean') fail(item.id + ' enabled must be boolean');
+    const target = item.landingPage;
+    if (typeof target !== 'string' || !/\.html?$/i.test(target) ||
+        /[\\:#?%{}<>"'\u0000-\u001f\u007f]/.test(target) ||
+        target.split('/').some(part => !part || part === '.' || part === '..' || part !== part.trim()) ||
+        target.startsWith('partials/') || target.startsWith('site/')) {
+      fail(item.id + ' requires a site-relative published HTML landingPage');
+    }
+    destinations.add(target);
+    if (parent) {
+      if (!Array.isArray(item.subcategories)) fail(item.id + ' subcategories must be an array');
+      item.subcategories.forEach((child, i) => entry(child, item.id + '.subcategories[' + i + ']', false));
+    } else if ('subcategories' in item) {
+      fail(item.id + ' exceeds the supported two-level navigation hierarchy');
+    }
+  }
+  config.categories.forEach((item, i) => entry(item, 'categories[' + i + ']', true));
+  return [...destinations];
+}
+
+
+
+const SOURCE_PATH="site/settings/category-settings.json";
+const FILE_NAME="category-settings.json";
+const clone=value=>JSON.parse(JSON.stringify(value));
+function allEntries(config){return config.categories.flatMap(group=>[group,...group.subcategories]);}
+function freshId(config,base){
+  let id=base,n=2;const used=new Set(allEntries(config).map(x=>x.id));
+  while(used.has(id))id=base+"-"+n++;
+  return id;
+}
+function addGroup(config){
+  const item={id:freshId(config,"new-category"),name:"New category",enabled:true,landingPage:"",subcategories:[]};
+  config.categories.push(item);return item;
+}
+function addChild(config,parent){
+  const item={id:freshId(config,parent.id+"-new"),name:"New subcategory",enabled:true,landingPage:""};
+  parent.subcategories.push(item);return item;
+}
+function moveBeforeOrAfter(array,item,target,after=false){
+  if(item===target||!array.includes(item)||!array.includes(target))return false;
+  array.splice(array.indexOf(item),1);
+  array.splice(array.indexOf(target)+(after?1:0),0,item);return true;
+}
+function moveStep(array,item,step){
+  const from=array.indexOf(item),to=from+step;
+  if(from<0||to<0||to>=array.length)return false;
+  [array[from],array[to]]=[array[to],array[from]];return true;
+}
+function transferChild(config,item,from,to,target=null,after=false){
+  if(!config.categories.includes(from)||!config.categories.includes(to)||!from.subcategories.includes(item))return false;
+  if(target!==null&&!to.subcategories.includes(target))return false;
+  if(from===to)return target!==null&&moveBeforeOrAfter(from.subcategories,item,target,after);
+  from.subcategories.splice(from.subcategories.indexOf(item),1);
+  const index=target===null?to.subcategories.length:to.subcategories.indexOf(target)+(after?1:0);
+  to.subcategories.splice(index,0,item);return true;
+}
+function serialize(config){validateCategoryNavigation(config);return JSON.stringify(config,null,2)+"\n";}
+function visibleNavigation(config){
+  return config.categories.filter(g=>g.enabled).map(g=>({name:g.name,landingPage:g.landingPage,subcategories:g.subcategories.filter(c=>c.enabled).map(c=>({name:c.name,landingPage:c.landingPage}))}));
+}
+
+
+const $=id=>document.getElementById(id);
+let model=null,original=null,drag=null,pending=null,importVersion=0;
+const expanded=new Set();
+const elements={source:$("source"),editor:$("editor"),groups:$("groups"),preview:$("preview"),json:$("json"),status:$("status"),validation:$("validation"),counts:$("counts"),save:$("save"),reset:$("reset"),confirm:$("confirm"),confirmText:$("confirmText")};
+function el(tag,cls,text){
+  const node=document.createElement(tag);
+  if(cls)node.className=cls;
+  if(text!==undefined)node.textContent=text;
+  return node;
+}
+function button(text,action,opts={}){
+  const b=el("button",opts.cls||"secondary",text);
+  b.type="button";
+  if(opts.title){b.title=opts.title;b.setAttribute("aria-label",opts.title);}
+  b.disabled=!!opts.disabled;b.addEventListener("click",action);return b;
+}
+function status(text){elements.status.textContent=text;}
+function isDirty(){return !!model&&JSON.stringify(model)!==JSON.stringify(original);}
+function update(){
+  if(!model)return;
+  const count=model.categories.length,children=model.categories.reduce((n,g)=>n+g.subcategories.length,0);
+  const visible=visibleNavigation(model);
+  elements.counts.textContent=count+" main categories · "+children+" subcategories · "+visible.length+" visible main categories"+(isDirty()?" · Unsaved edits":" · Imported values");
+  elements.preview.replaceChildren();
+  for(const g of visible){
+    const group=el("details","preview-group");
+    const head=el("summary","",g.name||"(Unnamed)");
+    head.title=g.landingPage;
+    group.append(head);
+    const list=el("div","preview-children");
+    list.append(el("div","path",g.landingPage||"No landing page"));
+    for(const c of g.subcategories){const entry=el("div","preview-link",c.name||"(Unnamed)");entry.title=c.landingPage;list.append(entry);}
+    group.append(list);elements.preview.append(group);
+  }
+  if(!visible.length)elements.preview.append(el("p","hint","No enabled main categories."));
+  try{
+    const output=serialize(model);
+    elements.validation.textContent="JSON valid. The website build will verify that the landing files exist.";
+    elements.validation.className="validation ok";
+    elements.json.textContent=output;
+    elements.save.disabled=!isDirty()||!!pending;
+  }catch(error){
+    elements.validation.textContent=error.message;
+    elements.validation.className="validation error";
+    elements.json.textContent=JSON.stringify(model,null,2);
+    elements.save.disabled=true;
+  }
+  elements.reset.disabled=!isDirty()||!!pending;
+}
+function clearPending(){
+  pending=null;elements.confirm.hidden=true;update();
+}
+function ask(text,action){
+  pending=action;elements.confirmText.textContent=text;elements.confirm.hidden=false;
+  update();elements.confirm.scrollIntoView({block:"nearest"});
+  $("confirmNo").focus();
+}
+$("confirmYes").addEventListener("click",()=>{
+  const action=pending;clearPending();if(action)action();
+});
+$("confirmNo").addEventListener("click",clearPending);
+function field(label,item,key,onChange){
+  const wrapper=el("label","field");
+  wrapper.append(el("span","field-label",label));
+  const input=el("input");
+  input.type="text";input.value=item[key];input.autocomplete="off";input.spellcheck=false;
+  if(key==="id")input.placeholder="Unique navigation ID";
+  if(key==="landingPage")input.placeholder="categories/…/landing-page.html";
+  input.addEventListener("input",()=>{item[key]=input.value;onChange?.();update();});
+  wrapper.append(input);
+  if(key==="id")wrapper.append(el("small","hint","Preserve existing IDs for active-category highlighting."));
+  return wrapper;
+}
+function fields(item,onChange){
+  const grid=el("div","fields");
+  grid.append(field("Display name",item,"name",onChange),field("Unique ID",item,"id",onChange),field("Landing page (site-relative)",item,"landingPage"));
+  return grid;
+}
+function enableControl(item,onChange){
+  const label=el("label","enabled");
+  const check=el("input");check.type="checkbox";check.checked=item.enabled;
+  check.addEventListener("change",()=>{item.enabled=check.checked;onChange?.();update();});
+  label.append(check,el("span","","Enabled"));return label;
+}
+function handle(item,parent=null){
+  const grip=el("span","grip","⠿");grip.title="Drag to reorder";grip.draggable=true;grip.setAttribute("aria-hidden","true");
+  grip.addEventListener("dragstart",event=>{
+    drag={item,parent};
+    event.dataTransfer.effectAllowed="move";
+    event.dataTransfer.setData("text/plain",item.id);
+  });
+  grip.addEventListener("dragend",()=>{drag=null;document.querySelectorAll(".drop-target").forEach(n=>n.classList.remove("drop-target"));});
+  return grip;
+}
+function target(node,item,parent=null){
+  const compatible=()=>drag&&drag.item!==item&&!!drag.parent===!!parent;
+  node.addEventListener("dragover",event=>{
+    if(!compatible())return;
+    event.preventDefault();event.stopPropagation();event.dataTransfer.dropEffect="move";node.classList.add("drop-target");
+  });
+  node.addEventListener("dragleave",event=>{if(!node.contains(event.relatedTarget))node.classList.remove("drop-target");});
+  node.addEventListener("drop",event=>{
+    if(!compatible())return;
+    event.preventDefault();event.stopPropagation();
+    const rect=node.getBoundingClientRect(),after=event.clientY>rect.top+rect.height/2;
+    if(parent){transferChild(model,drag.item,drag.parent,parent,item,after);expanded.add(parent);}
+    else moveBeforeOrAfter(model.categories,drag.item,item,after);
+    drag=null;render();
+  });
+}
+function ordering(array,item){
+  const controls=el("div","order");
+  controls.append(
+    button("↑",()=>{moveStep(array,item,-1);render();},{title:"Move "+item.name+" up",disabled:array.indexOf(item)===0}),
+    button("↓",()=>{moveStep(array,item,1);render();},{title:"Move "+item.name+" down",disabled:array.indexOf(item)===array.length-1})
+  );
+  return controls;
+}
+function childRow(item,parent){
+  const card=el("section","child");
+  const row=el("div","entry-row"),name=el("strong","entry-name",item.name||"(Unnamed)");
+  row.append(handle(item,parent),name,enableControl(item),ordering(parent.subcategories,item),
+    button("Remove",()=>ask("Remove “"+item.name+"” from navigation? No website file will be deleted.",()=>{parent.subcategories.splice(parent.subcategories.indexOf(item),1);render();}),{cls:"danger"}));
+  target(row,item,parent);
+  card.append(row,fields(item,()=>{name.textContent=item.name||"(Unnamed)";}));
+  if(model.categories.length>1){
+    const move=el("label","move");
+    move.append(el("span","field-label","Move to another category"));
+    const select=el("select");
+    const start=el("option","","Select destination…");start.value="";select.append(start);
+    model.categories.forEach((g,i)=>{if(g!==parent){const opt=el("option","",g.name||g.id);opt.value=String(i);select.append(opt);}});
+    select.addEventListener("change",()=>{
+      if(select.value==="")return;
+      const dest=model.categories[Number(select.value)];
+      if(transferChild(model,item,parent,dest)){expanded.add(dest);render();status("Subcategory moved. Its landing page was not changed.");}
+    });
+    move.append(select);card.append(move);
+  }
+  return card;
+}
+function groupRow(group){
+  const card=el("section","group");
+  const row=el("div","entry-row");
+  const title=button("",()=>{expanded.has(group)?expanded.delete(group):expanded.add(group);render();},{cls:"group-title"});
+  const syncTitle=()=>{title.textContent=(expanded.has(group)?"▾ ":"▸ ")+(group.name||"(Unnamed)")+" · "+group.subcategories.length;title.setAttribute("aria-expanded",String(expanded.has(group)));};
+  syncTitle();
+  row.append(handle(group),title,enableControl(group),ordering(model.categories,group),
+    button("Remove",()=>ask("Remove “"+group.name+"” and its "+group.subcategories.length+" subcategory entries from navigation? No website file will be deleted.",()=>{model.categories.splice(model.categories.indexOf(group),1);expanded.delete(group);render();}),{cls:"danger"}));
+  target(row,group);
+  card.append(row);
+  if(expanded.has(group)){
+    const panel=el("div","group-panel");
+    panel.append(fields(group,syncTitle));
+    const subhead=el("div","section-row");
+    subhead.append(el("h3","","Subcategories"),button("+ Add subcategory",()=>{addChild(model,group);render();}));
+    panel.append(subhead);
+    const list=el("div","children");
+    group.subcategories.forEach(child=>list.append(childRow(child,group)));
+    if(!group.subcategories.length)list.append(el("p","hint","No subcategories. The main category will be a plain link."));
+    const zone=el("div","drop-zone","Drop a subcategory here to move it to the end of this group");
+    zone.addEventListener("dragover",e=>{if(drag?.parent){e.preventDefault();zone.classList.add("drop-target");}});
+    zone.addEventListener("dragleave",()=>zone.classList.remove("drop-target"));
+    zone.addEventListener("drop",e=>{if(!drag?.parent)return;e.preventDefault();if(drag.parent===group){const a=group.subcategories;a.splice(a.indexOf(drag.item),1);a.push(drag.item);}else transferChild(model,drag.item,drag.parent,group);drag=null;render();});
+    panel.append(list,zone);card.append(panel);
+  }
+  return card;
+}
+function render(){
+  if(!model)return;
+  elements.groups.replaceChildren();
+  model.categories.forEach(group=>elements.groups.append(groupRow(group)));
+  if(!model.categories.length)elements.groups.append(el("p","hint","No main categories configured. Add a category to begin."));
+  update();
+}
+function loadImported(value){
+  validateCategoryNavigation(value);
+  original=clone(value);model=clone(value);expanded.clear();pending=null;elements.confirm.hidden=true;
+  if(model.categories.length)expanded.add(model.categories[0]);
+  elements.editor.disabled=false;render();status("Configuration imported. Edit navigation entries below.");
+}
+elements.source.addEventListener("change",async()=>{
+  const file=elements.source.files[0],version=++importVersion;
+  elements.source.value="";
+  if(!file)return;
+  try{
+    if(file.name!==FILE_NAME&&file.name!==SOURCE_PATH)throw new Error("Choose "+SOURCE_PATH+".");
+    const value=JSON.parse(await file.text());
+    if(version!==importVersion)return;
+    validateCategoryNavigation(value);
+    if(isDirty())ask("Replace the imported configuration and discard all current edits?",()=>loadImported(value));
+    else loadImported(value);
+  }catch(error){if(version===importVersion)status("Import rejected: "+error.message);}
+});
+$("addGroup").addEventListener("click",()=>{const group=addGroup(model);expanded.add(group);render();status("Category added. Enter a valid landing-page path.");});
+$("expandAll").addEventListener("click",()=>{model.categories.forEach(g=>expanded.add(g));render();});
+$("collapseAll").addEventListener("click",()=>{expanded.clear();render();});
+elements.reset.addEventListener("click",()=>ask("Discard all changes and restore the imported configuration?",()=>{model=clone(original);expanded.clear();if(model.categories.length)expanded.add(model.categories[0]);render();status("Imported configuration restored.");}));
+$("copyPath").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(SOURCE_PATH);status("Source path copied.");}
+  catch{$("sourcePath").focus();$("sourcePath").select();status("Path selected. Press Ctrl+C or Command+C.");}
+});
+elements.save.addEventListener("click",()=>{
+  if(!model||pending||!isDirty())return;
+  try{
+    const output=serialize(model);
+    const blob=new Blob([output],{type:"application/json;charset=utf-8"});
+    const url=URL.createObjectURL(blob),a=el("a");
+    a.href=url;a.download=FILE_NAME;document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    status("JSON export generated. Save it to "+SOURCE_PATH+" through the CMS, then review and commit through Source Control.");
+  }catch(error){status(error.message);}
+});
+
+</script>
+</body>
+</html>
