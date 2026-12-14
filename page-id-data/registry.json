@@ -2893,62 +2893,122 @@
       "status": "active",
       "previousPaths": []
     },
+    "LUX_EN-NEWS-AI-STANDARD_ARTICLE-AI_ON-01": {
+      "path": "site/categories/tech-news/ai/standard-article/ai-on-the-edge-what-local-inference-changes.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-NEWS-CARS-STANDARD_ARTICLE-HOW_DRIVER-01": {
+      "path": "site/categories/tech-news/cars/standard-article/how-driver-assistance-sensors-collect-information.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-NEWS-COMPUTING-STANDARD_ARTICLE-A_PRACTICAL-01": {
+      "path": "site/categories/tech-news/computing/standard-article/a-practical-guide-to-choosing-a-computer-processor.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-NEWS-GAMING-STANDARD_ARTICLE-WHAT_TO-01": {
+      "path": "site/categories/tech-news/gaming/standard-article/what-to-check-before-upgrading-a-gaming-pc.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-NEWS-INTERNET-STANDARD_ARTICLE-WI_FI-01": {
+      "path": "site/categories/tech-news/internet/standard-article/wi-fi-range-speed-and-signal-strength.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-NEWS-PHONES-STANDARD_ARTICLE-PHONE_HARDWARE-01": {
+      "path": "site/categories/tech-news/phones/standard-article/phone-hardware-explained-chips-cameras-and-radios.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-NEWS-SCIENCE-STANDARD_ARTICLE-THE_SENSORS-01": {
+      "path": "site/categories/tech-news/science/standard-article/the-sensors-behind-everyday-technology.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-NEWS-SECURITY-STANDARD_ARTICLE-PASSKEYS_PASSWORDS-01": {
+      "path": "site/categories/tech-news/security/standard-article/passkeys-passwords-and-multi-factor-authentication.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-NEWS-SMART_HOME-STANDARD_ARTICLE-MAKING_SMART-01": {
+      "path": "site/categories/tech-news/smart-home/standard-article/making-smart-home-devices-work-together.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
     "LUX_EN-NEWS-TECH_NEWS-AI-AI_ON-01": {
       "path": "site/categories/tech-news/ai/articles/ai-on-the-edge-what-local-inference-changes.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-NEWS-TECH_NEWS-CARS-HOW_DRIVER-01": {
       "path": "site/categories/tech-news/cars/articles/how-driver-assistance-sensors-collect-information.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-NEWS-TECH_NEWS-COMPUTING-A_PRACTICAL-01": {
       "path": "site/categories/tech-news/computing/articles/a-practical-guide-to-choosing-a-computer-processor.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-NEWS-TECH_NEWS-GAMING-WHAT_TO-01": {
       "path": "site/categories/tech-news/gaming/articles/what-to-check-before-upgrading-a-gaming-pc.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-NEWS-TECH_NEWS-INTERNET-WI_FI-01": {
       "path": "site/categories/tech-news/internet/articles/wi-fi-range-speed-and-signal-strength.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-NEWS-TECH_NEWS-PHONES-PHONE_HARDWARE-01": {
       "path": "site/categories/tech-news/phones/articles/phone-hardware-explained-chips-cameras-and-radios.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-NEWS-TECH_NEWS-SCIENCE-THE_SENSORS-01": {
       "path": "site/categories/tech-news/science/articles/the-sensors-behind-everyday-technology.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-NEWS-TECH_NEWS-SECURITY-PASSKEYS_PASSWORDS-01": {
       "path": "site/categories/tech-news/security/articles/passkeys-passwords-and-multi-factor-authentication.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-NEWS-TECH_NEWS-SMART_HOME-MAKING_SMART-01": {
       "path": "site/categories/tech-news/smart-home/articles/making-smart-home-devices-work-together.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-NEWS-TECH_NEWS-TV_AUDIO-DISPLAY_REFRESH-01": {
       "path": "site/categories/tech-news/tv-audio/articles/display-refresh-rates-and-hdr-explained.html",
+      "language": "en",
+      "status": "retired",
+      "previousPaths": []
+    },
+    "LUX_EN-NEWS-TV_AUDIO-STANDARD_ARTICLE-DISPLAY_REFRESH-01": {
+      "path": "site/categories/tech-news/tv-audio/standard-article/display-refresh-rates-and-hdr-explained.html",
       "language": "en",
       "status": "active",
       "previousPaths": []
