@@ -51,3 +51,25 @@ CMS boilerplate mapping and definitions, separate CMS repository, tag engine/ind
 
 ## Not completed
 - No site files moved or changed; no ID reassignment, tests or deployment run. Resume only after the owner selects the intended Page ID grouping. Main remains at the original commit.
+
+
+## Resume checkpoint — implementation paused on connector error
+
+### Completed on development branch
+- Owner approved Option A: use the last two physical parent folders, retain six-field IDs.
+- All 44 original articles directories renamed to standard-article; 44 sibling custom-article folders created with .gitkeep. All 60 article files were confirmed identical by Git blob SHA immediately after relocation (commit ac65b0a9cff2e0668a546459e683612e5c7c73d7).
+- Existing build assembly, Page ID allocation rule/tests, article index, sitemap, hero runtime/controller/settings, Pioneers runtime/build/tests/settings updated (commit 6bffa40cfeb62c22bc910665f54464064a6cd3d7). Existing marker is only accepted within standard-article; legacy marker-free source articles remain unmodified in layout.
+- All 60 affected HTML Page ID values reassigned, with article URL references updated where matched. The 60 former registry records are retained as retired; 60 new records are active. Registry audit found no sequence collisions or missing article paths; all 429 unrelated original records were unchanged. Last Page ID migration commit 70328bbe117e4af0af3320614075cdd8640acb3e. No runtime migration bypass added.
+- First 13 of 51 category landing pages audited; 12 updated with 33 direct native article link replacements (commit 882863061bc3ad450b9e427c20f6cb8f2e5e1a2a). No category copy or layout change.
+
+### Blocking error
+The connector returned UNKNOWN / Action failed during the next batch (category landing pages 14–26, sorted lexically by source path). Re-reading the development branch confirmed that HEAD is still 882863061bc3ad450b9e427c20f6cb8f2e5e1a2a; no second landing-page batch was committed. Earlier an oversized tool batch hit the per-invocation call limit; smaller normal batches succeeded. The present unexplained action failure is the stopping point under the owner's instruction.
+
+### Pending
+- Resume landing-page audit and updates at sorted category landing index 13 (zero-based); 38 remain to inspect.
+- Audit remaining source references and actual URL target resolution; verify hero's existing HTML content requirements, including pre-existing placeholder limitations, without populating articles; verify Pioneers and Article 0.
+- Execute actual Page ID allocator --check, unit tests, build, Pagefind and browser regressions. Existing Pages workflow does not auto-run on this development branch; it has workflow_dispatch support. No test execution or deployment is claimed.
+- Keep boilerplate mappings and tag systems untouched, including known deferred outdated boilerplate paths. No legacy redirects or temporary compatibility mechanisms introduced.
+- Do not publish or merge to main until full verification and resolution of any roadblock.
+
+Main remains at the original snapshot commit 6d5d174f1248d0e5c6c6462bfc602e347727d5b3; work is isolated in development/article-structure-20261214. Resume only with owner authorization.
