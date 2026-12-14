@@ -13,6 +13,12 @@
       "status": "active",
       "previousPaths": []
     },
+    "LUX_EN-ARTICLE-BENCH_TOOLS-STANDARD_ARTICLE-BENCH_TOOLS-01": {
+      "path": "site/categories/hardware/bench-tools/standard-article/bench-tools-sample-choosing-a-multimeter-and-soldering-station.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
     "LUX_EN-ARTICLE-BUYING_ADVICE-CAMERAS-BUYING_A-01": {
       "path": "site/categories/buying-advice/cameras/articles/buying-a-camera-matching-sensor-lens-and-workflow.html",
       "language": "en",
@@ -51,6 +57,12 @@
     },
     "LUX_EN-ARTICLE-CAMERAS-STANDARD_ARTICLE-BUYING_A-01": {
       "path": "site/categories/buying-advice/cameras/standard-article/buying-a-camera-matching-sensor-lens-and-workflow.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-DRONES-STANDARD_ARTICLE-DRONE_HARDWARE-01": {
+      "path": "site/categories/hardware/drones/standard-article/drone-hardware-sample-flight-controllers-and-power-distribution.html",
       "language": "en",
       "status": "active",
       "previousPaths": []
@@ -202,61 +214,61 @@
     "LUX_EN-ARTICLE-ENGINEERING-LABS-USING_A-05": {
       "path": "site/categories/engineering/labs/articles/using-a-bench-power-supply-safely.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-ENGINEERING-MECHANICAL-A_MAINTENANCE-01": {
       "path": "site/categories/engineering/mechanical/articles/a-maintenance-checklist-for-small-mechanisms.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-ENGINEERING-MECHANICAL-BEARINGS_SHAFTS-02": {
       "path": "site/categories/engineering/mechanical/articles/bearings-shafts-and-alignment-a-workshop-checklist.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-ENGINEERING-MECHANICAL-CHOOSING_FASTENERS-03": {
       "path": "site/categories/engineering/mechanical/articles/choosing-fasteners-for-a-mechanical-assembly.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-ENGINEERING-MECHANICAL-TORQUE_PRELOAD-04": {
       "path": "site/categories/engineering/mechanical/articles/torque-preload-and-thread-engagement-explained.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-ENGINEERING-MECHANICAL-WHY_VIBRATION-05": {
       "path": "site/categories/engineering/mechanical/articles/why-vibration-appears-in-rotating-machinery.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-HARDWARE-BENCH_TOOLS-BENCH_TOOLS-01": {
       "path": "site/categories/hardware/bench-tools/articles/bench-tools-sample-choosing-a-multimeter-and-soldering-station.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-HARDWARE-DRONES-DRONE_HARDWARE-01": {
       "path": "site/categories/hardware/drones/articles/drone-hardware-sample-flight-controllers-and-power-distribution.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-HARDWARE-NETWORKING-NETWORK_HARDWARE-01": {
       "path": "site/categories/hardware/networking/articles/network-hardware-sample-router-switch-and-access-point.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-HARDWARE-PC_COMPONENTS-PC_COMPONENT-01": {
       "path": "site/categories/hardware/pc-components/articles/pc-component-sample-checking-compatibility-before-a-build.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-HARDWARE-PERIPHERALS-PERIPHERAL_SAMPLE-01": {
@@ -337,14 +349,62 @@
       "status": "active",
       "previousPaths": []
     },
+    "LUX_EN-ARTICLE-LABS-STANDARD_ARTICLE-USING_A-05": {
+      "path": "site/categories/engineering/labs/standard-article/using-a-bench-power-supply-safely.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
     "LUX_EN-ARTICLE-LAPTOPS-STANDARD_ARTICLE-BUYING_A-01": {
       "path": "site/categories/buying-advice/laptops/standard-article/buying-a-laptop-a-practical-checklist-before-checkout.html",
       "language": "en",
       "status": "active",
       "previousPaths": []
     },
+    "LUX_EN-ARTICLE-MECHANICAL-STANDARD_ARTICLE-A_MAINTENANCE-01": {
+      "path": "site/categories/engineering/mechanical/standard-article/a-maintenance-checklist-for-small-mechanisms.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-MECHANICAL-STANDARD_ARTICLE-BEARINGS_SHAFTS-02": {
+      "path": "site/categories/engineering/mechanical/standard-article/bearings-shafts-and-alignment-a-workshop-checklist.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-MECHANICAL-STANDARD_ARTICLE-CHOOSING_FASTENERS-03": {
+      "path": "site/categories/engineering/mechanical/standard-article/choosing-fasteners-for-a-mechanical-assembly.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-MECHANICAL-STANDARD_ARTICLE-TORQUE_PRELOAD-04": {
+      "path": "site/categories/engineering/mechanical/standard-article/torque-preload-and-thread-engagement-explained.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-MECHANICAL-STANDARD_ARTICLE-WHY_VIBRATION-05": {
+      "path": "site/categories/engineering/mechanical/standard-article/why-vibration-appears-in-rotating-machinery.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-NETWORKING-STANDARD_ARTICLE-NETWORK_HARDWARE-01": {
+      "path": "site/categories/hardware/networking/standard-article/network-hardware-sample-router-switch-and-access-point.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
     "LUX_EN-ARTICLE-PC_COMPONENTS-STANDARD_ARTICLE-CHOOSING_PC-01": {
       "path": "site/categories/buying-advice/pc-components/standard-article/choosing-pc-components-without-wasting-the-budget.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-PC_COMPONENTS-STANDARD_ARTICLE-PC_COMPONENT-02": {
+      "path": "site/categories/hardware/pc-components/standard-article/pc-component-sample-checking-compatibility-before-a-build.html",
       "language": "en",
       "status": "active",
       "previousPaths": []
