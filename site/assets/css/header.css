@@ -29,3 +29,18 @@
 .header-search-launcher:focus-visible{outline:2px solid var(--brand-crimson);outline-offset:3px}
 .header-icon-button .header-search-launcher__search-icon{display:block;width:19px;height:19px;flex:0 0 auto}
 
+
+/* Categories scroll independently of the logo and header action buttons.
+   Controls are hidden by default and consume no space when everything fits. */
+.nav-scroll-button,.nav-scroll-button[hidden]{display:none}
+@media(width > 1000px){
+  .site-header__nav{display:flex;align-items:center;gap:0}
+  .site-header__nav-scrollport{flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+  .site-header__nav-scrollport::-webkit-scrollbar{display:none}
+  .site-header__nav-list{width:max-content;min-width:100%}
+  .nav-scroll-button:not([hidden]){display:inline-flex;align-items:center;justify-content:center;flex:0 0 18px;width:18px;height:26px;padding:0;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--color-text-secondary);cursor:pointer}
+  .nav-scroll-button svg{width:12px;height:12px}
+  .nav-scroll-button:not(:disabled):hover{background:var(--color-surface);color:var(--brand-crimson)}
+  .nav-scroll-button:focus-visible{outline:2px solid var(--brand-crimson);outline-offset:-2px}
+  .nav-scroll-button:disabled{opacity:.3;cursor:default}
+}
