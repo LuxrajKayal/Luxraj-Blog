@@ -79,6 +79,42 @@
       "status": "active",
       "previousPaths": []
     },
+    "LUX_EN-ARTICLE-DRONE_TECHNOLOGY-STANDARD_ARTICLE-HOW_A-05": {
+      "path": "site/categories/engineering/drone-technology/standard-article/how-a-drone-flight-controller-connects-aircraft-systems.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-ELECTRICAL-STANDARD_ARTICLE-A_SAFE-01": {
+      "path": "site/categories/engineering/electrical/standard-article/a-safe-checklist-for-low-voltage-bench-testing.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-ELECTRICAL-STANDARD_ARTICLE-CHOOSING_A-02": {
+      "path": "site/categories/engineering/electrical/standard-article/choosing-a-multimeter-for-electrical-measurements.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-ELECTRICAL-STANDARD_ARTICLE-READING_A-03": {
+      "path": "site/categories/engineering/electrical/standard-article/reading-a-basic-circuit-diagram-before-wiring.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-ELECTRICAL-STANDARD_ARTICLE-VOLTAGE_CURRENT-04": {
+      "path": "site/categories/engineering/electrical/standard-article/voltage-current-and-resistance-in-practical-troubleshooting.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-ELECTRICAL-STANDARD_ARTICLE-WHAT_MCBS-05": {
+      "path": "site/categories/engineering/electrical/standard-article/what-mcbs-and-rcds-protect-against.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
     "LUX_EN-ARTICLE-ENGINEERING-DRONE_TECHNOLOGY-A_PRE-01": {
       "path": "site/categories/engineering/drone-technology/articles/a-pre-flight-inspection-checklist-for-small-drones.html",
       "language": "en",
@@ -106,61 +142,61 @@
     "LUX_EN-ARTICLE-ENGINEERING-DRONE_TECHNOLOGY-HOW_A-05": {
       "path": "site/categories/engineering/drone-technology/articles/how-a-drone-flight-controller-connects-aircraft-systems.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-ENGINEERING-ELECTRICAL-A_SAFEGUIDE-01": {
       "path": "site/categories/engineering/electrical/articles/a-safe-checklist-for-low-voltage-bench-testing.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-ENGINEERING-ELECTRICAL-CHOOSING_A-02": {
       "path": "site/categories/engineering/electrical/articles/choosing-a-multimeter-for-electrical-measurements.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-ENGINEERING-ELECTRICAL-READING_A-03": {
       "path": "site/categories/engineering/electrical/articles/reading-a-basic-circuit-diagram-before-wiring.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-ENGINEERING-ELECTRICAL-VOLTAGE_CURRENT-04": {
       "path": "site/categories/engineering/electrical/articles/voltage-current-and-resistance-in-practical-troubleshooting.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-ENGINEERING-ELECTRICAL-WHAT_MCBS-05": {
       "path": "site/categories/engineering/electrical/articles/what-mcbs-and-rcds-protect-against.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-ENGINEERING-LABS-A_FIRST-01": {
       "path": "site/categories/engineering/labs/articles/a-first-approach-to-oscilloscope-measurements.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-ENGINEERING-LABS-HOW_TO-02": {
       "path": "site/categories/engineering/labs/articles/how-to-document-a-test-so-it-can-be-repeated.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-ENGINEERING-LABS-ORGANIZING_PROTOTYPES-03": {
       "path": "site/categories/engineering/labs/articles/organizing-prototypes-measurements-and-revisions.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-ENGINEERING-LABS-SETTING_UP-04": {
       "path": "site/categories/engineering/labs/articles/setting-up-a-repeatable-electronics-bench.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-ENGINEERING-LABS-USING_A-05": {
@@ -273,6 +309,30 @@
     },
     "LUX_EN-ARTICLE-HOW_TO-WINDOWS-HOW_TO-01": {
       "path": "site/categories/how-to/windows/articles/how-to-diagnose-a-slow-windows-pc.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-LABS-STANDARD_ARTICLE-A_FIRST-01": {
+      "path": "site/categories/engineering/labs/standard-article/a-first-approach-to-oscilloscope-measurements.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-LABS-STANDARD_ARTICLE-HOW_TO-02": {
+      "path": "site/categories/engineering/labs/standard-article/how-to-document-a-test-so-it-can-be-repeated.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-LABS-STANDARD_ARTICLE-ORGANIZING_PROTOTYPES-03": {
+      "path": "site/categories/engineering/labs/standard-article/organizing-prototypes-measurements-and-revisions.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-LABS-STANDARD_ARTICLE-SETTING_UP-04": {
+      "path": "site/categories/engineering/labs/standard-article/setting-up-a-repeatable-electronics-bench.html",
       "language": "en",
       "status": "active",
       "previousPaths": []
