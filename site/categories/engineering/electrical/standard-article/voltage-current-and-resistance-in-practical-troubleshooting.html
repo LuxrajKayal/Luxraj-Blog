@@ -406,10 +406,10 @@
     <link rel="stylesheet" href="../../../../assets/css/tokens.css">
 
     <!-- Each article may provide its own independent stylesheet. -->
-    <link
-        rel="stylesheet"
-        href="{{ARTICLE_CSS_PATH}}"
-    >
+    <link rel="stylesheet" href="../../../../assets/css/base.css">
+    <link rel="stylesheet" href="../../../../assets/css/breadcrumbs.css">
+    <link rel="stylesheet" href="../../../../assets/css/article-layout.css">
+    <link rel="stylesheet" href="../../../../assets/css/author-bar.css">
 
     <!-- Existing styles for the three shared components. -->
     <link rel="stylesheet" href="../../../../assets/css/topbar.css">
@@ -426,236 +426,12 @@
         footer.css is inserted automatically by build-site.mjs
         when the shared footer marker is assembled.
     -->
-    <style>
-        body {
-            margin: 0;
-        }
-
-        .topbar,
-        .topbar *,
-        .topbar *::before,
-        .topbar *::after,
-        .site-header,
-        .site-header *,
-        .site-header *::before,
-        .site-header *::after,
-        .search-dialog,
-        .search-dialog *,
-        .search-dialog *::before,
-        .search-dialog *::after,
-        .site-footer,
-        .site-footer *,
-        .site-footer *::before,
-        .site-footer *::after {
-            box-sizing: border-box;
-        }
-
-        .topbar,
-        .site-header,
-        .search-dialog,
-        .site-footer {
-            font-family: var(--font-ui);
-        }
-
-        .site-header button,
-        .search-dialog button,
-        .search-dialog input,
-        .search-dialog select,
-        .site-footer button {
-            font: inherit;
-        }
-
-        .site-header button,
-        .search-dialog button,
-        .site-footer button {
-            cursor: pointer;
-        }
-
-        .search-dialog__header .eyebrow {
-            margin: 0 0 .25rem;
-            color: var(--brand-crimson);
-            font-size: .72rem;
-            font-weight: var(--font-weight-bold);
-            letter-spacing: .12em;
-            line-height: 1.35;
-            text-transform: uppercase;
-        }
-
-        .site-header a:focus-visible,
-        .site-header button:focus-visible,
-        .search-dialog a:focus-visible,
-        .search-dialog button:focus-visible,
-        .search-dialog input:focus-visible,
-        .search-dialog select:focus-visible {
-            outline: var(--focus-ring-width) solid var(--color-focus);
-            outline-offset: var(--focus-ring-offset);
-        }
-
-        /* Main-header tablet sizing. */
-        @media (max-width: 1120px) {
-            .site-header__inner {
-                gap: .6rem;
-            }
-
-            .site-brand__symbol {
-                width: 33px;
-                height: 33px;
-            }
-
-            .site-brand__wordmark {
-                font-size: 1.5rem;
-            }
-
-            .site-header__nav-list {
-                gap: .1rem;
-            }
-
-            .nav-link {
-                font-size: .8rem;
-            }
-
-            .nav-dropdown-toggle {
-                width: 21px;
-            }
-
-            .header-icon-button {
-                width: 36px;
-                height: 38px;
-            }
-        }
-
-        /* Main-header mobile navigation. */
-        @media (max-width: 1000px) {
-            .site-header__inner {
-                min-height: 66px;
-                flex-wrap: wrap;
-                padding-block: .7rem;
-            }
-
-            .mobile-nav-toggle {
-                display: inline-flex;
-                order: 3;
-            }
-
-            .site-header__actions {
-                margin-inline-start: auto;
-            }
-
-            .site-header__nav {
-                display: none;
-                flex: 0 0 100%;
-                order: 4;
-                width: 100%;
-                margin: 0;
-            }
-
-            .site-header__nav.is-open {
-                display: block;
-            }
-
-            .site-header__nav-list {
-                display: flex;
-                align-items: stretch;
-                flex-direction: column;
-                gap: 0;
-                padding-top: .65rem;
-                border-top: 1px solid var(--color-border);
-            }
-
-            .site-header .nav-item {
-                display: grid;
-                grid-template-columns: minmax(0, 1fr) 38px;
-                align-items: center;
-                min-height: auto;
-                border-bottom: 1px solid var(--color-border);
-            }
-
-            .nav-link {
-                min-height: 44px;
-                padding: .7rem .3rem;
-                font-size: var(--font-size-base);
-            }
-
-            .site-header .nav-item.is-active > .nav-link::after {
-                content: none;
-            }
-
-            .nav-dropdown-toggle {
-                width: 38px;
-                height: 38px;
-            }
-
-            .site-header .nav-dropdown:not([hidden]) {
-                position: static;
-                grid-column: 1 / -1;
-                width: 100%;
-                max-width: none;
-                max-height: none;
-                overflow: visible;
-                border: 0;
-                border-top: 1px solid var(--color-border);
-                border-radius: 0;
-                box-shadow: none;
-                padding: .35rem .35rem .7rem .65rem;
-            }
-
-            .site-header .nav-dropdown a {
-                padding: .6rem .7rem;
-            }
-        }
-
-        /* Compact header and search dialog on small phones. */
-        @media (max-width: 560px) {
-            .site-header__inner {
-                gap: .4rem;
-            }
-
-            .site-brand {
-                gap: .32rem;
-            }
-
-            .site-brand__symbol {
-                width: 29px;
-                height: 29px;
-            }
-
-            .site-brand__wordmark {
-                font-size: 1.34rem;
-            }
-
-            .header-icon-button,
-            .mobile-nav-toggle {
-                width: 35px;
-                height: 36px;
-            }
-
-            .site-header__actions {
-                gap: .1rem;
-            }
-
-            .search-controls {
-                grid-template-columns: 1fr;
-            }
-
-            .search-dialog {
-                padding: 1rem;
-            }
-
-            .search-results {
-                max-height: 31dvh;
-            }
-
-            .search-results-heading > span {
-                display: none;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .nav-dropdown-toggle svg {
-                transition: none;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="../../../../assets/css/article-shell.css">
+    <link rel="stylesheet" href="../../../../assets/css/article-content.css">
+    <!-- Optional article-specific stylesheet: <link
+        rel="stylesheet"
+        href="{{ARTICLE_CSS_PATH}}"
+    > -->
 
 </head>
 
@@ -677,19 +453,8 @@
     <!-- 8. MAIN ARTICLE AREA                               -->
     <!-- ================================================= -->
 
-    <main id="main-content">
-
-
-        <!--
-            OPTIONAL BREADCRUMB NAVIGATION
-
-            Show the actual category hierarchy.
-
-            Keep visible navigation and any future
-            BreadcrumbList structured data consistent.
-        -->
-
-        <nav aria-label="Breadcrumb">
+    <!-- ARTICLE:HEADER:START -->
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
 
             <a href="{{SITE_URL}}">Home</a>
 
@@ -701,40 +466,14 @@
 
             <span aria-hidden="true"> / </span>
 
+            <span>{{ARTICLE_SUBCATEGORY}}</span>
+            <span aria-hidden="true"> / </span>
             <span aria-current="page">
                 {{ARTICLE_TITLE}}
             </span>
 
         </nav>
-
-
-
-        <!-- ================================================= -->
-        <!-- 9. ARTICLE CONTENT                                -->
-        <!-- ================================================= -->
-
-        <!--
-            ARTICLE
-
-            This is the semantic article container.
-
-            Its internal layout is completely independent.
-
-            You can create different structures for:
-            - Engineering articles
-            - Product reviews
-            - Technical tutorials
-            - News articles
-            - Buying guides
-            - General editorial articles
-        -->
-
-        <article>
-
-
-            <!-- ARTICLE INTRODUCTION -->
-
-            <header class="article-header">
+    <header class="article-entry-header" data-ad-exclude>
 
 
                 <!-- Main editorial category -->
@@ -764,51 +503,17 @@
                     only when it is applicable.
                 -->
 
-                <div class="article-byline">
-
-                    <span>
-                        By
-                        <a href="{{AUTHOR_PROFILE_URL}}">
-                            {{AUTHOR_NAME}}
-                        </a>
-                    </span>
-
-
-                    <time datetime="{{PUBLISHED_ISO_8601}}">
-                        {{PUBLISHED_DISPLAY_DATE}}
-                    </time>
-
-
-                    <span>
-                        Updated:
-                        <time datetime="{{MODIFIED_ISO_8601}}">
-                            {{MODIFIED_DISPLAY_DATE}}
-                        </time>
-                    </span>
-
-                </div>
+                <div class="author-bar" data-author-bar data-author-id="{{AUTHOR_ID}}" data-published-date="{{PUBLISHED_ISO_8601}}" data-modified-date="{{MODIFIED_ISO_8601}}"></div>
 
 
             </header>
+    <!-- ARTICLE:HEADER:END -->
 
+    <!-- ARTICLE:CONTENT:START -->
+    <div class="article-content-frame">
+        <figure class="article-featured-media" data-ad-exclude>
 
-
-            <!-- ================================================= -->
-            <!-- FEATURED IMAGE                                    -->
-            <!-- ================================================= -->
-
-            <!--
-                Use the actual article image.
-
-                ALT text describes the image accurately.
-                Do not stuff keywords into alt text.
-
-                Set width and height to the actual image
-                dimensions to help prevent layout shifts.
-            -->
-
-            <figure class="article-featured-image">
-
+                <div class="article-featured-media__frame">
                 <img
                     src="{{FEATURED_IMAGE_URL}}"
                     alt="{{FEATURED_IMAGE_ALT}}"
@@ -819,31 +524,13 @@
 
                 <!-- Optional image caption -->
 
-                <figcaption>
+                </div>
+                <figcaption class="article-image-caption">
                     {{FEATURED_IMAGE_CAPTION}}
                 </figcaption>
 
             </figure>
-
-
-
-            <!-- ================================================= -->
-            <!-- ARTICLE BODY                                      -->
-            <!-- ================================================= -->
-
-            <!--
-                ARTICLE BODY
-
-                The following is only an example.
-
-                You may create your own sections, diagrams,
-                images, tables, code blocks, lists and other
-                elements according to the article subject.
-
-                No compulsory article layout is imposed.
-            -->
-
-            <div class="article-body">
+        <div class="article-body" data-ad-zone="content">
 
 
                 <section>
@@ -869,21 +556,7 @@
 
 
             </div>
-
-
-
-            <!-- ================================================= -->
-            <!-- OPTIONAL REFERENCES                               -->
-            <!-- ================================================= -->
-
-            <!--
-                Include references when relevant to the article.
-
-                Do not add empty or placeholder references
-                to published pages.
-            -->
-
-            <footer class="article-footer">
+        <footer class="article-footer" data-ad-exclude>
 
 
                 <section aria-labelledby="references-heading">
@@ -906,12 +579,10 @@
 
 
             </footer>
+    </div>
+    <!-- ARTICLE:CONTENT:END -->
 
-
-        </article>
-
-
-    </main>
+    <!-- SHARED:ARTICLE-LAYOUT -->
 
 
 
@@ -936,6 +607,7 @@
 
 
     <script type="module" src="../../../../assets/js/main.js"></script>
+    <script type="module" src="../../../../assets/js/article-share.js"></script>
 
 </body>
 
