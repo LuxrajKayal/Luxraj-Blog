@@ -13,6 +13,12 @@
       "status": "active",
       "previousPaths": []
     },
+    "LUX_EN-ARTICLE-AI_TOOLS-STANDARD_ARTICLE-AI_SOFTWARE-01": {
+      "path": "site/categories/software/ai-tools/standard-article/ai-software-sample-useful-features-and-limitations.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
     "LUX_EN-ARTICLE-ANDROID-STANDARD_ARTICLE-HOW_TO-01": {
       "path": "site/categories/how-to/android/standard-article/how-to-improve-android-battery-life-without-guesswork.html",
       "language": "en",
@@ -79,6 +85,12 @@
       "status": "active",
       "previousPaths": []
     },
+    "LUX_EN-ARTICLE-DEVELOPER_TOOLS-STANDARD_ARTICLE-DEVELOPER_TOOLS-01": {
+      "path": "site/categories/software/developer-tools/standard-article/developer-tools-sample-editor-terminal-and-version-control.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
     "LUX_EN-ARTICLE-DIY_REPAIR-STANDARD_ARTICLE-HOW_TO-01": {
       "path": "site/categories/how-to/diy-repair/standard-article/how-to-plan-a-safe-electronics-repair.html",
       "language": "en",
@@ -87,6 +99,12 @@
     },
     "LUX_EN-ARTICLE-DRONES-STANDARD_ARTICLE-DRONE_HARDWARE-01": {
       "path": "site/categories/hardware/drones/standard-article/drone-hardware-sample-flight-controllers-and-power-distribution.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-DRONES-STANDARD_ARTICLE-DRONE_REVIEW-02": {
+      "path": "site/categories/reviews/drones/standard-article/drone-review-sample-flight-payload-and-serviceability.html",
       "language": "en",
       "status": "active",
       "previousPaths": []
@@ -385,6 +403,12 @@
       "status": "active",
       "previousPaths": []
     },
+    "LUX_EN-ARTICLE-LAPTOPS_PCS-STANDARD_ARTICLE-LAPTOP_REVIEW-01": {
+      "path": "site/categories/reviews/laptops-pcs/standard-article/laptop-review-sample-performance-under-sustained-load.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
     "LUX_EN-ARTICLE-LINUX-STANDARD_ARTICLE-HOW_TO-01": {
       "path": "site/categories/how-to/linux/standard-article/how-to-choose-a-linux-desktop-for-an-older-computer.html",
       "language": "en",
@@ -433,6 +457,18 @@
       "status": "active",
       "previousPaths": []
     },
+    "LUX_EN-ARTICLE-OPEN_SOURCE-STANDARD_ARTICLE-OPEN_SOURCE-01": {
+      "path": "site/categories/software/open-source/standard-article/open-source-utilities-sample-assessing-a-small-project.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-OPERATING_SYSTEMS-STANDARD_ARTICLE-OPERATING_SYSTEM-01": {
+      "path": "site/categories/software/operating-systems/standard-article/operating-system-sample-choosing-the-right-environment.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
     "LUX_EN-ARTICLE-PC_COMPONENTS-STANDARD_ARTICLE-CHOOSING_PC-01": {
       "path": "site/categories/buying-advice/pc-components/standard-article/choosing-pc-components-without-wasting-the-budget.html",
       "language": "en",
@@ -457,8 +493,26 @@
       "status": "active",
       "previousPaths": []
     },
+    "LUX_EN-ARTICLE-PHONES-STANDARD_ARTICLE-PHONE_REVIEW-02": {
+      "path": "site/categories/reviews/phones/standard-article/phone-review-sample-beyond-the-specification-sheet.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
     "LUX_EN-ARTICLE-PIONEERS-TRIBUTE-00": {
       "path": "site/pages/pioneer-tribute.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-PRIVACY_SECURITY-STANDARD_ARTICLE-PRIVACY_SOFTWARE-01": {
+      "path": "site/categories/software/privacy-security/standard-article/privacy-software-sample-what-a-permission-means.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
+    "LUX_EN-ARTICLE-PRODUCTIVITY-STANDARD_ARTICLE-PRODUCTIVITY_SOFTWARE-01": {
+      "path": "site/categories/software/productivity/standard-article/productivity-software-sample-a-maintainable-workflow.html",
       "language": "en",
       "status": "active",
       "previousPaths": []
@@ -478,25 +532,25 @@
     "LUX_EN-ARTICLE-REVIEWS-DRONES-DRONE_REVIEW-01": {
       "path": "site/categories/reviews/drones/articles/drone-review-sample-flight-payload-and-serviceability.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-REVIEWS-LAPTOPS_PCS-LAPTOP_REVIEW-01": {
       "path": "site/categories/reviews/laptops-pcs/articles/laptop-review-sample-performance-under-sustained-load.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-REVIEWS-PHONES-PHONE_REVIEW-01": {
       "path": "site/categories/reviews/phones/articles/phone-review-sample-beyond-the-specification-sheet.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-REVIEWS-SMART_HOME-SMART_HOME-01": {
       "path": "site/categories/reviews/smart-home/articles/smart-home-review-sample-reliability-and-privacy.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-SMART_HOME-STANDARD_ARTICLE-BUYING_SMART-01": {
@@ -505,40 +559,46 @@
       "status": "active",
       "previousPaths": []
     },
+    "LUX_EN-ARTICLE-SMART_HOME-STANDARD_ARTICLE-SMART_HOME-02": {
+      "path": "site/categories/reviews/smart-home/standard-article/smart-home-review-sample-reliability-and-privacy.html",
+      "language": "en",
+      "status": "active",
+      "previousPaths": []
+    },
     "LUX_EN-ARTICLE-SOFTWARE-AI_TOOLS-AI_SOFTWARE-01": {
       "path": "site/categories/software/ai-tools/articles/ai-software-sample-useful-features-and-limitations.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-SOFTWARE-DEVELOPER_TOOLS-DEVELOPER_TOOLS-01": {
       "path": "site/categories/software/developer-tools/articles/developer-tools-sample-editor-terminal-and-version-control.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-SOFTWARE-OPEN_SOURCE-OPEN_SOURCE-01": {
       "path": "site/categories/software/open-source/articles/open-source-utilities-sample-assessing-a-small-project.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-SOFTWARE-OPERATING_SYSTEMS-OPERATING_SYSTEM-01": {
       "path": "site/categories/software/operating-systems/articles/operating-system-sample-choosing-the-right-environment.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-SOFTWARE-PRIVACY_SECURITY-PRIVACY_SOFTWARE-01": {
       "path": "site/categories/software/privacy-security/articles/privacy-software-sample-what-a-permission-means.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-SOFTWARE-PRODUCTIVITY-PRODUCTIVITY_SOFTWARE-01": {
       "path": "site/categories/software/productivity/articles/productivity-software-sample-a-maintainable-workflow.html",
       "language": "en",
-      "status": "active",
+      "status": "retired",
       "previousPaths": []
     },
     "LUX_EN-ARTICLE-STORAGE-STANDARD_ARTICLE-STORAGE_SAMPLE-01": {
