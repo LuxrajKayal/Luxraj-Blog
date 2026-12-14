@@ -3,7 +3,7 @@ import { createCarousel, loadArticlePaths } from "./carousel.js";
 
 const ARTICLE_ZERO = "pages/pioneer-tribute.html";
 const validArticle = path => typeof path === "string" &&
-  (path === ARTICLE_ZERO || /^categories\/(?:[a-zA-Z0-9_-]+\/)+articles\/[a-zA-Z0-9_-]+\.html$/.test(path));
+  (path === ARTICLE_ZERO || /^categories\/(?:[a-zA-Z0-9_-]+\/)+(?:standard-article|custom-article)\/[a-zA-Z0-9_-]+\.html$/.test(path));
 
 export function pioneerDateKey(date = new Date()) {
   return String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");

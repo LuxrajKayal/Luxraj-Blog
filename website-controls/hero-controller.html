@@ -48,7 +48,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}fieldset:disabled{opacity:.6}
 </main>
 <script>
 function validPath(path) {
-  return typeof path === "string" && /^categories\/(?:[a-zA-Z0-9_-]+\/)+articles\/[a-zA-Z0-9_-]+\.html$/.test(path);
+  return typeof path === "string" && /^categories\/(?:[a-zA-Z0-9_-]+\/)+(?:standard-article|custom-article)\/[a-zA-Z0-9_-]+\.html$/.test(path);
 }
 function validateSettings(value) {
   if (!value || typeof value !== "object" || Array.isArray(value) ||
@@ -82,7 +82,7 @@ function appendArticle(value = "") {
   const label = document.createElement("label");
   const input = document.createElement("input");
   input.type = "text";
-  input.placeholder = "categories/…/articles/….html";
+  input.placeholder = "categories/…/standard-article/….html";
   input.autocomplete = "off";
   input.value = value;
   const remove = document.createElement("button");

@@ -9,7 +9,7 @@ export const ARTICLES = [
     "parentCategory": "Tech News",
     "category": "AI",
     "categorySlug": "tech-ai",
-    "href": "categories/tech-news/ai/articles/ai-on-the-edge-what-local-inference-changes.html"
+    "href": "categories/tech-news/ai/standard-article/ai-on-the-edge-what-local-inference-changes.html"
   },
   {
     "id": "tech-phones",
@@ -21,7 +21,7 @@ export const ARTICLES = [
     "parentCategory": "Tech News",
     "category": "Phones",
     "categorySlug": "tech-phones",
-    "href": "categories/tech-news/phones/articles/phone-hardware-explained-chips-cameras-and-radios.html"
+    "href": "categories/tech-news/phones/standard-article/phone-hardware-explained-chips-cameras-and-radios.html"
   },
   {
     "id": "tech-computing",
@@ -33,7 +33,7 @@ export const ARTICLES = [
     "parentCategory": "Tech News",
     "category": "Computing",
     "categorySlug": "tech-computing",
-    "href": "categories/tech-news/computing/articles/a-practical-guide-to-choosing-a-computer-processor.html"
+    "href": "categories/tech-news/computing/standard-article/a-practical-guide-to-choosing-a-computer-processor.html"
   },
   {
     "id": "tech-tv-audio",
@@ -45,7 +45,7 @@ export const ARTICLES = [
     "parentCategory": "Tech News",
     "category": "TV & Audio",
     "categorySlug": "tech-tv-audio",
-    "href": "categories/tech-news/tv-audio/articles/display-refresh-rates-and-hdr-explained.html"
+    "href": "categories/tech-news/tv-audio/standard-article/display-refresh-rates-and-hdr-explained.html"
   },
   {
     "id": "tech-gaming",
@@ -57,7 +57,7 @@ export const ARTICLES = [
     "parentCategory": "Tech News",
     "category": "Gaming",
     "categorySlug": "tech-gaming",
-    "href": "categories/tech-news/gaming/articles/what-to-check-before-upgrading-a-gaming-pc.html"
+    "href": "categories/tech-news/gaming/standard-article/what-to-check-before-upgrading-a-gaming-pc.html"
   },
   {
     "id": "tech-smart-home",
@@ -69,7 +69,7 @@ export const ARTICLES = [
     "parentCategory": "Tech News",
     "category": "Smart Home",
     "categorySlug": "tech-smart-home",
-    "href": "categories/tech-news/smart-home/articles/making-smart-home-devices-work-together.html"
+    "href": "categories/tech-news/smart-home/standard-article/making-smart-home-devices-work-together.html"
   },
   {
     "id": "tech-internet",
@@ -81,7 +81,7 @@ export const ARTICLES = [
     "parentCategory": "Tech News",
     "category": "Internet",
     "categorySlug": "tech-internet",
-    "href": "categories/tech-news/internet/articles/wi-fi-range-speed-and-signal-strength.html"
+    "href": "categories/tech-news/internet/standard-article/wi-fi-range-speed-and-signal-strength.html"
   },
   {
     "id": "tech-cars",
@@ -93,7 +93,7 @@ export const ARTICLES = [
     "parentCategory": "Tech News",
     "category": "Cars",
     "categorySlug": "tech-cars",
-    "href": "categories/tech-news/cars/articles/how-driver-assistance-sensors-collect-information.html"
+    "href": "categories/tech-news/cars/standard-article/how-driver-assistance-sensors-collect-information.html"
   },
   {
     "id": "tech-security",
@@ -105,7 +105,7 @@ export const ARTICLES = [
     "parentCategory": "Tech News",
     "category": "Security",
     "categorySlug": "tech-security",
-    "href": "categories/tech-news/security/articles/passkeys-passwords-and-multi-factor-authentication.html"
+    "href": "categories/tech-news/security/standard-article/passkeys-passwords-and-multi-factor-authentication.html"
   },
   {
     "id": "tech-science",
@@ -117,7 +117,7 @@ export const ARTICLES = [
     "parentCategory": "Tech News",
     "category": "Science",
     "categorySlug": "tech-science",
-    "href": "categories/tech-news/science/articles/the-sensors-behind-everyday-technology.html"
+    "href": "categories/tech-news/science/standard-article/the-sensors-behind-everyday-technology.html"
   },
   {
     "id": "reviews-phones",
@@ -129,7 +129,7 @@ export const ARTICLES = [
     "parentCategory": "Reviews",
     "category": "Phones",
     "categorySlug": "reviews-phones",
-    "href": "categories/reviews/phones/articles/phone-review-sample-beyond-the-specification-sheet.html"
+    "href": "categories/reviews/phones/standard-article/phone-review-sample-beyond-the-specification-sheet.html"
   },
   {
     "id": "reviews-laptops-pcs",
@@ -141,7 +141,7 @@ export const ARTICLES = [
     "parentCategory": "Reviews",
     "category": "Laptops & PCs",
     "categorySlug": "reviews-laptops-pcs",
-    "href": "categories/reviews/laptops-pcs/articles/laptop-review-sample-performance-under-sustained-load.html"
+    "href": "categories/reviews/laptops-pcs/standard-article/laptop-review-sample-performance-under-sustained-load.html"
   },
   {
     "id": "reviews-drones",
@@ -153,7 +153,7 @@ export const ARTICLES = [
     "parentCategory": "Reviews",
     "category": "Drones",
     "categorySlug": "reviews-drones",
-    "href": "categories/reviews/drones/articles/drone-review-sample-flight-payload-and-serviceability.html"
+    "href": "categories/reviews/drones/standard-article/drone-review-sample-flight-payload-and-serviceability.html"
   },
   {
     "id": "reviews-cameras",
@@ -165,7 +165,7 @@ export const ARTICLES = [
     "parentCategory": "Reviews",
     "category": "Cameras",
     "categorySlug": "reviews-cameras",
-    "href": "categories/reviews/cameras/articles/camera-review-sample-autofocus-and-low-light-behavior.html"
+    "href": "categories/reviews/cameras/standard-article/camera-review-sample-autofocus-and-low-light-behavior.html"
   },
   {
     "id": "reviews-audio",
@@ -177,7 +177,7 @@ export const ARTICLES = [
     "parentCategory": "Reviews",
     "category": "Audio",
     "categorySlug": "reviews-audio",
-    "href": "categories/reviews/audio/articles/audio-review-sample-comfort-tuning-and-connection-quality.html"
+    "href": "categories/reviews/audio/standard-article/audio-review-sample-comfort-tuning-and-connection-quality.html"
   },
   {
     "id": "reviews-smart-home",
@@ -189,7 +189,7 @@ export const ARTICLES = [
     "parentCategory": "Reviews",
     "category": "Smart Home",
     "categorySlug": "reviews-smart-home",
-    "href": "categories/reviews/smart-home/articles/smart-home-review-sample-reliability-and-privacy.html"
+    "href": "categories/reviews/smart-home/standard-article/smart-home-review-sample-reliability-and-privacy.html"
   },
   {
     "id": "how-to-windows",
@@ -201,7 +201,7 @@ export const ARTICLES = [
     "parentCategory": "How To",
     "category": "Windows",
     "categorySlug": "how-to-windows",
-    "href": "categories/how-to/windows/articles/how-to-diagnose-a-slow-windows-pc.html"
+    "href": "categories/how-to/windows/standard-article/how-to-diagnose-a-slow-windows-pc.html"
   },
   {
     "id": "how-to-linux",
@@ -213,7 +213,7 @@ export const ARTICLES = [
     "parentCategory": "How To",
     "category": "Linux",
     "categorySlug": "how-to-linux",
-    "href": "categories/how-to/linux/articles/how-to-choose-a-linux-desktop-for-an-older-computer.html"
+    "href": "categories/how-to/linux/standard-article/how-to-choose-a-linux-desktop-for-an-older-computer.html"
   },
   {
     "id": "how-to-android",
@@ -225,7 +225,7 @@ export const ARTICLES = [
     "parentCategory": "How To",
     "category": "Android",
     "categorySlug": "how-to-android",
-    "href": "categories/how-to/android/articles/how-to-improve-android-battery-life-without-guesswork.html"
+    "href": "categories/how-to/android/standard-article/how-to-improve-android-battery-life-without-guesswork.html"
   },
   {
     "id": "how-to-networking",
@@ -237,7 +237,7 @@ export const ARTICLES = [
     "parentCategory": "How To",
     "category": "Networking",
     "categorySlug": "how-to-networking",
-    "href": "categories/how-to/networking/articles/how-to-troubleshoot-a-home-wi-fi-dead-zone.html"
+    "href": "categories/how-to/networking/standard-article/how-to-troubleshoot-a-home-wi-fi-dead-zone.html"
   },
   {
     "id": "how-to-diy-repair",
@@ -249,7 +249,7 @@ export const ARTICLES = [
     "parentCategory": "How To",
     "category": "DIY & Repair",
     "categorySlug": "how-to-diy-repair",
-    "href": "categories/how-to/diy-repair/articles/how-to-plan-a-safe-electronics-repair.html"
+    "href": "categories/how-to/diy-repair/standard-article/how-to-plan-a-safe-electronics-repair.html"
   },
   {
     "id": "how-to-troubleshooting",
@@ -261,7 +261,7 @@ export const ARTICLES = [
     "parentCategory": "How To",
     "category": "Troubleshooting",
     "categorySlug": "how-to-troubleshooting",
-    "href": "categories/how-to/troubleshooting/articles/a-repeatable-workflow-for-technical-troubleshooting.html"
+    "href": "categories/how-to/troubleshooting/standard-article/a-repeatable-workflow-for-technical-troubleshooting.html"
   },
   {
     "id": "hardware-pc-components",
@@ -273,7 +273,7 @@ export const ARTICLES = [
     "parentCategory": "Hardware",
     "category": "PC Components",
     "categorySlug": "hardware-pc-components",
-    "href": "categories/hardware/pc-components/articles/pc-component-sample-checking-compatibility-before-a-build.html"
+    "href": "categories/hardware/pc-components/standard-article/pc-component-sample-checking-compatibility-before-a-build.html"
   },
   {
     "id": "hardware-storage",
@@ -285,7 +285,7 @@ export const ARTICLES = [
     "parentCategory": "Hardware",
     "category": "Storage",
     "categorySlug": "hardware-storage",
-    "href": "categories/hardware/storage/articles/storage-sample-ssd-interfaces-and-real-world-workloads.html"
+    "href": "categories/hardware/storage/standard-article/storage-sample-ssd-interfaces-and-real-world-workloads.html"
   },
   {
     "id": "hardware-peripherals",
@@ -297,7 +297,7 @@ export const ARTICLES = [
     "parentCategory": "Hardware",
     "category": "Peripherals",
     "categorySlug": "hardware-peripherals",
-    "href": "categories/hardware/peripherals/articles/peripheral-sample-choosing-tools-for-a-workstation.html"
+    "href": "categories/hardware/peripherals/standard-article/peripheral-sample-choosing-tools-for-a-workstation.html"
   },
   {
     "id": "hardware-drones",
@@ -309,7 +309,7 @@ export const ARTICLES = [
     "parentCategory": "Hardware",
     "category": "Drones",
     "categorySlug": "hardware-drones",
-    "href": "categories/hardware/drones/articles/drone-hardware-sample-flight-controllers-and-power-distribution.html"
+    "href": "categories/hardware/drones/standard-article/drone-hardware-sample-flight-controllers-and-power-distribution.html"
   },
   {
     "id": "hardware-networking",
@@ -321,7 +321,7 @@ export const ARTICLES = [
     "parentCategory": "Hardware",
     "category": "Networking",
     "categorySlug": "hardware-networking",
-    "href": "categories/hardware/networking/articles/network-hardware-sample-router-switch-and-access-point.html"
+    "href": "categories/hardware/networking/standard-article/network-hardware-sample-router-switch-and-access-point.html"
   },
   {
     "id": "hardware-bench-tools",
@@ -333,7 +333,7 @@ export const ARTICLES = [
     "parentCategory": "Hardware",
     "category": "Bench Tools",
     "categorySlug": "hardware-bench-tools",
-    "href": "categories/hardware/bench-tools/articles/bench-tools-sample-choosing-a-multimeter-and-soldering-station.html"
+    "href": "categories/hardware/bench-tools/standard-article/bench-tools-sample-choosing-a-multimeter-and-soldering-station.html"
   },
   {
     "id": "software-operating-systems",
@@ -345,7 +345,7 @@ export const ARTICLES = [
     "parentCategory": "Software",
     "category": "Operating Systems",
     "categorySlug": "software-operating-systems",
-    "href": "categories/software/operating-systems/articles/operating-system-sample-choosing-the-right-environment.html"
+    "href": "categories/software/operating-systems/standard-article/operating-system-sample-choosing-the-right-environment.html"
   },
   {
     "id": "software-productivity",
@@ -357,7 +357,7 @@ export const ARTICLES = [
     "parentCategory": "Software",
     "category": "Productivity",
     "categorySlug": "software-productivity",
-    "href": "categories/software/productivity/articles/productivity-software-sample-a-maintainable-workflow.html"
+    "href": "categories/software/productivity/standard-article/productivity-software-sample-a-maintainable-workflow.html"
   },
   {
     "id": "software-developer-tools",
@@ -369,7 +369,7 @@ export const ARTICLES = [
     "parentCategory": "Software",
     "category": "Developer Tools",
     "categorySlug": "software-developer-tools",
-    "href": "categories/software/developer-tools/articles/developer-tools-sample-editor-terminal-and-version-control.html"
+    "href": "categories/software/developer-tools/standard-article/developer-tools-sample-editor-terminal-and-version-control.html"
   },
   {
     "id": "software-ai-tools",
@@ -381,7 +381,7 @@ export const ARTICLES = [
     "parentCategory": "Software",
     "category": "AI Tools",
     "categorySlug": "software-ai-tools",
-    "href": "categories/software/ai-tools/articles/ai-software-sample-useful-features-and-limitations.html"
+    "href": "categories/software/ai-tools/standard-article/ai-software-sample-useful-features-and-limitations.html"
   },
   {
     "id": "software-privacy-security",
@@ -393,7 +393,7 @@ export const ARTICLES = [
     "parentCategory": "Software",
     "category": "Privacy & Security",
     "categorySlug": "software-privacy-security",
-    "href": "categories/software/privacy-security/articles/privacy-software-sample-what-a-permission-means.html"
+    "href": "categories/software/privacy-security/standard-article/privacy-software-sample-what-a-permission-means.html"
   },
   {
     "id": "software-open-source",
@@ -405,7 +405,7 @@ export const ARTICLES = [
     "parentCategory": "Software",
     "category": "Open-source Utilities",
     "categorySlug": "software-open-source",
-    "href": "categories/software/open-source/articles/open-source-utilities-sample-assessing-a-small-project.html"
+    "href": "categories/software/open-source/standard-article/open-source-utilities-sample-assessing-a-small-project.html"
   },
   {
     "id": "buying-advice-phones",
@@ -417,7 +417,7 @@ export const ARTICLES = [
     "parentCategory": "Buying Advice",
     "category": "Phones",
     "categorySlug": "buying-advice-phones",
-    "href": "categories/buying-advice/phones/articles/buying-a-phone-which-features-are-worth-paying-for.html"
+    "href": "categories/buying-advice/phones/standard-article/buying-a-phone-which-features-are-worth-paying-for.html"
   },
   {
     "id": "buying-advice-laptops",
@@ -429,7 +429,7 @@ export const ARTICLES = [
     "parentCategory": "Buying Advice",
     "category": "Laptops",
     "categorySlug": "buying-advice-laptops",
-    "href": "categories/buying-advice/laptops/articles/buying-a-laptop-a-practical-checklist-before-checkout.html"
+    "href": "categories/buying-advice/laptops/standard-article/buying-a-laptop-a-practical-checklist-before-checkout.html"
   },
   {
     "id": "buying-advice-pc-components",
@@ -441,7 +441,7 @@ export const ARTICLES = [
     "parentCategory": "Buying Advice",
     "category": "PC Components",
     "categorySlug": "buying-advice-pc-components",
-    "href": "categories/buying-advice/pc-components/articles/choosing-pc-components-without-wasting-the-budget.html"
+    "href": "categories/buying-advice/pc-components/standard-article/choosing-pc-components-without-wasting-the-budget.html"
   },
   {
     "id": "buying-advice-home-networking",
@@ -453,7 +453,7 @@ export const ARTICLES = [
     "parentCategory": "Buying Advice",
     "category": "Home Networking",
     "categorySlug": "buying-advice-home-networking",
-    "href": "categories/buying-advice/home-networking/articles/choosing-home-networking-equipment-for-your-layout.html"
+    "href": "categories/buying-advice/home-networking/standard-article/choosing-home-networking-equipment-for-your-layout.html"
   },
   {
     "id": "buying-advice-smart-home",
@@ -465,7 +465,7 @@ export const ARTICLES = [
     "parentCategory": "Buying Advice",
     "category": "Smart Home",
     "categorySlug": "buying-advice-smart-home",
-    "href": "categories/buying-advice/smart-home/articles/buying-smart-home-devices-that-work-together.html"
+    "href": "categories/buying-advice/smart-home/standard-article/buying-smart-home-devices-that-work-together.html"
   },
   {
     "id": "buying-advice-cameras",
@@ -477,7 +477,7 @@ export const ARTICLES = [
     "parentCategory": "Buying Advice",
     "category": "Cameras",
     "categorySlug": "buying-advice-cameras",
-    "href": "categories/buying-advice/cameras/articles/buying-a-camera-matching-sensor-lens-and-workflow.html"
+    "href": "categories/buying-advice/cameras/standard-article/buying-a-camera-matching-sensor-lens-and-workflow.html"
   },
   {
     "id": "engineering-electrical-sample-01",
@@ -489,7 +489,7 @@ export const ARTICLES = [
     "parentCategory": "Engineering",
     "category": "Electrical Engineering",
     "categorySlug": "engineering-electrical",
-    "href": "categories/engineering/electrical/articles/reading-a-basic-circuit-diagram-before-wiring.html"
+    "href": "categories/engineering/electrical/standard-article/reading-a-basic-circuit-diagram-before-wiring.html"
   },
   {
     "id": "engineering-electrical-sample-02",
@@ -501,7 +501,7 @@ export const ARTICLES = [
     "parentCategory": "Engineering",
     "category": "Electrical Engineering",
     "categorySlug": "engineering-electrical",
-    "href": "categories/engineering/electrical/articles/voltage-current-and-resistance-in-practical-troubleshooting.html"
+    "href": "categories/engineering/electrical/standard-article/voltage-current-and-resistance-in-practical-troubleshooting.html"
   },
   {
     "id": "engineering-electrical-sample-03",
@@ -513,7 +513,7 @@ export const ARTICLES = [
     "parentCategory": "Engineering",
     "category": "Electrical Engineering",
     "categorySlug": "engineering-electrical",
-    "href": "categories/engineering/electrical/articles/choosing-a-multimeter-for-electrical-measurements.html"
+    "href": "categories/engineering/electrical/standard-article/choosing-a-multimeter-for-electrical-measurements.html"
   },
   {
     "id": "engineering-electrical-sample-04",
@@ -525,7 +525,7 @@ export const ARTICLES = [
     "parentCategory": "Engineering",
     "category": "Electrical Engineering",
     "categorySlug": "engineering-electrical",
-    "href": "categories/engineering/electrical/articles/what-mcbs-and-rcds-protect-against.html"
+    "href": "categories/engineering/electrical/standard-article/what-mcbs-and-rcds-protect-against.html"
   },
   {
     "id": "engineering-electrical-sample-05",
@@ -537,7 +537,7 @@ export const ARTICLES = [
     "parentCategory": "Engineering",
     "category": "Electrical Engineering",
     "categorySlug": "engineering-electrical",
-    "href": "categories/engineering/electrical/articles/a-safe-checklist-for-low-voltage-bench-testing.html"
+    "href": "categories/engineering/electrical/standard-article/a-safe-checklist-for-low-voltage-bench-testing.html"
   },
   {
     "id": "engineering-mechanical-sample-01",
@@ -549,7 +549,7 @@ export const ARTICLES = [
     "parentCategory": "Engineering",
     "category": "Mechanical Engineering",
     "categorySlug": "engineering-mechanical",
-    "href": "categories/engineering/mechanical/articles/bearings-shafts-and-alignment-a-workshop-checklist.html"
+    "href": "categories/engineering/mechanical/standard-article/bearings-shafts-and-alignment-a-workshop-checklist.html"
   },
   {
     "id": "engineering-mechanical-sample-02",
@@ -561,7 +561,7 @@ export const ARTICLES = [
     "parentCategory": "Engineering",
     "category": "Mechanical Engineering",
     "categorySlug": "engineering-mechanical",
-    "href": "categories/engineering/mechanical/articles/choosing-fasteners-for-a-mechanical-assembly.html"
+    "href": "categories/engineering/mechanical/standard-article/choosing-fasteners-for-a-mechanical-assembly.html"
   },
   {
     "id": "engineering-mechanical-sample-03",
@@ -573,7 +573,7 @@ export const ARTICLES = [
     "parentCategory": "Engineering",
     "category": "Mechanical Engineering",
     "categorySlug": "engineering-mechanical",
-    "href": "categories/engineering/mechanical/articles/torque-preload-and-thread-engagement-explained.html"
+    "href": "categories/engineering/mechanical/standard-article/torque-preload-and-thread-engagement-explained.html"
   },
   {
     "id": "engineering-mechanical-sample-04",
@@ -585,7 +585,7 @@ export const ARTICLES = [
     "parentCategory": "Engineering",
     "category": "Mechanical Engineering",
     "categorySlug": "engineering-mechanical",
-    "href": "categories/engineering/mechanical/articles/why-vibration-appears-in-rotating-machinery.html"
+    "href": "categories/engineering/mechanical/standard-article/why-vibration-appears-in-rotating-machinery.html"
   },
   {
     "id": "engineering-mechanical-sample-05",
@@ -597,7 +597,7 @@ export const ARTICLES = [
     "parentCategory": "Engineering",
     "category": "Mechanical Engineering",
     "categorySlug": "engineering-mechanical",
-    "href": "categories/engineering/mechanical/articles/a-maintenance-checklist-for-small-mechanisms.html"
+    "href": "categories/engineering/mechanical/standard-article/a-maintenance-checklist-for-small-mechanisms.html"
   },
   {
     "id": "engineering-labs-sample-01",
@@ -609,7 +609,7 @@ export const ARTICLES = [
     "parentCategory": "Engineering",
     "category": "Labs",
     "categorySlug": "engineering-labs",
-    "href": "categories/engineering/labs/articles/setting-up-a-repeatable-electronics-bench.html"
+    "href": "categories/engineering/labs/standard-article/setting-up-a-repeatable-electronics-bench.html"
   },
   {
     "id": "engineering-labs-sample-02",
@@ -621,7 +621,7 @@ export const ARTICLES = [
     "parentCategory": "Engineering",
     "category": "Labs",
     "categorySlug": "engineering-labs",
-    "href": "categories/engineering/labs/articles/how-to-document-a-test-so-it-can-be-repeated.html"
+    "href": "categories/engineering/labs/standard-article/how-to-document-a-test-so-it-can-be-repeated.html"
   },
   {
     "id": "engineering-labs-sample-03",
@@ -633,7 +633,7 @@ export const ARTICLES = [
     "parentCategory": "Engineering",
     "category": "Labs",
     "categorySlug": "engineering-labs",
-    "href": "categories/engineering/labs/articles/using-a-bench-power-supply-safely.html"
+    "href": "categories/engineering/labs/standard-article/using-a-bench-power-supply-safely.html"
   },
   {
     "id": "engineering-labs-sample-04",
@@ -645,7 +645,7 @@ export const ARTICLES = [
     "parentCategory": "Engineering",
     "category": "Labs",
     "categorySlug": "engineering-labs",
-    "href": "categories/engineering/labs/articles/a-first-approach-to-oscilloscope-measurements.html"
+    "href": "categories/engineering/labs/standard-article/a-first-approach-to-oscilloscope-measurements.html"
   },
   {
     "id": "engineering-labs-sample-05",
@@ -657,7 +657,7 @@ export const ARTICLES = [
     "parentCategory": "Engineering",
     "category": "Labs",
     "categorySlug": "engineering-labs",
-    "href": "categories/engineering/labs/articles/organizing-prototypes-measurements-and-revisions.html"
+    "href": "categories/engineering/labs/standard-article/organizing-prototypes-measurements-and-revisions.html"
   },
   {
     "id": "engineering-drone-technology-sample-01",
@@ -669,7 +669,7 @@ export const ARTICLES = [
     "parentCategory": "Engineering",
     "category": "Drone Technology",
     "categorySlug": "engineering-drone-technology",
-    "href": "categories/engineering/drone-technology/articles/how-a-drone-flight-controller-connects-aircraft-systems.html"
+    "href": "categories/engineering/drone-technology/standard-article/how-a-drone-flight-controller-connects-aircraft-systems.html"
   },
   {
     "id": "engineering-drone-technology-sample-02",
@@ -681,7 +681,7 @@ export const ARTICLES = [
     "parentCategory": "Engineering",
     "category": "Drone Technology",
     "categorySlug": "engineering-drone-technology",
-    "href": "categories/engineering/drone-technology/articles/choosing-a-power-distribution-board-for-a-multirotor.html"
+    "href": "categories/engineering/drone-technology/standard-article/choosing-a-power-distribution-board-for-a-multirotor.html"
   },
   {
     "id": "engineering-drone-technology-sample-03",
@@ -693,7 +693,7 @@ export const ARTICLES = [
     "parentCategory": "Engineering",
     "category": "Drone Technology",
     "categorySlug": "engineering-drone-technology",
-    "href": "categories/engineering/drone-technology/articles/drone-batteries-current-connectors-and-voltage-sag.html"
+    "href": "categories/engineering/drone-technology/standard-article/drone-batteries-current-connectors-and-voltage-sag.html"
   },
   {
     "id": "engineering-drone-technology-sample-04",
@@ -705,7 +705,7 @@ export const ARTICLES = [
     "parentCategory": "Engineering",
     "category": "Drone Technology",
     "categorySlug": "engineering-drone-technology",
-    "href": "categories/engineering/drone-technology/articles/a-pre-flight-inspection-checklist-for-small-drones.html"
+    "href": "categories/engineering/drone-technology/standard-article/a-pre-flight-inspection-checklist-for-small-drones.html"
   },
   {
     "id": "engineering-drone-technology-sample-05",
@@ -717,6 +717,6 @@ export const ARTICLES = [
     "parentCategory": "Engineering",
     "category": "Drone Technology",
     "categorySlug": "engineering-drone-technology",
-    "href": "categories/engineering/drone-technology/articles/diagnosing-a-drone-that-will-not-arm.html"
+    "href": "categories/engineering/drone-technology/standard-article/diagnosing-a-drone-that-will-not-arm.html"
   }
 ];

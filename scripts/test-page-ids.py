@@ -27,7 +27,7 @@ class Tests(unittest.TestCase):
         h=self.put("index.html",page(typ="homepage"))
         a=self.put("ar/index.html",page("ar","homepage"))
         mixed=self.put("ar/pages/technical-guide.html",page("en"))
-        deep=self.put("es/categories/engineering/drone-technology/articles/a-pre-flight.html",page("es"))
+        deep=self.put("es/categories/engineering/drone-technology/standard-article/a-pre-flight.html",page("es"))
         feature=self.put("partials/footer.html",'<footer data-feature="true">x</footer>')
         ignored=self.put("pages/no.html",page(eligible="false"))
         empty=self.put("pages/empty.html","")
@@ -36,8 +36,17 @@ class Tests(unittest.TestCase):
         self.assertEqual(self.id(h),"LUX_EN-HOME-LUXRAJ_BLOG-SITE-INDEX-01")
         self.assertEqual(self.id(a),"LUX_AR-HOME-SITE-AR-INDEX-01")
         self.assertEqual(self.id(mixed),"LUX_EN-ARTICLE-AR-PAGES-TECHNICAL_GUIDE-01")
-        self.assertEqual(self.id(deep),"LUX_ES-ARTICLE-ENGINEERING-DRONE_TECHNOLOGY-A_PRE-01")
+        self.assertEqual(self.id(deep),"LUX_ES-ARTICLE-DRONE_TECHNOLOGY-STANDARD_ARTICLE-A_PRE-01")
         self.assertEqual(old,[x.read_bytes() for x in (feature,ignored,empty)])
+        self.assertFalse(e.plan(self.root)[0])
+    def test_article_layout_hierarchy_and_shared_sequences(self):
+        a=self.put("categories/buying-advice/phones/standard-article/a.html",page())
+        b=self.put("categories/reviews/phones/standard-article/b.html",page())
+        c=self.put("categories/reviews/phones/custom-article/c.html",page())
+        self.runit()
+        self.assertEqual(self.id(a),"LUX_EN-ARTICLE-PHONES-STANDARD_ARTICLE-A-01")
+        self.assertEqual(self.id(b),"LUX_EN-ARTICLE-PHONES-STANDARD_ARTICLE-B-02")
+        self.assertEqual(self.id(c),"LUX_EN-ARTICLE-PHONES-CUSTOM_ARTICLE-C-01")
         self.assertFalse(e.plan(self.root)[0])
     def test_existing_and_restore_and_move(self):
         old="LUX_EN-ARTICLE-SITE-PAGES-OLD-01"

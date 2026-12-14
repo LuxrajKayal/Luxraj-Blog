@@ -125,7 +125,7 @@ class Document(HTMLParser):
         return source[:start]+q+value+q+source[end:]
 
 def group_for(p,lang,typ):
-    parts=[x for x in ["Luxraj-Blog",*PurePosixPath(p).parts[:-1]] if x.lower()!="articles"]
+    parts=["Luxraj-Blog",*PurePosixPath(p).parts[:-1]]
     need(len(parts)>=2,f"{p}: insufficient hierarchy")
     return "-".join(["LUX_"+LANGUAGES[lang],TYPES[typ],token(parts[-2]),token(parts[-1])])
 

@@ -32,7 +32,7 @@ function validate(d){
  for(const f of ["licence","text","modificationDetails"])need(validText(a[f]),k+" attribution "+f);
  need(typeof a.linkNote==="string",k+" link note");
  need(Array.isArray(a.links)&&a.links.length>0&&a.links.every(l=>l&&validText(l.label)&&validURL(l.url)),k+" attribution links");
- need(Array.isArray(p.articles)&&new Set(p.articles).size===p.articles.length&&p.articles.every(v=>safePath(v)&&/^categories\/(?:[A-Za-z0-9_-]+\/)+articles\/[A-Za-z0-9_.-]+\.html$/.test(v)),k+" article paths");
+ need(Array.isArray(p.articles)&&new Set(p.articles).size===p.articles.length&&p.articles.every(v=>safePath(v)&&/^categories\/(?:[A-Za-z0-9_-]+\/)+(?:standard-article|custom-article)\/[A-Za-z0-9_.-]+\.html$/.test(v)),k+" article paths");
  }return keys;
 }
 

@@ -140,6 +140,11 @@ function expandArticleLayout(sourceHtml, relativeFile, partialContents) {
   const markerCount = sourceHtml.split(marker).length - 1;
   const hasArticleSlots = /<!-- ARTICLE:(?:HEADER|CONTENT):(?:START|END) -->/.test(sourceHtml);
 
+  const isStandardArticle = /^categories\/[^/]+\/[^/]+\/standard-article\/[^/]+\.html$/i.test(relativeFile);
+  if (!isStandardArticle && (markerCount || hasArticleSlots)) {
+    throw new Error(relativeFile + ' uses standard article layout outside a standard-article directory.');
+  }
+
   if (markerCount === 0) {
     if (hasArticleSlots) {
       throw new Error(relativeFile + ' has article content slots but no ' + marker + '.');

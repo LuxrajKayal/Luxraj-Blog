@@ -135,7 +135,7 @@
         "type": "array of strings",
         "editable": true,
         "sourceColumns": "O–Q (empty at export)",
-        "description": "Ordered, unique website-root-relative regular article paths. No fixed article count. The existing homepage accepts categories/.../articles/<name>.html. An empty array selects global Article 0 at build time. Do not put Article 0 in this array."
+        "description": "Ordered, unique website-root-relative regular article paths. No fixed article count. The existing homepage accepts categories/.../standard-article/<name>.html or categories/.../custom-article/<name>.html. An empty array selects global Article 0 at build time. Do not put Article 0 in this array."
       }
     },
     "omittedSpreadsheetFields": {

@@ -1,7 +1,7 @@
 import { createCarousel, loadArticlePaths } from "./carousel.js";
 
 function validPath(path) {
-  return typeof path === "string" && /^categories\/(?:[a-zA-Z0-9_-]+\/)+articles\/[a-zA-Z0-9_-]+\.html$/.test(path);
+  return typeof path === "string" && /^categories\/(?:[a-zA-Z0-9_-]+\/)+(?:standard-article|custom-article)\/[a-zA-Z0-9_-]+\.html$/.test(path);
 }
 function validateSettings(value) {
   if (!value || typeof value !== "object" || Array.isArray(value) ||

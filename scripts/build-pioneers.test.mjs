@@ -31,11 +31,13 @@ test("366 dates, directory, fallback, escaping and navigation",()=>{
   assert.equal((pages.get("pioneer-attributions.html").match(/data-month-panel/g)||[]).length,12);
   const d=structuredClone(master);
   d.pioneers["01-01"].name='<script>alert("x")</script>';
-  d.pioneers["01-01"].articles=["categories/engineering/electrical/articles/example.html"];
+  d.pioneers["01-01"].articles=["categories/engineering/electrical/standard-article/example.html"];
   const html=renderAll(d).get("01-01.html");
   assert.ok(html.includes("&lt;script&gt;"));
   assert.ok(!html.includes('data-article-path="pages/pioneer-tribute.html"'));
-  assert.ok(html.includes('data-article-path="categories/engineering/electrical/articles/example.html"'));
+  assert.ok(html.includes('data-article-path="categories/engineering/electrical/standard-article/example.html"'));
+  d.pioneers["01-01"].articles=["categories/engineering/electrical/custom-article/example.html"];
+  assert.ok(renderAll(d).get("01-01.html").includes('data-article-path="categories/engineering/electrical/custom-article/example.html"'));
   d.pioneers["01-01"].articles=["../unsafe.html"];
   assert.throws(()=>renderAll(d));
 });

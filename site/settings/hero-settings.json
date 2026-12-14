@@ -3,10 +3,10 @@
   "maximumArticles": 6,
   "rotationIntervalMs": 2000,
   "manualArticles": [
-    "categories/tech-news/ai/articles/ai-on-the-edge-what-local-inference-changes.html",
-    "categories/how-to/linux/articles/how-to-choose-a-linux-desktop-for-an-older-computer.html",
-    "categories/hardware/storage/articles/storage-sample-ssd-interfaces-and-real-world-workloads.html",
-    "categories/software/operating-systems/articles/operating-system-sample-choosing-the-right-environment.html",
-    "categories/buying-advice/phones/articles/buying-a-phone-which-features-are-worth-paying-for.html"
+    "categories/tech-news/ai/standard-article/ai-on-the-edge-what-local-inference-changes.html",
+    "categories/how-to/linux/standard-article/how-to-choose-a-linux-desktop-for-an-older-computer.html",
+    "categories/hardware/storage/standard-article/storage-sample-ssd-interfaces-and-real-world-workloads.html",
+    "categories/software/operating-systems/standard-article/operating-system-sample-choosing-the-right-environment.html",
+    "categories/buying-advice/phones/standard-article/buying-a-phone-which-features-are-worth-paying-for.html"
   ]
 }
